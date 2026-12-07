@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IGCSE Maths Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, study: friendly, clear, student-made
+   IDEA a squared maths exercise book: grid paper, red margin, blue biro working
+   PICTURE a large worked triangle drawn on grid paper with hand-written labels
+   COLOUR white grid ground, ink black, biro blue lead, margin red accent
+   TYPE Figtree for everything, Caveat for hand-written working notes
+   LAYOUT nav; title across top with the drawn triangle beside it; topics grid; worked solutions; tracker; videos; footer */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10131a);--ink:light-dark(#15171c,#eef0f5);--soft:light-dark(#5a606c,#a7adbb);--grid:light-dark(#e3e9f6,#1d2330);--blue:light-dark(#1f4fd8,#7ea2ff);--red:light-dark(#d92b2b,#ff6b6b);--card:light-dark(#f6f8fd,#171c26);--line:light-dark(#d5dbe8,#2a3140)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0 0 .4em}
+h2{font-size:clamp(28px,4vw,40px)}
+a{color:var(--blue)}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hand{font-family:Caveat,cursive;font-weight:600}
+.muted{color:var(--soft)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+<script>try{var t=localStorage.getItem("mh-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:12px max(5vw,16px)}
+.logo{font-weight:800;font-size:19px;text-decoration:none;color:var(--ink);margin-right:auto;display:flex;align-items:center;gap:8px}
+.logo b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:7px;background:var(--blue);color:#fff;font-size:17px}
+nav a.l{color:var(--ink);text-decoration:none;font-weight:600;padding:6px 2px}
+.online{margin-left:auto;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:99px;background:color-mix(in srgb,#1aa34a 12%,transparent);color:var(--ink);font-weight:600;font-size:15px}
+.online i{width:10px;height:10px;border-radius:50%;background:#1aa34a;box-shadow:0 0 0 0 rgb(26 163 74 / .6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgb(26 163 74 / 0)}100%{box-shadow:0 0 0 0 rgb(26 163 74 / 0)}}
+.online:not([hidden])~.theme{margin-left:0}
+.online.own{cursor:pointer}
+.online.own:hover{outline:2px solid #1aa34a}
+nav .wrap{position:relative}
+.onl-panel{position:absolute;right:max(5vw,16px);top:calc(100% + 6px);z-index:20;min-width:260px;max-width:min(92vw,360px);max-height:60vh;overflow:auto;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 30px rgb(0 0 0 / .2);padding:14px 16px}
+.onl-panel ul{list-style:none;margin:10px 0 0;padding:0}
+.onl-panel li{display:flex;flex-direction:column;padding:8px 0;border-top:1px solid var(--line)}
+.onl-panel li span{font-weight:700}
+.onl-panel li small{color:var(--soft)}
+.theme{margin-left:auto;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+.theme:hover{border-color:var(--blue)}
+nav a.l:hover{color:var(--blue)}
+</style>
+<nav><div class="wrap">
+  <a class="logo" href="#home"><b>&Sigma;</b>IGCSE Maths Hub</a>
+  <a class="l" href="#home">Home</a>
+  <a class="l" href="#topics">Topics</a>
+  <a class="l" href="#trigonometry">Trigonometry</a>
+  <a class="l" href="#papers">Past papers</a>
+  <a class="l" href="#help">Book help</a>
+  <span class="online" id="online" hidden aria-live="polite"><i></i><span id="onlineN">1</span> online now</span>
+  <button class="theme" id="themeBtn" type="button" aria-label="Switch between light and dark mode"></button>
+</div></nav>
+
+<main data-view="home"><style>
+.hero{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;border-left:6px solid var(--red)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:center}
+.hero h1{font-size:clamp(36px,5.4vw,58px)}
+.hero p{font-size:17px;max-width:34em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:10px;font-weight:700;text-decoration:none;border:2px solid var(--blue)}
+.btn.p{background:var(--blue);color:#fff}
+.btn.s{color:var(--blue);background:var(--bg)}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;font-weight:600}
+.facts span{white-space:nowrap}
+.fig{position:relative;min-height:380px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.fig.hero-img{min-height:0;display:grid;place-items:center}
+.fig.hero-img img{width:min(100%,360px);height:auto;border-radius:18px;box-shadow:0 10px 30px rgb(0 0 0 / .18)}
+svg text{paint-order:stroke;stroke:var(--bg);stroke-width:5px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.fig{min-height:300px}}
+</style>
+<header class="hero band" id="top"><div class="wrap">
+  <div>
+    <h1>IGCSE Maths, worked out step by step</h1>
+    <p>Notes, past-paper style questions with full working, videos and a past paper tracker for Cambridge IGCSE Mathematics (0580). Made by students, for students in our school.</p>
+    <div class="cta"><a class="btn p" href="#trigonometry">Try a worked solution</a><a class="btn s" href="#topics">Browse topics</a></div>
+    <div class="facts"><span>9 topic areas</span><span>Core and Extended</span><span>Papers 1 to 4</span></div>
+  </div>
+  <div class="fig hero-img"><img src="img/mistakes.png" alt="MATH: Mistakes Allow Thinking to Happen" width="201" height="212"></div>
+</div></header>
+
+<style>
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:24px}
+.topic{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:8px}
+.topic h3{font-size:20px;margin:0;display:flex;align-items:baseline;gap:10px}
+.topic h3 i{font-style:normal;color:var(--red);font-weight:800}
+.topic p{margin:0;font-size:15px;color:var(--soft)}
+.tag{align-self:flex-start;font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;margin-top:auto}
+.tag.ok{background:var(--blue);color:#fff}
+.tag.soon{border:1px solid var(--line);color:var(--soft)}
+.topic a.tag{text-decoration:none}
+</style>
+<section class="band" id="topics"><div class="wrap">
+  <h2>Topics</h2>
+  <p class="muted">Following the Cambridge 0580 syllabus. Tap a topic to open it. Number, Algebra, Coordinate geometry and Trigonometry are ready; the rest are being written.</p>
+  <div class="tgrid" id="tgrid"></div>
+</div></section><style>
+#videos{background:var(--card);border-top:1px solid var(--line)}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:22px}
+.vt{font-size:26px;margin:30px 0 0;display:flex;align-items:baseline;gap:14px}
+.vt a{font-size:15px;font-weight:600}
+.vs4{font-size:18px;margin:22px 0 0;color:var(--red)}
+a.vid{display:block;text-decoration:none;color:var(--ink)}
+a.vid:hover{border-color:var(--blue)}
+.vid{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg)}
+.thumb{aspect-ratio:16/9;display:grid;place-items:center;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:20px 20px;position:relative}
+.thumb span{width:58px;height:58px;border-radius:50%;background:var(--red);display:grid;place-items:center}
+.thumb span::after{content:"";border-left:18px solid #fff;border-block:11px solid transparent;margin-left:5px}
+.vid .t{padding:12px 14px}
+.vid b{display:block}
+.vid small{color:var(--soft)}
+</style>
+</main>
+<main data-view="trigonometry" hidden><style>
+.thead{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;border-left:6px solid var(--red)}
+.thead h1{font-size:clamp(34px,5vw,52px);margin-bottom:.2em}
+.back{font-weight:700;text-decoration:none;display:inline-block;margin-bottom:10px}
+.starts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px;margin-top:18px}
+.start{display:flex;gap:12px;align-items:center;padding:12px 16px;border-radius:12px;background:var(--bg);border:2px solid var(--red);text-decoration:none;color:var(--ink);}
+.start i{flex:none;width:44px;height:44px;border-radius:50%;background:var(--red);display:grid;place-items:center}
+.start i::after{content:"";border-left:14px solid #fff;border-block:9px solid transparent;margin-left:4px}
+.start small{display:block;color:var(--soft)}
+.vid .chk{color:var(--red);font-weight:700}
+.vid .cv{margin-top:4px;color:var(--ink)}
+.tgrid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px;margin-top:16px}
+.tp{display:flex;gap:14px;align-items:center;padding:16px 18px;border-radius:12px;border:2px solid var(--blue);background:var(--bg);color:var(--ink);text-decoration:none}
+.tp:hover{background:color-mix(in srgb,var(--blue) 8%,var(--bg))}
+.tp i{flex:none;width:48px;height:48px;border-radius:10px;background:var(--blue);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:20px}
+.tp small{display:block;color:var(--soft)}
+.tp.empty{border-style:dashed;border-color:var(--line);color:var(--soft)}
+.tp.empty i{background:var(--line)}
+.jumps{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-weight:700}
+.smap{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;margin-top:20px}
+.smap a{display:block;text-decoration:none;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:44px}
+.smap a:hover{border-color:var(--blue)}
+.smap b{color:var(--red);margin-right:6px}
+.smap small{display:block;color:var(--soft);margin-top:2px}
+.sub{border-top:1px solid var(--line)}
+.sub:nth-of-type(even){background:var(--card)}
+.shead{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px}
+.shead h2{margin:0}
+.shead h2 i{font-style:normal;color:var(--red);margin-right:8px}
+.tier{font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;border:1px solid var(--blue);color:var(--blue)}
+.tier.x{background:var(--blue);color:#fff}
+.sgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:28px;margin-top:18px}
+.cov{margin:0;padding-left:20px}
+.cov li{margin:3px 0}
+.cov .ext{color:var(--soft);font-size:14px}
+.key{margin-top:16px;background:var(--bg);border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:10px;padding:12px 14px}
+.key b{display:block;margin-bottom:4px}
+.key p{margin:4px 0}
+.f{font-family:"Cambria Math","STIX Two Math",Georgia,serif;font-size:17px;color:var(--blue)}
+.ex{background:var(--bg);border:1px solid var(--line);border-left:5px solid var(--red);border-radius:12px;padding:16px 18px;margin-bottom:14px}
+.ex .qtext{font-size:17px;margin-bottom:10px}
+.ex .lab{font-size:13px;font-weight:700;color:var(--soft)}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;padding:10px 0 10px 42px;position:relative;border-top:1px dashed var(--line)}
+.steps li::before{content:counter(s);position:absolute;left:0;top:10px;width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
+.steps .m{font-family:"Cambria Math","STIX Two Math",Georgia,serif;font-size:17px;color:var(--blue);display:block;margin-top:3px;overflow-wrap:anywhere}
+.steps .note{color:var(--red);font-size:21px;display:block;line-height:1.1;margin-top:3px}
+.steps li.hide{display:none}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.ctrl button{min-height:44px;padding:0 16px;border-radius:10px;border:2px solid var(--blue);background:var(--bg);color:var(--blue);font-weight:700}
+.ctrl button.p{background:var(--blue);color:#fff}
+.ctrl button:disabled{opacity:.45;cursor:default}
+.ans{margin-top:10px;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--blue) 12%,transparent);font-weight:700}
+.ans.hide{display:none}
+.pp{margin-top:16px}
+.ptl{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;margin-bottom:12px;border-radius:10px;font-weight:700;text-decoration:none;border:2px solid var(--blue);color:var(--blue)}
+.ptl:hover{background:var(--blue);color:#fff}
+.pp b{display:block;margin-bottom:4px}
+.pp ul{margin:0;padding-left:20px}
+.pp li{margin:4px 0}
+.xt{border-collapse:collapse;margin-top:8px;font-size:15px}
+.xt th,.xt td{border:1px solid var(--line);padding:6px 10px;text-align:center;white-space:nowrap}
+.real{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+#trigt td,#trigt th{text-align:left;vertical-align:top}
+#trigt td:nth-child(2){font-weight:800;color:var(--red);white-space:nowrap}
+#trigt td:first-child b{display:block}
+#trigt td:first-child small{color:var(--soft)}
+#trigt .lk{flex-direction:row;gap:12px}
+#trigvids .vgrid{margin-top:14px}
+.vids{margin-top:22px}
+.vids>b{display:block;font-size:20px}
+.vid.empty{border-style:dashed}
+.vid.empty .thumb span{background:var(--line)}
+.vid .t small{display:block}
+.vrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.vs{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg);color:var(--ink);text-decoration:none;min-height:56px}
+a.vs:hover{border-color:var(--blue)}
+.vs i{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--red)}
+.vs i::after{content:"";border-left:11px solid #fff;border-block:7px solid transparent;margin-left:3px}
+.vs.empty{border-style:dashed;color:var(--soft)}
+.vs.empty i{background:var(--line)}
+.vs span{font-size:14px;line-height:1.3}
+.vs small{display:block;font-size:13px;color:var(--soft)}
+.vcount{font-weight:700;margin:0 0 10px}
+.vlist{width:100%;border-collapse:collapse}
+.vlist td{padding:8px;border-bottom:1px solid var(--line);text-align:left}
+.vlist td:last-child{white-space:nowrap;font-weight:700}
+.ok{color:var(--blue)}.no{color:var(--red)}
+@media(max-width:820px){.sgrid{grid-template-columns:1fr}}
+</style>
+<header class="thead band"><div class="wrap">
+  <a class="back" href="#topics">&larr; All topics</a>
+  <h1>Trigonometry</h1>
+  <p class="muted" style="margin:0;max-width:44em">Topic 6 of the Cambridge 0580 syllabus, in six parts. Each part has what you need to know, worked examples to reveal step by step, and the real past paper questions on it.</p>
+  <div class="starts" id="start"></div>
+  <div class="smap" id="smap"></div>
+  <div class="jumps"><a href="#trig-topical">Topical past papers</a><a href="#trig-all">All past paper questions</a><a href="#trigvids">Video checklist</a></div>
+</div></header>
+<div id="subs"></div>
+<section class="band" id="trig-topical"><div class="wrap">
+  <h2>Topical past papers</h2>
+  <p class="muted" style="margin-top:0">Every past paper question on trigonometry, collected in one place, so you can practise just this topic.</p>
+  <div class="tgrid2" id="topical"></div>
+</div></section>
+<section class="band"><div class="wrap"><div class="stuckbox"><div><h2>Still stuck after the videos?</h2><p class="muted">Book a one-to-one help session with Desola on a Saturday or Sunday.</p></div><a class="big" href="#help">Book a session</a></div></div></section>
+<section class="band" id="trig-all"><div class="wrap"><div class="real" id="trig-papers">
+    <h2>All trigonometry past paper questions</h2>
+    <p class="muted" style="margin-top:0">Every paper below has been checked: it definitely has trigonometry, and the question numbers tell you exactly where to go. Papers with no trig are left out.</p>
+    <div class="scroll"><table class="stack" id="trigt"><thead><tr><th>Paper</th><th>Go to</th><th>What it tests</th><th>Links</th></tr></thead><tbody></tbody></table></div>
+  </div></div></section>
+<section class="band" id="trigvids"><div class="wrap"><h2>Video checklist</h2><p class="muted">One video slot for every point in the syllabus. Filled slots open on YouTube.</p><p class="vcount" id="vcount"></p><div class="scroll"><table class="vlist" id="vlist"></table></div></div></section>
+</main>
+<main data-view="number-1" hidden></main>
+<main data-view="number-2" hidden></main>
+<main data-view="algebra" hidden></main>
+<main data-view="coordinate-geometry" hidden></main>
+<main data-view="help" hidden><style>
+.hgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;margin-top:20px;align-items:start}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,24px)}
+.fld{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+.fld label,.fld .lbl{font-weight:700}
+.fld small{color:var(--soft)}
+.fld input,.fld select,.fld textarea{font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px}
+.fld textarea{min-height:96px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700}
+.chip[aria-pressed=true]{border-color:var(--blue);background:var(--blue);color:#fff}
+.chip:disabled{opacity:.4;text-decoration:line-through;cursor:not-allowed}
+.big{min-height:48px;padding:0 22px;border-radius:10px;border:0;background:var(--blue);color:#fff;font-weight:800;font-size:17px}
+.big:disabled{opacity:.5}
+.ghost{min-height:44px;padding:0 16px;border-radius:10px;border:2px solid var(--blue);background:var(--bg);color:var(--blue);font-weight:700;text-decoration:none;display:inline-flex;align-items:center}
+.msg{margin-top:14px;padding:12px 14px;border-radius:10px;font-weight:600}
+.msg.ok{background:color-mix(in srgb,var(--blue) 12%,transparent)}
+.msg.err{background:color-mix(in srgb,var(--red) 14%,transparent)}
+.mail{font-weight:800;font-size:18px;overflow-wrap:anywhere}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.bk{border-top:1px solid var(--line);padding:12px 0}
+.bk b{display:block}
+.bk .when{color:var(--red);font-weight:800}
+.bk p{margin:4px 0}
+.bk.done{opacity:.55}
+.steps3{margin:0;padding-left:20px}
+.steps3 li{margin:6px 0}
+.stuckbox{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between;border:2px solid var(--red);border-radius:14px;padding:20px 24px;background:var(--bg)}
+.stuckbox h2{margin:0 0 4px}
+.stuckbox p{margin:0}
+a.big{display:inline-flex;align-items:center;text-decoration:none}
+@media(max-width:820px){.hgrid{grid-template-columns:1fr}}
+</style>
+<header class="thead band"><div class="wrap">
+  <a class="back" href="#topics">&larr; All topics</a>
+  <h1>Still stuck? Book a session</h1>
+  <p class="muted" style="margin:0;max-width:44em">Watched the videos and tried the examples, but it still hasn't clicked? Book a one-to-one help session with Desola on a Saturday or Sunday.</p>
+</div></header>
+<section class="band"><div class="wrap"><div class="hgrid">
+  <form class="card" id="bform" novalidate>
+    <div class="fld"><label for="b-name">Your name</label><input id="b-name" autocomplete="name" required></div>
+    <div class="fld"><label for="b-class">Class or form <small>(optional)</small></label><input id="b-class" placeholder="e.g. Year 11"></div>
+    <div class="fld"><label for="b-topic">Topic</label><select id="b-topic"></select></div>
+    <div class="fld"><label for="b-stuck">What are you stuck on?</label><small>The more detail, the better. A past paper question number helps.</small><textarea id="b-stuck" required></textarea></div>
+    <div class="fld"><span class="lbl">Day</span><div class="chips" id="b-days" role="group" aria-label="Day"></div></div>
+    <div class="fld"><span class="lbl">Time</span><small id="b-tnote">Pick a day first. Crossed-out times are already booked.</small><div class="chips" id="b-times" role="group" aria-label="Time"></div></div>
+    <div class="fld"><label for="b-contact">How should Desola reach you?</label><small>Your email or phone number.</small><input id="b-contact" required></div>
+    <button class="big" id="b-send" type="submit">Send booking by email</button>
+    <div id="b-msg"></div>
+  </form>
+  <div>
+    <div class="card" id="mine" hidden><h3>Your booking</h3><div id="mine-body"></div></div>
+    <div class="card" style="margin-top:16px">
+      <h3>Or email Desola directly</h3>
+      <p class="mail">desolaraimi@gmail.com</p>
+      <div class="row"><button class="ghost" type="button" id="copy-mail">Copy email address</button><a class="ghost" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=desolaraimi%40gmail.com&amp;su=Maths%20help%20session">Email with Gmail</a><a class="ghost" id="mail-link" href="mailto:desolaraimi@gmail.com?subject=Maths%20help%20session">Other email app</a></div>
+      <p class="muted" id="copy-note" style="margin:8px 0 0"></p>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <h3>How it works</h3>
+      <ol class="steps3"><li>Pick a Saturday or Sunday slot and say what you're stuck on. Sessions are one-to-one, with a few each day, so book early.</li><li>Desola sees your booking and gets in touch to confirm.</li><li>Bring the question or past paper you're stuck on.</li></ol>
+    </div>
+  </div>
+</div></div></section>
+<section class="band" id="owner-panel" hidden><div class="wrap">
+  <h2>Bookings <span class="muted" style="font-size:18px">(only you can see this)</span></h2>
+  <div class="card" id="owner-list"><p class="muted">Loading bookings…</p></div>
+</div></section>
+</main>
+
+<main data-view="papers" hidden><style>
+.ptop{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px}
+.seg{display:inline-flex;border:2px solid var(--blue);border-radius:10px;overflow:hidden}
+.seg button{min-height:42px;padding:0 16px;border:0;background:var(--bg);color:var(--blue);font-weight:700}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff}
+.prog{margin:18px 0 8px;height:14px;border-radius:99px;background:var(--grid);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--blue);width:0;transition:width .4s}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin-top:6px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:center}
+th:first-child,td:first-child{text-align:left;white-space:nowrap}
+th{font-size:14px;color:var(--soft);font-weight:600}
+.ctl2{display:flex;flex-wrap:wrap;gap:10px}
+.cell{display:flex;align-items:center;justify-content:center;gap:4px}
+.lk{display:flex;flex-direction:column;align-items:flex-start;font-size:14px;font-weight:600;line-height:1.5}
+.lk a{white-space:nowrap}
+.yr td{background:var(--card);font-weight:800;font-size:18px;color:var(--blue);padding-top:16px}
+td label{display:inline-grid;place-items:center;width:44px;height:44px;cursor:pointer}
+td input{width:22px;height:22px;accent-color:var(--blue)}
+.pinfo{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:22px}
+.pinfo div{border-left:4px solid var(--red);padding:4px 0 4px 12px}
+.pinfo b{display:block}
+</style>
+<section class="band" id="papers"><div class="wrap">
+  <div class="ptop">
+    <div><h2>Full past papers</h2><p class="muted" style="margin:0">Ten years of complete papers, 2016 to 2025. Open a paper, do it under timed conditions, check it with the mark scheme, then tick it off. Your ticks are saved in this browser.</p></div>
+    <div class="ctl2">
+      <div class="seg" role="group" aria-label="Tier"><button id="tExt" aria-pressed="true">Extended</button><button id="tCore" aria-pressed="false">Core</button></div>
+      <div class="seg" role="group" aria-label="Variant" id="vseg"><button data-v="1" aria-pressed="false">Variant 1</button><button data-v="2" aria-pressed="true">2</button><button data-v="3" aria-pressed="false">3</button></div>
+    </div>
+  </div>
+  <div class="prog"><i id="bar"></i></div>
+  <p id="ptxt" style="margin:0;font-weight:700"></p>
+  <div class="scroll"><table id="ptable"></table></div>
+  <div class="pinfo">
+    <div><b>Paper codes</b>0580/42/M/J/24 means Paper 4, variant 2, May/June 2024.</div>
+    <div><b>Which variant?</b>Most schools sit one variant each series. Ask your teacher which, then pick it above. March papers only come in variant 2.</div>
+    <div><b>Paper 4 links</b>Open the exact paper and mark scheme on Physics &amp; Maths Tutor.</div>
+    <div><b>Papers 1, 2 and 3</b>"Find it" opens the full list on Physics &amp; Maths Tutor, where you pick the series and variant. Their file names change between years, so this is the reliable way.</div>
+</div>
+</div></section></main>
+
+
+
+
+
+
+
+
+<style>
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+footer p{margin:0;max-width:40em}
+</style>
+<footer class="band"><div class="wrap">
+  <div><b>IGCSE Maths Hub</b><p class="muted">A student-run revision site. Not affiliated with Cambridge. Spotted a mistake or want to help write a topic? Tell us in class.</p></div>
+  <p class="muted"><a href="#home">Home</a> · <a href="#papers">Past papers</a></p>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const topics=[
+ ["1","Number 1","Types of number, sets, powers and roots, fractions, ordering, the four operations, indices, standard form, estimation","number-1"],
+ ["1","Number 2","Bounds, ratio, rates, percentages, calculators, time, money, exponential growth, surds","number-2"],
+ ["2","Algebra and graphs","Expressions, factorising, equations, inequalities, sequences, proportion, graphs, differentiation, functions","algebra"],
+ ["3","Coordinate geometry","Coordinates, straight-line graphs, gradient, length and midpoint, y = mx + c, parallel and perpendicular lines","coordinate-geometry"],
+ ["4","Geometry","Angle properties, circle theorems, similarity, constructions",0],
+ ["5","Mensuration","Perimeter, area, volume, arcs and sectors, surface area",0],
+ ["6","Trigonometry","SOHCAHTOA, sine and cosine rules, area of a triangle, bearings, 3D","trigonometry"],
+ ["7","Transformations and vectors","Reflections, rotations, enlargements, column vectors",0],
+ ["8","Probability","Tree diagrams, Venn diagrams, conditional probability",0],
+ ["9","Statistics","Averages, cumulative frequency, histograms, scatter diagrams",0]];
+$("tgrid").innerHTML=topics.map(t=>`<div class="topic"><h3><i>${t[0]}</i>${t[1]}</h3><p>${t[2]}</p>${t[3]?`<a class="tag ok" href="#${t[3]}">Open topic</a>`:'<span class="tag soon">Coming soon</span>'}</div>`).join("");
+
+
+
+const B="https://pmt.physicsandmathstutor.com/download/Maths/GCSE/Past-Papers/CIE/";
+const I=(p,n,t)=>encodeURI(`${B}Paper-${p}/International/${t}/${n} (v2) ${t}.pdf`);
+const A=(n,t)=>encodeURI(`${B}Paper-2/${n} (v2) ${t} - Paper 2 CAIE Maths IGCSE.pdf`);
+const trig=[
+ ["0580/42/M/J/25","June 2025 · Paper 4","Q20, Q27","Right-angled trig in a quadrilateral (lengths, area, perimeter, shortest distance); angle between a cube's diagonal and its base (3D)",I(4,"June 2025","QP"),I(4,"June 2025","MS")],
+ ["0580/22/M/J/25","June 2025 · Paper 2","Q22","Exact value of tan 60°; solve 2 sin x − 1 = 0 (non-calculator)",I(2,"June 2025","QP"),I(2,"June 2025","MS")],
+ ["0580/42/O/N/24","November 2024 · Paper 4","Q4(c), Q7(a)","Right-angled trig with cos; sine rule, cosine rule, shortest distance, bearings and area of a field",I(4,"November 2024","QP"),I(4,"November 2024","MS")],
+ ["0580/42/M/J/24","June 2024 · Paper 4","Q4(c), Q6","Angle between a line and the base of a cuboid (3D); cosine rule, sine rule and shortest distance",I(4,"June 2024","QP"),I(4,"June 2024","MS")],
+ ["0580/42/F/M/24","March 2024 · Paper 4","Q6","Sine rule, cosine rule and shortest distance in triangle ABC",I(4,"March 2024","QP"),I(4,"March 2024","MS")],
+ ["0580/22/F/M/24","March 2024 · Paper 2","Q20, Q23","Area using ½ab sin C; sketch y = cos x and solve cos x = 0.294",I(2,"March 2024","QP"),I(2,"March 2024","MS")],
+ ["0580/42/O/N/23","November 2023 · Paper 4","Q6, Q7","Finding an angle in a right-angled triangle; angles of elevation, sine/cosine rule and ½ab sin C",I(4,"November 2023","QP"),I(4,"November 2023","MS")],
+ ["0580/42/M/J/23","June 2023 · Paper 4","Q3(a)(iii), Q7, Q10(b)","Angle in a right-angled triangle; bearings with the sine/cosine rule; angle in a cuboid (3D, with bounds)",I(4,"June 2023","QP"),I(4,"June 2023","MS")],
+ ["0580/22/M/J/23","June 2023 · Paper 2","Q17, Q21","Finding an angle from the area (½ab sin C); solving a sine equation",A("June 2023","QP"),A("June 2023","MS")],
+ ["0580/42/F/M/23","March 2023 · Paper 4","Q10, Q12","Right-angled and non-right-angled trig; graph of y = tan x and solving tan x = 1/3",I(4,"March 2023","QP"),I(4,"March 2023","MS")],
+ ["0580/22/F/M/23","March 2023 · Paper 2","Q14, Q22","Using trig to find a sector angle for an arc length; angle between a line and a plane in a prism (3D)",I(2,"March 2023","QP"),A("March 2023","MS")]];
+document.querySelector("#trigt tbody").innerHTML=trig.map(r=>`<tr><td><b>${r[0]}</b><small>${r[1]}</small></td><td>${r[2]}</td><td>${r[3]}</td><td><span class="lk"><a href="${r[4]}" target="_blank" rel="noopener">Paper</a><a href="${r[5]}" target="_blank" rel="noopener">Mark scheme</a></span></td></tr>`).join("");
+const PQ=(code,q,what)=>({code,q,what});
+const PT_BASE="https://pastopic.com/cambridge/mathematics-0580/topics/",PT={"1.1":"types-of-number-and-sets","1.2":"types-of-number-and-sets","1.3":"powers-roots-and-surds","1.7":"powers-roots-and-surds","1.18":"powers-roots-and-surds","1.4":"fractions-decimals-and-ordering","1.5":"fractions-decimals-and-ordering","1.6":"fractions-decimals-and-ordering","1.8":"standard-form","1.9":"estimation-and-limits-of-accuracy","1.10":"estimation-and-limits-of-accuracy","1.11":"ratio-proportion-and-rates","1.12":"ratio-proportion-and-rates","1.13":"percentages-and-exponential-change","1.17":"percentages-and-exponential-change","1.14":"calculators-time-and-money","1.15":"calculators-time-and-money","1.16":"calculators-time-and-money","2.1":"algebraic-manipulation","2.2":"algebraic-manipulation","2.3":"algebraic-manipulation","2.5":"equations","2.6":"inequalities","2.7":"sequences","2.8":"direct-and-inverse-proportion","2.9":"graphs-in-practical-situations","2.10":"graphs-of-functions","2.11":"graphs-of-functions","2.12":"differentiation","2.13":"functions","3.1":"coordinate-geometry","3.2":"coordinate-geometry","3.3":"coordinate-geometry","3.4":"coordinate-geometry","3.5":"coordinate-geometry","3.6":"coordinate-geometry","3.7":"coordinate-geometry","6.1":"pythagoras-and-right-angled-triangles","6.2":"pythagoras-and-right-angled-triangles","6.3":"trigonometric-functions","6.4":"trigonometric-functions","6.5":"non-right-angled-triangles","6.6":"trigonometry-in-3d"};
+const ptLink=n=>PT[n]?`<a class="ptl" href="${PT_BASE}${PT[n]}" target="_blank" rel="noopener">&#8599; Topical questions for ${n} (Pastopic)</a>`:"";
+const subs=[
+ {id:"t61",n:"6.1",t:"Pythagoras' theorem",tier:"Core + Extended",
+  cov:["Pythagoras' theorem","Finding missing sides of right-angled triangles","Applying Pythagoras' theorem to problems"],
+  key:`<p class="f">a² + b² = c²</p><p>c is the hypotenuse: the longest side, opposite the right angle.</p><p>Finding the hypotenuse: add the squares. Finding a shorter side: subtract.</p>`,
+  ex:[{q:"A 6.5 m ladder leans against a vertical wall. Its foot is 2.5 m from the wall. How high up the wall does it reach?",lab:"Problem solving",
+   st:[["The ladder is the hypotenuse. The wall and ground are the other two sides.","h² + 2.5² = 6.5²","Draw it first"],["Subtract to find the shorter side.","h² = 42.25 − 6.25 = 36",""],["Square root.","h = 6 m","Shorter side: subtract"]],a:"6 m"}],
+  pp:[],ppnote:"Pythagoras rarely gets its own question on Paper 4. It's a step inside most of the 3D and right-angled questions below, so practise those."},
+ {id:"t62",n:"6.2",t:"Right-angled triangles",tier:"Core + Extended",
+  cov:["Sine, cosine and tangent (SOH CAH TOA)","Finding missing sides","Finding missing angles","2D trigonometry problems","Bearings in trigonometry problems","Perpendicular (shortest) distance from a point to a line <span class='ext'>(Extended)</span>","Angles of elevation and depression <span class='ext'>(Extended)</span>"],
+  key:`<p class="f">sin x = O/H &nbsp; cos x = A/H &nbsp; tan x = O/A</p><p>Label the sides from the angle you're using. For a missing angle, use the inverse: sin⁻¹, cos⁻¹ or tan⁻¹.</p><p>Elevation is measured up from the horizontal; depression is down from the horizontal. The shortest distance from a point to a line is the perpendicular.</p>`,
+  ex:[{q:"In triangle PQR, angle Q = 90°, PR = 12 cm and angle P = 35°. Find QR.",lab:"Missing side",
+   st:[["QR is opposite angle P and PR is the hypotenuse, so use sine.","sin 35° = QR ÷ 12","Label O, A, H first"],["Rearrange.","QR = 12 × sin 35°",""],["Calculate and round to 3 s.f.","QR = 6.8829… = 6.88 cm",""]],a:"QR = 6.88 cm"},
+   {q:"A right-angled triangle has opposite side 5 cm and adjacent side 8 cm. Find the angle x.",lab:"Missing angle",
+   st:[["You have O and A, so use tangent.","tan x = 5 ÷ 8",""],["Use the inverse.","x = tan⁻¹(0.625)","Shift + tan"],["Round to 1 decimal place.","x = 32.005… = 32.0°","Angles to 1 d.p."]],a:"x = 32.0°"},
+   {q:"From a point on level ground 40 m from the foot of a tower, the angle of elevation of the top is 28°. Find the height of the tower.",lab:"Angle of elevation",
+   st:[["The height is opposite the 28° angle and the 40 m is adjacent, so use tangent.","tan 28° = h ÷ 40",""],["Rearrange and calculate.","h = 40 × tan 28° = 21.268…",""],["Round.","h = 21.3 m",""]],a:"21.3 m"}],
+  pp:[PQ("0580/42/M/J/25","Q20","Right-angled trig in a quadrilateral, incl. shortest distance"),PQ("0580/42/O/N/24","Q4(c)(i), Q7(a)(iv), Q7(a)(v)","Using cos; shortest distance; bearing"),PQ("0580/42/M/J/24","Q6(c)","Shortest distance from D to AB"),PQ("0580/42/F/M/24","Q6(c)","Shortest distance from A to BC"),PQ("0580/42/O/N/23","Q6, Q7(a), Q7(c)(iii)","Missing angle; angles of elevation"),PQ("0580/42/M/J/23","Q3(a)(iii), Q7","Missing angle; bearings"),PQ("0580/42/F/M/23","Q10(a), (b), (e)","Missing side and angle; shortest distance"),PQ("0580/22/F/M/23","Q14","Using sine to find an angle for an arc length")]},
+ {id:"t63",n:"6.3",t:"Exact trigonometric values",tier:"Extended only",x:1,
+  cov:["Exact values of sine","Exact values of cosine","Exact values of tangent","Special angles: 0°, 30°, 45°, 60° and 90° (tangent excludes 90°)"],
+  key:`<div class="scroll"><table class="xt"><tr><th></th><th>0°</th><th>30°</th><th>45°</th><th>60°</th><th>90°</th></tr><tr><th>sin</th><td>0</td><td>1/2</td><td>√2/2</td><td>√3/2</td><td>1</td></tr><tr><th>cos</th><td>1</td><td>√3/2</td><td>√2/2</td><td>1/2</td><td>0</td></tr><tr><th>tan</th><td>0</td><td>√3/3</td><td>1</td><td>√3</td><td>–</td></tr></table></div><p>These come up on the non-calculator paper (Paper 2), so learn them by heart.</p>`,
+  ex:[{q:"Without a calculator, find the exact value of sin 60° × tan 45° + cos 60°.",lab:"Non-calculator",
+   st:[["Write down each exact value.","sin 60° = √3/2, tan 45° = 1, cos 60° = 1/2",""],["Substitute.","√3/2 × 1 + 1/2",""],["Combine over a common denominator.","(√3 + 1)/2","Leave it exact, no decimals"]],a:"(√3 + 1)/2"}],
+  pp:[PQ("0580/22/M/J/25","Q22(a)","Exact value of tan 60°")]},
+ {id:"t64",n:"6.4",t:"Trigonometric functions",tier:"Extended only",x:1,
+  cov:["Sine graphs","Cosine graphs","Tangent graphs","Sketching and interpreting trigonometric graphs","Solving trigonometric equations between 0° and 360°"],
+  key:`<p>y = sin x and y = cos x repeat every 360° and stay between −1 and 1. y = tan x repeats every 180° and has asymptotes at 90° and 270°.</p><p class="f">sin x = k → x and 180° − x</p><p class="f">cos x = k → x and 360° − x</p><p class="f">tan x = k → x and x + 180°</p>`,
+  ex:[{q:"Solve sin x = 0.4 for 0° ≤ x ≤ 360°.",lab:"Solving an equation",
+   st:[["Use the inverse to get the first solution.","x = sin⁻¹(0.4) = 23.578…°",""],["Sine is symmetrical about 90°, so the second solution is 180° minus the first.","x = 180° − 23.578…° = 156.42…°","Sketch the graph to check"],["Round both.","x = 23.6° or 156.4°",""]],a:"x = 23.6° or 156.4°"},
+   {q:"Without a calculator, solve 2 cos x + 1 = 0 for 0° ≤ x ≤ 360°.",lab:"Non-calculator",
+   st:[["Rearrange.","cos x = −1/2",""],["cos 60° = 1/2. Cosine is negative in the 2nd and 3rd quarters.","x = 180° − 60° or 180° + 60°",""],["Write both answers.","x = 120° or 240°",""]],a:"x = 120° or 240°"}],
+  pp:[PQ("0580/22/M/J/25","Q22(b)","Solve 2 sin x − 1 = 0"),PQ("0580/22/F/M/24","Q23","Sketch y = cos x; solve cos x = 0.294"),PQ("0580/22/M/J/23","Q21","Solve a sine equation"),PQ("0580/42/F/M/23","Q12","Graph of y = tan x; solve tan x = 1/3")]},
+ {id:"t65",n:"6.5",t:"Non-right-angled triangles",tier:"Extended only",x:1,
+  cov:["Sine rule","Cosine rule","Finding missing sides","Finding missing angles","Area of a triangle using ½ab sin C"],
+  key:`<p class="f">a/sin A = b/sin B = c/sin C</p><p class="f">a² = b² + c² − 2bc cos A</p><p class="f">Area = ½ab sin C</p><p>Sine rule: you know a side and its opposite angle. Cosine rule: two sides and the angle between them, or all three sides. A negative cosine means the angle is obtuse.</p>`,
+  ex:[{q:"In triangle ABC, AB = 8 cm, AC = 11 cm and angle BAC = 52°. Find BC.",lab:"Cosine rule: missing side",
+   st:[["Two sides and the angle between them: cosine rule.","BC² = 11² + 8² − 2 × 11 × 8 × cos 52°",""],["Calculate.","BC² = 185 − 108.356… = 76.643…",""],["Square root and round.","BC = 8.75 cm",""]],a:"BC = 8.75 cm"},
+   {q:"A triangle has sides 7 cm, 9 cm and 12 cm. Find the largest angle.",lab:"Cosine rule: missing angle",
+   st:[["The largest angle is opposite the longest side (12 cm).","cos C = (7² + 9² − 12²) ÷ (2 × 7 × 9)",""],["Calculate.","cos C = −14 ÷ 126 = −0.111…","Negative, so obtuse"],["Use the inverse.","C = 96.4°",""]],a:"96.4°"},
+   {q:"In triangle ABC, angle B = 40°, angle C = 75° and AC = 9 cm. Find AB.",lab:"Sine rule: missing side",
+   st:[["AC is opposite B and AB is opposite C.","AB ÷ sin 75° = 9 ÷ sin 40°",""],["Rearrange and calculate.","AB = 9 × sin 75° ÷ sin 40° = 13.52…",""],["Round.","AB = 13.5 cm",""]],a:"AB = 13.5 cm"},
+   
+   {q:"Triangle ABC has AB = 8 cm, AC = 11 cm and angle BAC = 52°. Find its area.",lab:"Area = ½ab sin C",
+   st:[["Use the two sides either side of the angle.","Area = ½ × 11 × 8 × sin 52°",""],["Calculate and round.","Area = 34.67… = 34.7 cm²","Units squared"]],a:"34.7 cm²"}],
+  pp:[PQ("0580/42/O/N/24","Q7(a)(ii), (iii), (vi)","Sine rule, angle, area of a field"),PQ("0580/42/M/J/24","Q6(a), (b)","Cosine rule, then sine rule"),PQ("0580/42/F/M/24","Q6(a), (b)","Sine rule, then cosine rule"),PQ("0580/42/O/N/23","Q7(b), Q7(c)(i), (ii)","Missing angle; ½ab sin C; cosine rule"),PQ("0580/42/M/J/23","Q7","Sine/cosine rule with bearings"),PQ("0580/42/F/M/23","Q10(c), (d)","Non-right-angled lengths and angles"),PQ("0580/22/F/M/24","Q20","Area using ½ab sin C"),PQ("0580/22/M/J/23","Q17","Finding an angle from the area")]},
+ {id:"t66",n:"6.6",t:"Pythagoras and trigonometry in 3D",tier:"Extended only",x:1,
+  cov:["3D Pythagoras","3D trigonometry","Finding lengths in 3D shapes","Finding angles in 3D shapes","Angle between a line and a plane"],
+  key:`<p class="f">Cuboid diagonal: d² = l² + w² + h²</p><p>Find a right-angled triangle inside the shape and draw it flat. The angle between a line and a plane sits between the line and its shadow (projection) on the plane.</p>`,
+  ex:[{q:"A cuboid is 8 cm long, 6 cm wide and 5 cm high. Find (a) the length of the space diagonal and (b) the angle it makes with the base.",lab:"Length and angle in 3D",
+   st:[["First find the diagonal of the base.","base diagonal = √(8² + 6²) = 10 cm",""],["Use 3D Pythagoras for the space diagonal.","d = √(10² + 5²) = √125 = 11.18… = 11.2 cm",""],["The angle with the base is in the triangle with the base diagonal (adjacent) and height (opposite).","tan θ = 5 ÷ 10","Line and its shadow"],["Use the inverse and round.","θ = 26.6°",""]],a:"(a) 11.2 cm (b) 26.6°"}],
+  pp:[PQ("0580/42/M/J/25","Q27","Angle between a cube's diagonal and its base"),PQ("0580/42/M/J/24","Q4(c)","Angle between AG and the base of a cuboid"),PQ("0580/42/M/J/23","Q10(b)","Angle in a cuboid, with bounds"),PQ("0580/22/F/M/23","Q22","Angle between a line and a plane in a prism")]}];
+const ppLink=c=>{const r=trig.find(t=>t[0]===c);return r?`<a href="${r[4]}" target="_blank" rel="noopener">Open paper</a> · <a href="${r[5]}" target="_blank" rel="noopener">Mark scheme</a>`:""};
+const strip=h=>h.replace(/<[^>]+>/g,"").trim();
+const VIDS=[
+ {y:"CnHgqfBSgco",t:"Pythagoras' Theorem and how to use it",c:"Cognito",on:{t61:[0,1,2]}},
+ {y:"WFH_7n7hpHo",t:"Trigonometry (SOH CAH TOA)",c:"Cognito",on:{t62:[0,1,2,3]}},
+ {y:"pm8i-thxvCo",t:"What are bearings?",c:"Cognito",on:{t62:[4]}},
+ {y:"Y2px3FOt4Hk",t:"Sine and cosine rules",c:"IGCSE, GCSE & O Level",on:{t65:[0,1,2,3]}},
+ {y:"MBKmLYqjCLE",t:"How to find the area of a triangle",c:"Cognito",on:{t65:[4]}},
+ {y:"nlTq5nBpDvE",t:"1.1 Types of number: IGCSE Mathematics (0580)",c:"YouTube",on:{"n1-1-1":[0,1,2,3,4,10,11]}},
+ {y:"kHLwbPwvTtw",t:"HCF and LCM",c:"GCSE Maths",on:{"n1-1-1":[5,6,7,8,9]}},
+ {y:"kOIY8T99wh0",t:"Set Venn diagrams",c:"IGCSE, GCSE & O Level",on:{"n1-1-2":[0,1,2,3,4,5,6,7,8,9]}},
+ {y:"siw6VuotIQY",t:"Everything you need to know about IGCSE Sets and Venn Diagrams in 38 minutes",c:"YouTube",on:{"n1-1-2":[0,1,2,3,4,5,6,7,8,9]}},
+ {y:"gPuFFX8OHmQ",t:"IGCSE/O Level Maths: Sets and Venn diagrams",c:"YouTube",on:{"n1-1-2":[0,1,2,3,4,5,6,7,8,9]}},
+ {y:"VSPZ4gwmxyA",t:"IGCSE Mathematics, Chapter 1 Lesson 4: Powers, roots and indices",c:"IGCSE 0580",on:{"n1-1-3":[0,1,2,3,4,5]}},
+ {y:"RO0i-oj-0SA",t:"Powers and roots",c:"KS3/GCSE Maths",on:{"n1-1-3":[0,1,2,3,4,5]}},
+ {y:"zGFKb9GTbgE",t:"Converting improper fractions to and from mixed numbers",c:"KS3/GCSE Maths",on:{"n1-1-4":[0,1,2]}},
+ {y:"RQ4hPtYOh4E",t:"Simplifying fractions",c:"YouTube",on:{"n1-1-4":[3,4]}},
+ {y:"uXFMQvKnt4w",t:"Fractions, decimals and percentages",c:"The GCSE Maths Tutor",on:{"n1-1-4":[5,6,7,8]}},
+ {y:"zNe2qXCDPIM",t:"How to convert fractions to recurring decimals",c:"Cognito",on:{"n1-1-4":[9,11]}},
+ {y:"K5FhK9Nc4bY",t:"Writing recurring decimals as fractions",c:"The GCSE Maths Tutor",on:{"n1-1-4":[10]}},
+ {y:"KB2GPAamr8k",t:"Ordering numbers (including negatives)",c:"Corbettmaths",on:{"n1-1-5":[0,1]}},
+ {y:"gOmj58JdxL8",t:"Ordering fractions, decimals and percentages",c:"Corbettmaths",on:{"n1-1-5":[2,3,4]}},
+ {y:"Emq5lunry9o",t:"Ordering and comparing numbers using inequality symbols",c:"BossMaths",on:{"n1-1-5":[5,6]}},
+ {y:"EwpJCOsX9EI",t:"The four operations (100 Days to Go revision)",c:"Corbettmaths",on:{"n1-1-6":[0,1,2,3]}},
+ {y:"U5-NTDLdv-U",t:"Dealing with negative numbers",c:"YouTube",on:{"n1-1-6":[4]}},
+ {y:"3fY1AqnrUhQ",t:"How to add and subtract fractions",c:"Cognito",on:{"n1-1-6":[5]}},
+ {y:"qeWRewXB91g",t:"How to multiply and divide fractions",c:"Cognito",on:{"n1-1-6":[5]}},
+ {y:"XLRJ8y5duc0",t:"Multiplying decimals",c:"Corbettmaths",on:{"n1-1-6":[6]}},
+ {y:"ziCjq2YrsE4",t:"Division by decimals",c:"Corbettmaths",on:{"n1-1-6":[6]}},
+ {y:"CJMeYvS-NUo",t:"Arithmetic with mixed numbers",c:"Mr Jeffery",on:{"n1-1-6":[7]}},
+ {y:"70cAYYCJBuQ",t:"How to use BODMAS (order of operations)",c:"Cognito",on:{"n1-1-6":[8,9]}},
+ {y:"E9xEeT0_zqk",t:"All of IGCSE laws of indices: what you need to know",c:"YouTube",on:{"n1-1-7":[0,1,2,3,4,5,6,7,8,9]}},
+ {y:"T-MluIgPLd4",t:"Everything about indices you need to know for GCSE",c:"YouTube",on:{"n1-1-7":[0,1,2,3,4,5,6,7,8,9]}},
+ {y:"QI1RHk8Q_FQ",t:"IGCSE/O Level Maths: Indices (concepts and past papers)",c:"YouTube",on:{"n1-1-7":[0,1,2,3,4,5,6,7,8,9]}},
+ {y:"s7meFR3BKxs",t:"Fractional indices",c:"GCSE Higher Maths",on:{"n1-1-7":[3]}},
+ {y:"nj7GeAWJsBg",t:"All of IGCSE standard form in 20 minutes",c:"YouTube",on:{"n1-1-8":[0,1,2,3,4,5]}},
+ {y:"H3ewmorcYjU",t:"What is standard form? (Part 1/4)",c:"Cognito",on:{"n1-1-8":[0]}},
+ {y:"cW8e4KknHS8",t:"How to convert numbers into standard form (Part 2/4)",c:"Cognito",on:{"n1-1-8":[1,2]}},
+ {y:"u3FZaXs3hDE",t:"How to multiply and divide in standard form (Part 3/4)",c:"Cognito",on:{"n1-1-8":[3,4]}},
+ {y:"5iGgvtBDKKk",t:"How to add or subtract in standard form (Part 4/4)",c:"Cognito",on:{"n1-1-8":[5]}},
+ {y:"qRL_taeUAPw",t:"How to round to decimal places",c:"Cognito",on:{"n1-1-9":[0]}},
+ {y:"-X0amVzMKFo",t:"How to round numbers to significant figures",c:"Cognito",on:{"n1-1-9":[1]}},
+ {y:"JTQ2Wh5E2js",t:"How to estimate in maths",c:"Cognito",on:{"n1-1-9":[2,3,4]}},
+ {y:"qd9PvihkdS4",t:"How to estimate the square root of non-square numbers",c:"Cognito",on:{"n1-1-9":[2]}},
+ {y:"xyb6HMDbrKk",t:"Estimation (non-calculator) for 0580 Paper 2",c:"YouTube",on:{"n1-1-9":[2,3,4]}},
+ {y:"ju_s78hxQOE",t:"Estimating calculations by rounding to 1 significant figure",c:"YouTube",on:{"n1-1-9":[3]}},
+ {y:"IRLYK-PRW1s",t:"Everything you need to know about IGCSE upper and lower bounds in 27 minutes",c:"YouTube",on:{"n2-1-10":[0,1,2,3,4,5]}},
+ {y:"kP1lZuKZjzg",t:"Bounds and error intervals",c:"YouTube",f:1,on:{"n2-1-10":[0,1,2,3]}},
+ {y:"amXEukN42wY",t:"Upper and lower bounds: harder calculations",c:"GCSEMathsPro",f:1,on:{"n2-1-10":[4,5]}},
+ {y:"STTmr1bKa60",t:"All of IGCSE Maths ratio: what you need to know",c:"Ginger Mathematician",on:{"n2-1-11":[0,1,2,3,4,5,6,7,8]}},
+ {y:"bIzZWMWoq8c",t:"All of ratio in 30 minutes",c:"The GCSE Maths Tutor",f:1,on:{"n2-1-11":[0,1,2,3,4,5,6,7,8]}},
+ {y:"8xJjRX-qavI",t:"IGCSE CAIE Maths: Ratio and proportion (Part 1)",c:"Centaurus Academy",f:1,on:{"n2-1-11":[0,1,3,8]}},
+ {y:"UcPVAh4igpI",t:"What are ratios and how to simplify them (Part 1)",c:"Cognito",on:{"n2-1-11":[0,1]}},
+ {y:"0loUi7GI-wY",t:"Simplifying harder ratios (Part 2)",c:"Cognito",on:{"n2-1-11":[1]}},
+ {y:"oIHRXW4v8yk",t:"How to scale up ratios",c:"Cognito",on:{"n2-1-11":[2,5]}},
+ {y:"c9RH8_zl50g",t:"Sharing using ratio",c:"YouTube",f:1,on:{"n2-1-11":[3,4]}},
+ {y:"6XpBX-7cDPE",t:"Using scales on maps and scale diagrams",c:"Cognito",on:{"n2-1-11":[6]}},
+ {y:"03JX5c2AY8M",t:"How to solve best buy questions",c:"Cognito",on:{"n2-1-11":[7]}},
+ {y:"5-yGnKdei_g",t:"GCSE and IGCSE Maths: Speed, distance and time",c:"YouTube",f:1,on:{"n2-1-12":[0,1,2]}},
+ {y:"jcv51f9emok",t:"Speed, distance, time (including different units)",c:"YouTube",f:1,on:{"n2-1-12":[0,1,2,4]}},
+ {y:"Nf443CPKx1o",t:"Average speed problems: IGCSE Core and Extended",c:"YouTube",f:1,on:{"n2-1-12":[3]}},
+ {y:"AUznpl8tEb4",t:"Compound measures: speed, density and pressure",c:"YouTube",f:1,on:{"n2-1-12":[5,6]}},
+ {y:"uHYywMkaZC8",t:"Multipliers: percentages of amounts, increase and decrease",c:"Corbettmaths",f:1,on:{"n2-1-13":[0,2,3]}},
+ {y:"zlF1O62X_Zc",t:"How to express one number as a percentage of another",c:"Cognito",on:{"n2-1-13":[1]}},
+ {y:"MTxNPBupKMo",t:"Percentage increase and decrease (multiplier method)",c:"Cognito",on:{"n2-1-13":[2,3]}},
+ {y:"KNc9gQSm24o",t:"Percentage change",c:"YouTube",f:1,on:{"n2-1-13":[4]}},
+ {y:"dIeb2ryQ1ko",t:"Reverse percentages: the cost before the discount",c:"Cognito",on:{"n2-1-13":[5]}},
+ {y:"fqDOKz2m5rY",t:"How to calculate simple interest",c:"Cognito",on:{"n2-1-13":[6]}},
+ {y:"q5nMqzQ65YM",t:"Compound interest and reverse percentages",c:"YouTube",f:1,on:{"n2-1-13":[7,8,9]}},
+ {y:"4fIjSemw2NM",t:"Exponential growth and decay questions: IGCSE 0580",c:"YouTube",f:1,on:{"n2-1-13":[10],"n2-1-17":[0,1,2,3,4,5]}},
+ {y:"8fu23JZRHEM",t:"Exponential growth and decay: O Level and IGCSE exam questions",c:"YouTube",f:1,on:{"n2-1-17":[0,1,2,3,4,5]}},
+ {y:"shSNF5M17aI",t:"All of IGCSE 0580 surds: what you need to know",c:"Ginger Mathematician",f:1,on:{"n2-1-18":[0,1,2,3,4,5]}},
+ {y:"_0Qgh9eKKwA",t:"10 calculator tricks you need before your maths exam",c:"YouTube",on:{"n2-1-14":[0,1,2,3,4,5]}},
+ {y:"1eGBtqkqB3w",t:"10 calculator tricks you didn't know you needed",c:"YouTube",on:{"n2-1-14":[0,1,2,3,4,5]}},
+ {y:"BVAaa0FaZWU",t:"Complete a table and graph using TABLE mode on a Casio calculator",c:"YouTube",on:{"n2-1-14":[0]}},
+ {y:"xXexonWdMgI",t:"IGCSE/GCSE/O Level Maths: Time (conversion, addition and subtraction)",c:"YouTube",on:{"n2-1-15":[0,1,2,3]}},
+ {y:"NY5XRk4nUKA",t:"Time calculations made easy: IGCSE and O Level",c:"ReMathable",on:{"n2-1-15":[0,2,3,5]}},
+ {y:"0nPuCgkc77E",t:"How to add and subtract time in hours and minutes",c:"YouTube",on:{"n2-1-15":[2,3]}},
+ {y:"2_Iyn4EfBMw",t:"Converting hours to minutes and minutes to hours",c:"YouTube",on:{"n2-1-15":[1]}},
+ {y:"Jfetb2E48No",t:"Time: 12 and 24-hour clocks and world time zones",c:"YouTube",f:1,on:{"n2-1-15":[4]}},
+ {y:"IuUeh21804U",t:"Exchange rates: converting currencies (GCSE/IGCSE)",c:"Save My Exams",f:1,on:{"n2-1-16":[0,1]}},
+ {y:"BYFAHxPGohs",t:"IGCSE Maths: calculations involving currency",c:"Attaiin",f:1,on:{"n2-1-16":[0,1,5]}},
+ {y:"UYtwSXE_4Ag",t:"IGCSE 0580 past paper questions: cost price, selling price, profit and loss",c:"YouTube",f:1,on:{"n2-1-16":[2,4,5]}},
+ {y:"PeKf5TvyBw4",t:"Percentage profit and loss (O Level/IGCSE 0580)",c:"YouTube",f:1,on:{"n2-1-16":[4]}},
+ {y:"zZZ3XMqvgjg",t:"GCSE Maths: using algebraic notation and substituting into formulae",c:"YouTube",f:1,on:{"a-2-1":[0,1,3,4]}},
+ {y:"QvxWrYtzrtM",t:"Expressions vs equations",c:"Cognito",on:{"a-2-1":[1,2]}},
+ {y:"oGFLF_mpXH8",t:"Substitution (Higher and Foundation)",c:"The GCSE Maths Tutor",f:1,on:{"a-2-1":[3,4]}},
+ {y:"YdSaDbvRBHs",t:"Using algebraic formulae (GCSE/IGCSE)",c:"YouTube",f:1,on:{"a-2-1":[4]}},
+ {y:"G4XpJH7a7eI",t:"Substituting positive and negative numbers",c:"YouTube",f:1,on:{"a-2-1":[5]}},
+ {y:"honqw6r8uQY",t:"How to simplify algebraic expressions",c:"Cognito",on:{"a-2-2":[0,1]}},
+ {y:"p4xLly9IcK0",t:"Everything expanding brackets in 20 minutes",c:"YouTube",f:1,on:{"a-2-2":[2,3,4]}},
+ {y:"Dvo1Q-yBBhk",t:"How to expand double brackets",c:"Cognito",on:{"a-2-2":[3]}},
+ {y:"7PmCEF0_Yrk",t:"Expanding triple brackets",c:"Cognito",on:{"a-2-2":[4]}},
+ {y:"yIShSwge8bw",t:"Factorising",c:"The GCSE Maths Tutor",f:1,on:{"a-2-2":[5]}},
+ {y:"PThDV22GscQ",t:"Factorising by grouping (IGCSE/GCSE)",c:"ExplainingMaths",f:1,on:{"a-2-2":[6]}},
+ {y:"JmyBxpYPIS0",t:"What is the difference of two squares (DOTS)?",c:"Cognito",on:{"a-2-2":[7]}},
+ {y:"CPzWzl3U5Gg",t:"Factorising quadratics",c:"The GCSE Maths Tutor",f:1,on:{"a-2-2":[8,9]}},
+ {y:"Q9dNpUAdFzk",t:"Factorising cubic expressions (GCSE Higher)",c:"YouTube",f:1,on:{"a-2-2":[10]}},
+ {y:"ov3r4hXBU98",t:"Completing the square (Part 1)",c:"Cognito",on:{"a-2-2":[11],"a-2-5":[11]}},
+ {y:"IEqawIOPWrQ",t:"Completing the square made easy",c:"YouTube",on:{"a-2-2":[11],"a-2-5":[11]}},
+ {y:"_5WXn5WoEmk",t:"All of iGCSE Algebraic Fractions: What you need to know",c:"Ginger Mathematician",f:1,on:{"a-2-3":[0,1,2,3,4,5,6]}},
+ {y:"uk9RodwMA_c",t:"Tricks to simplify algebraic fractions fast (GCSE/IGCSE)",c:"YouTube",f:1,on:{"a-2-3":[0,1,2,3,4,5,6]}},
+ {y:"YtHMjuB9f_g",t:"Algebraic fractions: add, subtract, multiply, divide",c:"YouTube",f:1,on:{"a-2-3":[1,2,3,4]}},
+ {y:"KADD7JZTlm4",t:"Simplifying algebraic fractions",c:"YouTube",f:1,on:{"a-2-3":[0,6]}},
+ {y:"G-Y71KrAoMw",t:"Algebra word problems (concept and past papers)",c:"Mathlete by Saad",f:1,on:{"a-2-5":[0]}},
+ {y:"9FuR91H8EVU",t:"How to solve algebraic equations (Part 1 of 3)",c:"Cognito",f:1,on:{"a-2-5":[1]}},
+ {y:"PR1jgcArwWo",t:"How to solve algebraic equations (Part 2 of 3)",c:"Cognito",f:1,on:{"a-2-5":[1,2]}},
+ {y:"BMOwI2Bidm0",t:"Solving linear equations (brackets,fractions,both sides)",c:"GCSE Maths Tutor",f:1,on:{"a-2-5":[1,2,3,4]}},
+ {y:"aSgBA_Aaf-A",t:"How to solve equations with algebraic fractions",c:"YouTube",f:1,on:{"a-2-5":[3]}},
+ {y:"_BYxuxEIZqw",t:"How to rearrange formulas",c:"Cognito",f:1,on:{"a-2-5":[5,6]}},
+ {y:"5lcefrczJlE",t:"Rearranging formulas Part 2: when the subject appears twice",c:"Cognito",f:1,on:{"a-2-5":[5,6]}},
+ {y:"68hMhae269k",t:"Simultaneous equations: elimination method",c:"Cognito",f:1,on:{"a-2-5":[7,8]}},
+ {y:"1dkJT3hoMgI",t:"Solving simultaneous equations by substitution",c:"YouTube",f:1,on:{"a-2-5":[7,8]}},
+ {y:"3kE_Q-JdlO4",t:"Factorising quadratics Part 1 (x² coefficient is 1)",c:"Cognito",f:1,on:{"a-2-5":[9]}},
+ {y:"nfLb8MPO99U",t:"Factorising quadratics Part 2 (x² coefficient more than 1)",c:"Cognito",f:1,on:{"a-2-5":[9]}},
+ {y:"maejPmUzqpM",t:"Solving quadratics using the quadratic formula",c:"Cognito",f:1,on:{"a-2-5":[10]}},
+ {y:"Lq4mKm14110",t:"Inequalities 1: intro, symbols and number lines",c:"YouTube",f:1,on:{"a-2-6":[0,1,3,4,5]}},
+ {y:"u-YNzmlZWeg",t:"Solving inequalities with 1 inequality sign (Part 2)",c:"Cognito",f:1,on:{"a-2-6":[2]}},
+ {y:"L_AfY1Bqosk",t:"Solving inequalities with 2 inequality signs (Part 3)",c:"Cognito",f:1,on:{"a-2-6":[2]}},
+ {y:"VeT9HYKY3yM",t:"Inequalities 2: solving, including brackets and fractions",c:"YouTube",f:1,on:{"a-2-6":[2,6]}},
+ {y:"b9ODSx3RJAE",t:"Inequalities on a graph (Part 4)",c:"Cognito",f:1,on:{"a-2-6":[7,8]}},
+ {y:"RpufI-AD7U8",t:"Coordinate geometry and graphs of inequalities",c:"Mathlete by Saad",f:1,on:{"a-2-6":[7,8]}},
+ {y:"ChrX2MNLQX8",t:"Inequality regions",c:"YouTube",f:1,on:{"a-2-6":[7,8]}},
+ {y:"zVySDM6wttk",t:"Number sequences (concepts and past papers)",c:"Mathlete by Saad",on:{"a-2-7":[0,1,2,3,4,5,6,7]}},
+ {y:"LAaXgMC_FKY",t:"Number sequences (past papers)",c:"Mathlete by Saad",on:{"a-2-7":[4,5,6,7]}},
+ {y:"hsMnQnmirqk",t:"Number sequences continued (concepts and past papers)",c:"Mathlete by Saad",on:{"a-2-7":[8,9,10,11,12]}},
+ {y:"N6pnoRYuiqI",t:"Number sequences continued (past papers)",c:"Mathlete by Saad",on:{"a-2-7":[8,9,10,11,12]}},
+ {y:"bw9DICA8TDU",t:"iGCSE sequences past paper questions",c:"Ginger Mathematician",f:1,on:{"a-2-7":[5,7,9,12]}},
+ {y:"871OBfK5o2M",t:"Types of number sequences: arithmetic vs geometric",c:"Cognito",f:1,on:{"a-2-7":[0,1,2,4,10]}},
+ {y:"RAjTpz3yQ3Q",t:"nth term of arithmetic sequences",c:"Cognito",f:1,on:{"a-2-7":[3,5]}},
+ {y:"jANSRGgOip8",t:"Quadratic sequences",c:"GCSE Maths Tutor",f:1,on:{"a-2-7":[6,7]}},
+ {y:"d1cTpn-dJUc",t:"Finding the nth term of a cubic sequence (IGCSE 0580)",c:"YouTube",f:1,on:{"a-2-7":[8,9]}},
+ {y:"SyW6YvGSiJM",t:"Cubic and exponential sequences (IGCSE 0580)",c:"YouTube",f:1,on:{"a-2-7":[8,11]}},
+ {y:"SWlqZsKKi04",t:"Geometric progressions",c:"GCSE Maths Tutor",f:1,on:{"a-2-7":[10,11]}},
+ {y:"CU9EqGFT2os",t:"All of iGCSE Variation and Proportion: the ultimate guide",c:"Ginger Mathematician",f:1,on:{"a-2-8":[0,1,2,3,4,5,6,7,8,9]}},
+ {y:"GKaW8q0HSYE",t:"IGCSE crash course: proportion in 30 minutes (0580)",c:"YouTube",f:1,on:{"a-2-8":[0,1,2,3,4,5,6,7,8,9]}},
+ {y:"z9JlSDzSy3c",t:"What does directly proportional mean?",c:"Cognito",f:1,on:{"a-2-8":[0,2,3]}},
+ {y:"eGKT1EFseJc",t:"Writing algebraic expressions for direct proportion",c:"Cognito",f:1,on:{"a-2-8":[0,2,8,9]}},
+ {y:"OCZSFmHnNI4",t:"What does inversely proportional mean?",c:"Cognito",f:1,on:{"a-2-8":[1,2]}},
+ {y:"jS1nZxswjqs",t:"Direct proportion: square, cube and square root",c:"YouTube",f:1,on:{"a-2-8":[4,5,6,8,9]}},
+ {y:"9pWRXUSbCEo",t:"Direct and inverse proportion: easy win in exams",c:"YouTube",f:1,on:{"a-2-8":[4,5,8,9]}},
+ {y:"lAkRjwMo7NY",t:"Direct and inverse proportion",c:"GCSE Maths Tutor",f:1,on:{"a-2-8":[0,1,8,9]}},
+ {y:"3P6UfswmK8Q",t:"IGCSE proportion / variation past paper questions",c:"YouTube",f:1,on:{"a-2-8":[8,9]}},
+ {y:"v9yR-ZdKiD4",t:"O Level/IGCSE Math: Kinematics",c:"Mathlete by Saad",f:1,on:{"a-2-9":[0,2,3,4,6,7,8,9,10,11]}},
+ {y:"VJefeYJL3uE",t:"Velocity-time graphs: acceleration and distance travelled",c:"Cognito",f:1,on:{"a-2-9":[3,6,8,9,10,11]}},
+ {y:"0D1tAcZbWy8",t:"IGCSE Maths: distance-time and speed-time graphs",c:"YouTube",f:1,on:{"a-2-9":[0,2,3,4]}},
+ {y:"B6ADkp5VdWc",t:"Drawing distance-time graphs",c:"YouTube",f:1,on:{"a-2-9":[1,2,4]}},
+ {y:"2OPzQl5Ddh0",t:"Kinematics 2: speed-time graphs (O Level 4024 / IGCSE 0580)",c:"YouTube",f:1,on:{"a-2-9":[3,8,9,10,11]}},
+ {y:"erzKyR0aAtQ",t:"Speed-time graphs (GCSE/IGCSE)",c:"YouTube",f:1,on:{"a-2-9":[3,8,9,10,11]}},
+ {y:"a-vjlVK42bo",t:"Conversion graphs and rate of change",c:"Mr Morley Maths",f:1,on:{"a-2-9":[0,5,7]}},
+ {y:"xYUuiDf5KPw",t:"Estimating areas and gradients of graphs",c:"Save My Exams",f:1,on:{"a-2-9":[7,11,12]}},
+ {y:"vADfOI5rDe8",t:"Graphs of functions (concepts and past papers)",c:"Mathlete by Saad",f:1,on:{"a-2-10":[0,1,2,3,4,5,6,7,8,9,10,11,12,13]}},
+ {y:"D9EaiakGw-4",t:"Graphs of functions (past papers)",c:"Mathlete by Saad",f:1,on:{"a-2-10":[9,10,11,12,13]}},
+ {y:"64At2bHnDPo",t:"Graphs of functions (past paper questions)",c:"Mathlete by Saad",f:1,on:{"a-2-10":[9,10,11,13]}},
+ {y:"VM3i6-gvKSA",t:"Plot a straight line using a table of coordinates",c:"Cognito",f:1,on:{"a-2-10":[0,1,2],"c-3-2":[0,1,2,3]}},
+ {y:"fV6zQwIMUx8",t:"How do you plot a quadratic curve?",c:"Cognito",f:1,on:{"a-2-10":[0,1,3]}},
+ {y:"1xmdZ2Wqznc",t:"What are reciprocal graphs?",c:"Cognito",f:1,on:{"a-2-10":[4],"a-2-11":[3,9,10,11]}},
+ {y:"3G8uFHEdqH0",t:"Solving simultaneous equations using graphs",c:"Cognito",f:1,on:{"a-2-10":[12]}},
+ {y:"Tenfy4ZTGhg",t:"Cubic, reciprocal and exponential graphs",c:"YouTube",f:1,on:{"a-2-10":[5,6,8,14],"a-2-11":[2,3,4,9,10,11]}},
+ {y:"0tkdKYuOypE",t:"Recognising graphs",c:"YouTube",f:1,on:{"a-2-10":[8]}},
+ {y:"gjOyGNG2uII",t:"Solve quadratic equations using graphs: roots and turning points",c:"YouTube",f:1,on:{"a-2-10":[3,10]}},
+ {y:"cptHPWbLxRE",t:"Using graphs to solve equations (IGCSE Extended past paper)",c:"YouTube",f:1,on:{"a-2-10":[5,10,11,13]}},
+ {y:"xXhVAgU2vy0",t:"Solving quadratic equations graphically (IGCSE)",c:"YouTube",f:1,on:{"a-2-10":[10,11,13]}},
+ {y:"aMyf1kRwFlM",t:"Curve sketching Part 1 (linear, quadratic, cubic)",c:"Mathlete by Saad",f:1,on:{"a-2-11":[0,1,2,5,6,7,8]}},
+ {y:"QthW88icNQE",t:"Curve sketching Part 2 (rational, exponential and asymptotes)",c:"Mathlete by Saad",f:1,on:{"a-2-11":[3,4,9,10,11]}},
+ {y:"2A5jALF04Hs",t:"All of iGCSE 0580 Sketching Curved Graphs",c:"Ginger Mathematician",f:1,on:{"a-2-11":[1,2,3,4,5,6,7,9,10,11]}},
+ {y:"wCA1VskgTag",t:"What are cubic graphs and how to plot them",c:"Cognito",f:1,on:{"a-2-11":[2]}},
+ {y:"WaF2gjHj5dk",t:"Sketching all types of graphs",c:"YouTube",f:1,on:{"a-2-11":[1,2,3,4,5]}},
+ {y:"KO_hwmCB_Ks",t:"Completing the square and sketching quadratics",c:"YouTube",f:1,on:{"a-2-11":[1,5,6,7,8,12]}},
+ {y:"XjqQOn3lbx0",t:"Finding a turning point using completed square form",c:"YouTube",f:1,on:{"a-2-11":[6,7,12]}},
+ {y:"yhNKawQHBIk",t:"Differentiation",c:"Corbettmaths",on:{"a-2-12":[0,1,2,3,4,5,6,7,8]}},
+ {y:"XWGlr-wtnf8",t:"Differentiation (power rule)",c:"1st Class Maths",on:{"a-2-12":[1,2,3,4,5,6]}},
+ {y:"N1odluE2jGk",t:"Differentiation (power rule): exam question solutions",c:"1st Class Maths",on:{"a-2-12":[1,2,3,4,5,6]}},
+ {y:"7D8f4ACZLmY",t:"Differentiation (gradients, tangents and normals)",c:"1st Class Maths",on:{"a-2-12":[7,8]}},
+ {y:"-DAV6_Y6VAA",t:"Differentiation (gradients, tangents and normals): exam question solutions",c:"1st Class Maths",on:{"a-2-12":[7,8]}},
+ {y:"y9M6kmgSnw8",t:"Differentiation (maxima and minima)",c:"1st Class Maths",on:{"a-2-12":[9,10,11,12,13,14]}},
+ {y:"jaDgVtt8_hw",t:"Differentiation (maxima and minima): exam question solutions",c:"1st Class Maths",on:{"a-2-12":[9,10,11,12,13,14]}},
+ {y:"ZRQJGecu1fs",t:"Function notation",c:"1st Class Maths",on:{"a-2-13":[0,1,2]}},
+ {y:"lSRehCwoxs8",t:"Composite functions",c:"1st Class Maths",on:{"a-2-13":[8,9,10]}},
+ {y:"1aBkyMVvlsU",t:"Inverse functions",c:"1st Class Maths",on:{"a-2-13":[6,7]}},
+ {y:"KA7lnihSN9U",t:"Function notation (IGCSE, GCSE and O Level)",c:"YouTube",on:{"a-2-13":[0,1,2]}},
+ {y:"KJuuqF6alRY",t:"Everything you need to know about IGCSE functions in 54 minutes",c:"YouTube",on:{"a-2-13":[0,1,2,3,4,5,6,7,8,9,10]}},
+ {y:"c171899RZmM",t:"Functions and equations",c:"1st Class Maths",on:{"a-2-13":[1,2]}},
+ {y:"I_Mys8RNt30",t:"Calculating with surds",c:"1st Class Maths",on:{"n2-1-18":[0,1,2,3,4]}},
+ {y:"auYQ38gjJzk",t:"Surds and brackets",c:"1st Class Maths",on:{"n2-1-18":[3,5]}},
+ {y:"IlspEkRvaVE",t:"Plotting and reading points on a coordinate grid (four quadrants)",c:"YouTube",f:1,on:{"c-3-1":[0,1,2,3,4,5,6,8]}},
+ {y:"5oGFVc7Dbn8",t:"How to plot points on a coordinate plane (all 4 quadrants)",c:"The Organic Chemistry Tutor",f:1,on:{"c-3-1":[0,1,2,3,4,6]}},
+ {y:"FNrig4nX5t8",t:"How to identify the quadrant of a point",c:"The Organic Chemistry Tutor",f:1,on:{"c-3-1":[6]}},
+ {y:"JPdAZPSrdYw",t:"Finding missing vertices of a rectangle and parallelogram",c:"YouTube",f:1,on:{"c-3-1":[7]}},
+ {y:"nUk47WSiS30",t:"What on Earth is y = mx + c",c:"Cognito",f:1,on:{"c-3-2":[0,4,8],"c-3-5":[0,1,2,9]}},
+ {y:"mhO_ANLBKXo",t:"Plotting a line by finding where it crosses the axes",c:"Cognito",f:1,on:{"c-3-2":[5,8]}},
+ {y:"Y6pzOMHeJTY",t:"IGCSE Maths (0580) Chapter 5: Straight line graphs",c:"YouTube",f:1,on:{"c-3-2":[0,1,4,8],"c-3-5":[0,3,4,5]}},
+ {y:"lzo0t6wqHXQ",t:"How do you draw the graph of ax + by = c? (iGCSE)",c:"YouTube",f:1,on:{"c-3-2":[5],"c-3-5":[6,8,9]}},
+ {y:"OHGzHSBNTQ0",t:"Graphing horizontal and vertical lines",c:"YouTube",f:1,on:{"c-3-2":[6,7],"c-3-5":[7]}},
+ {y:"zVSq5b3PPfY",t:"How to find the gradient of a straight line",c:"Cognito",f:1,on:{"c-3-3":[0,1,2,3,5,6,8]}},
+ {y:"T0g6M0YlXvk",t:"How to find the gradient using the coordinates of two points",c:"Cognito",f:1,on:{"c-3-3":[7]}},
+ {y:"YtHJP1rZ3pI",t:"Gradient of a line",c:"Corbettmaths",f:1,on:{"c-3-3":[5,6]}},
+ {y:"psWuCnpfqA0",t:"Gradient: positive, negative, zero and undefined",c:"YouTube",f:1,on:{"c-3-3":[0,1,2,3,4,6]}},
+ {y:"B0r_Z4M2Vpw",t:"Types of slope: positive, negative, undefined and zero",c:"YouTube",f:1,on:{"c-3-3":[1,2,3,4]}},
+ {y:"MpJUxVl_Egw",t:"How to find the midpoint of a line",c:"Cognito",f:1,on:{"c-3-4":[3,4]}},
+ {y:"30THiGyQh0A",t:"IGCSE crash course: coordinate geometry in 20 minutes (midpoint, gradient, distance)",c:"YouTube",f:1,on:{"c-3-3":[7],"c-3-4":[0,1,2,3,4,7]}},
+ {y:"OfrTW5t4B64",t:"Length of a line segment (distance between 2 points)",c:"The Maths Prof",f:1,on:{"c-3-4":[0,1,2,7]}},
+ {y:"ZTTz_4TIqug",t:"Length of a line segment formula: it's just Pythagoras",c:"YouTube",f:1,on:{"c-3-4":[0,1,2]}},
+ {y:"z9AobHPYzCw",t:"Pythagoras on a grid (distance between two coordinates)",c:"YouTube",f:1,on:{"c-3-4":[0,1]}},
+ {y:"9nQ1jaBJlYg",t:"Midpoint of a line (including working backwards)",c:"YouTube",f:1,on:{"c-3-4":[3,4,5,6]}},
+ {y:"hXQXXhOCYdI",t:"Using midpoints to find coordinates",c:"The Maths Prof",f:1,on:{"c-3-4":[5,6]}},
+ {y:"ys0Dxj-jKTk",t:"How to find the equation of a straight line (y = mx + c)",c:"Cognito",f:1,on:{"c-3-5":[0,1,2,3,4]}},
+ {y:"UdHaBsfatxc",t:"Finding the equation of a straight line from 2 sets of coordinates",c:"Cognito",f:1,on:{"c-3-5":[5]}},
+ {y:"HdlnBX82jxI",t:"Equation of a line: y = mx + c",c:"Corbettmaths",f:1,on:{"c-3-5":[0,1,2,9]}},
+ {y:"eoXzVBnGFWc",t:"Equations of vertical and horizontal lines",c:"YouTube",f:1,on:{"c-3-5":[7]}},
+ {y:"xzIkZUQjVWU",t:"Writing ax + by + c = 0 as y = mx + c",c:"YouTube",f:1,on:{"c-3-5":[8,9]}},
+ {y:"U5k0VuUFvIo",t:"Standard form of linear equations (ax + by + c = 0)",c:"YouTube",f:1,on:{"c-3-5":[6,8]}},
+ {y:"0SD0z2VMS7M",t:"Parallel lines",c:"Cognito",f:1,on:{"c-3-6":[0,1,2,3,4,5,6]}},
+ {y:"4WwjgQfPnPM",t:"How to find the equation of parallel lines",c:"ExplainingMaths",f:1,on:{"c-3-6":[4,5,6]}},
+ {y:"KZG5ByowCrA",t:"Perpendicular lines",c:"1st Class Maths",on:{"c-3-7":[0,1,2,3,4,5,6]}},
+ {y:"S-qGvHP1LBE",t:"Equation of a perpendicular bisector (O Level, A Level, IGCSE)",c:"YouTube",on:{"c-3-7":[7,8,9]}},
+ {y:"tXxIwT6ZSwQ",t:"Perpendicular lines",c:"Cognito",f:1,on:{"c-3-7":[0,1,2,3,4,5,6]}},
+ {y:"it13GsIMQeg",t:"Finding the equation of a perpendicular bisector",c:"The Maths Prof",f:1,on:{"c-3-7":[7,8,9]}},
+ {y:"M-nOEV2OcVo",t:"Problem involving trig ratios (with shortest distance)",c:"YouTube",on:{t62:[5]}},
+ {y:"uyKvSe6Ltgs",t:"Angle of elevation and depression word problems",c:"YouTube",on:{t62:[6]}},
+ {y:"PF2nmCVSUEs",t:"Exact trig values: hand trick",c:"FuseSchool",on:{t63:[0,1,2,3]}},
+ {y:"Cu5df8WSo7E",t:"IGCSE: Trigonometric graphs explained",c:"YouTube",on:{t64:[0,1,2,3]}},
+ {y:"I33Tqh4eekg",t:"IGCSE: Trigonometric equations explained",c:"YouTube",on:{t64:[4]}},
+ {y:"99CL-tNyNR0",t:"3D trigonometry and Pythagoras",c:"GCSE Higher Maths",on:{t66:[0,1,2,3,4]}},
+ {y:"uG8T-l9MziM",t:"All of IGCSE 3D trigonometry: what you need to know",c:"YouTube",on:{t66:[0,1,2,3,4]}}];
+const START=[{y:"csAOTDu36t0",t:"All the trigonometry equations you need to know",c:"Cognito",d:"a quick overview of which formula to use when"},{y:"TNgugGHU00A",t:"Everything you need to know about IGCSE Trigonometry in 55 minutes",c:"YouTube",d:"the whole topic in one go, great before a test"}];
+const vidsFor=u=>VIDS.filter(v=>v.on[u.id]);
+const covered=u=>new Set(vidsFor(u).flatMap(v=>v.on[u.id]));
+const vcard=(u,v)=>`<a class="vid" href="https://www.youtube.com/watch?v=${v.y}" target="_blank" rel="noopener"><div class="thumb"><span></span></div><div class="t"><b>${v.t}</b><small>${u.n} · ${v.c} · watch on YouTube</small>${v.f?`<small class="chk">Found by search: not yet checked</small>`:""}<small class="cv">Covers: ${v.on[u.id].map(i=>strip(u.cov[i])).join(", ")}</small></div></a>`;
+const vempty=(u,c)=>`<div class="vid empty"><div class="thumb"><span></span></div><div class="t"><b>${strip(c)}</b><small>${u.n} · ${u.tier} · video coming soon</small></div></div>`;
+const vblock=u=>{const cv=covered(u);return vidsFor(u).map(v=>vcard(u,v)).join("")+u.cov.map((c,i)=>cv.has(i)?"":vempty(u,c)).join("")};
+const TOPICAL=[{u:"https://pastopic.com/cambridge/mathematics-0580/topics/trigonometry",t:"Trigonometry topical questions",c:"Pastopic · IGCSE Maths 0580"}];
+$("topical").innerHTML=TOPICAL.map(x=>`<a class="tp" href="${x.u}" target="_blank" rel="noopener"><i>&#8599;</i><span><b>${x.t}</b><small>${x.c} · opens in a new tab</small></span></a>`).join("")+`<div class="tp empty"><i>+</i><span><b>More topical sets coming</b><small>Found a good one? Tell us in class.</small></span></div>`;
+$("start").innerHTML=START.map(v=>`<a class="start" href="https://www.youtube.com/watch?v=${v.y}" target="_blank" rel="noopener"><i></i><span><b>Overview: ${v.t}</b><small>${v.c} · ${v.d}</small></span></a>`).join("");
+$("smap").innerHTML=subs.map(u=>`<a href="#${u.id}"><b>${u.n}</b>${u.t}<small>${u.tier}</small></a>`).join("");
+$("subs").innerHTML=subs.map(u=>`<section class="band sub" id="${u.id}"><div class="wrap">
+ <div class="shead"><h2><i>${u.n}</i>${u.t}</h2><span class="tier ${u.x?"x":""}">${u.tier}</span></div>
+ <div class="sgrid"><div><b>What you need to know</b><ul class="cov">${u.cov.map(c=>`<li>${c}</li>`).join("")}</ul><div class="key"><b>Key facts</b>${u.key}</div>
+ <div class="pp">${ptLink(u.n)}<b>Past paper questions on this</b>${u.pp.length?`<ul>${u.pp.map(p=>`<li><b style="display:inline">${p.code} ${p.q}</b>: ${p.what}. ${ppLink(p.code)}</li>`).join("")}</ul>`:`<p class="muted" style="margin:0">${u.ppnote}</p>`}</div></div>
+ <div>${u.ex.map((e,j)=>`<div class="ex" data-ex="${u.id}-${j}" data-shown="0"><span class="lab">Example ${j+1} · ${e.lab}</span><p class="qtext">${e.q}</p><ol class="steps">${e.st.map(st=>`<li class="hide">${st[0]}<span class="m">${st[1]}</span>${st[2]?`<span class="note hand">${st[2]}</span>`:""}</li>`).join("")}</ol><div class="ans hide">Answer: ${e.a}</div><div class="ctrl"><button class="p" data-a="next">Show first step</button><button data-a="all">Show all</button><button data-a="reset">Hide</button></div></div>`).join("")}</div></div>
+ <div class="vids"><b>Videos for ${u.n}</b><div class="vgrid">${vblock(u)}</div></div>
+</div></section>`).join("");
+{let tot=0,got=0;$("vlist").innerHTML=subs.map(u=>u.cov.map((c,i)=>{tot++;const v=VIDS.find(x=>(x.on[u.id]||[]).includes(i));if(v)got++;return `<tr><td>${u.n}</td><td>${strip(c)}</td><td class="${v?"ok":"no"}">${v?v.t:"Needed"}</td></tr>`}).join("")).join("");$("vcount").textContent=`${got} of ${tot} points covered by ${VIDS.filter(v=>Object.keys(v.on).some(k=>k.startsWith("t6"))).length} videos`;}
+
+
+const series=[];for(let y=2025;y>=2016;y--)series.push(["November",y],["June",y],["March",y]);
+series.splice(0,1);
+const lists={1:"https://www.physicsandmathstutor.com/past-papers/gcse-maths/cie-igcse-paper-1/",2:"https://www.physicsandmathstutor.com/past-papers/gcse-maths/cie-igcse-paper-2/",3:"https://www.physicsandmathstutor.com/past-papers/gcse-maths/cie-igcse-paper-3/",4:"https://www.physicsandmathstutor.com/?p=21542"};
+const sname=([m,y])=>`${m} ${y}`;
+let tier="ext",vr=2,done={};
+try{done=JSON.parse(localStorage.getItem("mh-done")||"{}")}catch(e){}
+const url=(n,[m,y],t)=>encodeURI(`https://pmt.physicsandmathstutor.com/download/Maths/GCSE/Past-Papers/CIE/Paper-${n}/International/${t}/${m} ${y} (v${m==="March"?2:vr}) ${t}.pdf`);
+const links=(p,s)=>p===4?`<a href="${url(p,s,"QP")}" target="_blank" rel="noopener">Paper</a><a href="${url(p,s,"MS")}" target="_blank" rel="noopener">Mark scheme</a>`:`<a href="${lists[p]}" target="_blank" rel="noopener">Find it</a>`;
+function renderPapers(){const ps=tier==="ext"?[2,4]:[1,3];
+ let yr=0;
+ $("ptable").innerHTML=`<thead><tr><th>Series</th>${ps.map(p=>`<th>Paper ${p}</th>`).join("")}</tr></thead><tbody>${series.map(s=>{const head=s[1]!==yr?(yr=s[1],`<tr class="yr"><td colspan="3">${yr}${yr>=2025?" · new syllabus":""}</td></tr>`):"";return head+`<tr><td>${s[0]}</td>${ps.map(p=>{const k=sname(s)+"|Paper "+p;return `<td><div class="cell"><label><input type="checkbox" data-k="${k}" ${done[k]?"checked":""} aria-label="Done: Paper ${p} ${sname(s)}"></label><span class="lk">${links(p,s)}</span></div></td>`}).join("")}</tr>`}).join("")}</tbody>`;
+ const tot=series.length*ps.length,n=series.reduce((a,s)=>a+ps.filter(p=>done[sname(s)+"|Paper "+p]).length,0);
+ $("bar").style.width=(n/tot*100)+"%";$("ptxt").textContent=`${n} of ${tot} ${tier==="ext"?"Extended":"Core"} papers done`;}
+$("ptable").addEventListener("change",e=>{const k=e.target.dataset.k;if(!k)return;if(e.target.checked)done[k]=1;else delete done[k];try{localStorage.setItem("mh-done",JSON.stringify(done))}catch(_){}renderPapers()});
+$("tExt").onclick=()=>{tier="ext";$("tExt").setAttribute("aria-pressed","true");$("tCore").setAttribute("aria-pressed","false");renderPapers()};
+$("tCore").onclick=()=>{tier="core";$("tCore").setAttribute("aria-pressed","true");$("tExt").setAttribute("aria-pressed","false");renderPapers()};
+document.querySelectorAll("#vseg button").forEach(b=>b.onclick=()=>{vr=+b.dataset.v;document.querySelectorAll("#vseg button").forEach(x=>x.setAttribute("aria-pressed",x===b));renderPapers()});
+renderPapers();
+
+const vids=[
+ ["SOH CAH TOA: sin, cos and tan","Trigonometry · Core and Extended","WFH_7n7hpHo"],
+ ["How to find the area of a triangle","Mensuration · Core and Extended","MBKmLYqjCLE"],
+ ["Sine and cosine rules","Trigonometry · Extended","Y2px3FOt4Hk"],
+ ["Bearings without panic","Trigonometry · Extended",""]];
+
+
+
+const E=" <span class='ext'>(Extended)</span>";
+const sub=(n,t,tier,cov,key,ex)=>({n,t,tier,x:tier==="Extended only"?1:0,cov,key,ex,pp:[],ppnote:"Real past paper questions for this part are coming soon."});
+const ex=(q,lab,st,a)=>({q,lab,st,a});
+const CE="Core + Extended",XO="Extended only";
+const TOPICS=[
+{view:"number-1",key:"n1",topical:"https://pastopic.com/cambridge/mathematics-0580/topics/number",title:"Number: Part 1",intro:"Topic 1 of the Cambridge 0580 syllabus, sections 1.1 to 1.9: the building blocks you use in every other topic.",
+ other:["number-2","Go to Number: Part 2 (1.10 to 1.18)"],
+ subs:[
+ sub("1.1","Types of numbers",CE,["Natural numbers","Integers (positive, negative and zero)","Prime numbers","Square numbers","Cube numbers","Common factors","Common multiples","Highest Common Factor (HCF)","Lowest Common Multiple (LCM)","Prime factorisation","Rational and irrational numbers","Reciprocals"],
+  `<p>Prime: exactly two factors (1 and itself). 1 is not prime.</p><p>HCF: multiply the primes the numbers share. LCM: multiply every prime, using the highest power of each.</p><p>Rational numbers can be written as a fraction; irrational ones (like √2 or π) cannot. The reciprocal of x is 1/x.</p>`,
+  [ex("Find the HCF and LCM of 84 and 90.","HCF and LCM",[["Write each number as a product of primes.","84 = 2² × 3 × 7, 90 = 2 × 3² × 5","Use a factor tree"],["HCF: the primes both share, lowest powers.","HCF = 2 × 3 = 6",""],["LCM: every prime, highest powers.","LCM = 2² × 3² × 5 × 7 = 1260",""]],"HCF = 6, LCM = 1260")]),
+ sub("1.2","Sets",CE,["Set notation and language","Elements of a set","Universal sets","Empty sets","Subsets","Complements of sets","Union of sets","Intersection of sets","Number of elements in a set","Venn diagrams (2 sets: Core; up to 3 sets: Extended)"],
+  `<p class="f">A ∪ B union (in A or B or both) &nbsp; A ∩ B intersection (in both)</p><p class="f">A′ complement (not in A) &nbsp; n(A) number of elements &nbsp; ∅ empty set &nbsp; ⊆ subset &nbsp; ℰ universal set</p>`,
+  [ex("ℰ = {1, 2, 3, …, 12}, A = {even numbers}, B = {multiples of 3}. Find A ∩ B, n(A ∪ B) and A′.","Set notation",[["List each set.","A = {2, 4, 6, 8, 10, 12}, B = {3, 6, 9, 12}",""],["Intersection: in both.","A ∩ B = {6, 12}",""],["Union: in either. Count without repeats.","A ∪ B = {2, 3, 4, 6, 8, 9, 10, 12}, so n(A ∪ B) = 8","Don't count 6 and 12 twice"],["Complement: in ℰ but not in A.","A′ = {1, 3, 5, 7, 9, 11}",""]],"A ∩ B = {6, 12}; n(A ∪ B) = 8; A′ = {1, 3, 5, 7, 9, 11}")]),
+ sub("1.3","Powers and roots",CE,["Squares and square numbers","Square roots","Cubes and cube numbers","Cube roots","Other powers and roots","Calculating with powers and roots"],
+  `<p>Learn the squares up to 15² and the cubes 1³, 2³, 3³, 4³, 5³ and 10³ for the non-calculator paper.</p><p class="f">√144 = 12 &nbsp; ∛125 = 5 &nbsp; 2⁵ = 32</p>`,
+  [ex("Without a calculator, work out √144 + ∛125 − 2⁴.","Non-calculator",[["Work out each part.","√144 = 12, ∛125 = 5, 2⁴ = 16",""],["Combine.","12 + 5 − 16 = 1",""]],"1")]),
+ sub("1.4","Fractions, decimals and percentages",CE,["Proper fractions","Improper fractions","Mixed numbers","Equivalent fractions","Simplifying fractions","Converting fractions to decimals","Converting decimals to fractions","Converting fractions to percentages","Converting percentages to fractions and decimals","Recurring decimals"+E,"Recurring decimals to fractions"+E,"Fractions to recurring decimals"+E],
+  `<p>Fraction to decimal: divide the top by the bottom. Decimal to percentage: × 100.</p><p>Recurring decimal to fraction: let x = the decimal, multiply by 10, 100 or 1000 so the repeating part lines up, then subtract.</p>`,
+  [ex("Write 3/8 as a decimal and as a percentage.","Converting",[["Divide 3 by 8.","3 ÷ 8 = 0.375",""],["Multiply by 100 for the percentage.","0.375 × 100 = 37.5%",""]],"0.375 = 37.5%"),
+   ex("Write 0.363636… (0.3̇6̇) as a fraction in its simplest form.","Recurring decimal (Extended)",[["Two digits repeat, so multiply by 100.","x = 0.3636…, 100x = 36.3636…",""],["Subtract to remove the recurring part.","99x = 36",""],["Divide and simplify.","x = 36/99 = 4/11","Show all the algebra"]],"4/11")]),
+ sub("1.5","Ordering",CE,["Ordering positive numbers","Ordering negative numbers","Ordering fractions","Ordering decimals","Ordering percentages","Comparing quantities","Inequality symbols (=, ≠, <, >, ≤, ≥)"],
+  `<p>To order a mix of fractions, decimals and percentages, change them all to decimals first.</p><p>With negatives, the further from zero, the smaller: −7 &lt; −2.</p>`,
+  [ex("Write in order, smallest first: 0.62, 5/8, 61%, 3/5.","Mixed ordering",[["Change everything to decimals.","0.62, 0.625, 0.61, 0.6",""],["Order the decimals.","0.6, 0.61, 0.62, 0.625",""],["Write the original values.","3/5, 61%, 0.62, 5/8","Answer in the original form"]],"3/5, 61%, 0.62, 5/8")]),
+ sub("1.6","The four operations",CE,["Addition","Subtraction","Multiplication","Division","Operations with negative numbers","Operations with fractions","Operations with decimals","Operations with mixed numbers","Order of operations (BODMAS)","Calculations involving brackets"],
+  `<p>BODMAS: Brackets, Orders (powers), Division and Multiplication, Addition and Subtraction.</p><p>Adding or subtracting fractions: make the denominators the same first.</p><p>Mixed numbers: change to improper fractions first.</p><p class="f">Dividing: KCF (Keep, Change, Flip)</p><p>Keep the first fraction, Change ÷ to ×, Flip the second fraction.</p>`,
+  [ex("Work out 2/3 + 3/4.","Adding fractions",[["Find a common denominator: 12.","2/3 = 8/12, 3/4 = 9/12","Same bottom first"],["Add the tops.","8/12 + 9/12 = 17/12",""],["Write as a mixed number.","1 5/12",""]],"1 5/12"),
+   ex("Work out 1⅔ ÷ 2½, giving your answer in its simplest form.","Dividing mixed numbers (KCF)",[["Change to improper fractions.","5/3 ÷ 5/2",""],["KCF: Keep 5/3, Change ÷ to ×, Flip 5/2.","5/3 × 2/5","Keep, Change, Flip"],["Multiply tops and bottoms.","10/15",""],["Simplify.","2/3",""]],"2/3"),
+   ex("Work out 2¾ × 1⅓, giving your answer as a mixed number.","Mixed numbers",[["Change to improper fractions.","11/4 × 4/3",""],["Multiply tops and bottoms.","44/12 = 11/3",""],["Write as a mixed number.","3⅔",""]],"3⅔"),
+   ex("Work out 8 − 3 × (−2)².","BODMAS",[["Brackets and powers first.","(−2)² = 4","A negative squared is positive"],["Then multiply.","3 × 4 = 12",""],["Then subtract.","8 − 12 = −4",""]],"−4")]),
+ sub("1.7","Indices",CE,["Positive indices","Zero indices","Negative indices","Fractional indices"+E,"Multiplication law of indices","Division law of indices","Power of a power","Power of a product","Power of a quotient","Combining index laws"],
+  `<p class="f">aᵐ × aⁿ = aᵐ⁺ⁿ &nbsp; aᵐ ÷ aⁿ = aᵐ⁻ⁿ &nbsp; (aᵐ)ⁿ = aᵐⁿ</p><p class="f">a⁰ = 1 &nbsp; a⁻ⁿ = 1/aⁿ &nbsp; a^(1/n) = ⁿ√a &nbsp; a^(m/n) = (ⁿ√a)ᵐ</p>`,
+  [ex("Simplify (2x³)⁴ ÷ 4x⁵.","Combining laws",[["Power of a product: raise each part to the power 4.","(2x³)⁴ = 16x¹²",""],["Divide the numbers and subtract the powers.","16x¹² ÷ 4x⁵ = 4x⁷",""]],"4x⁷"),
+   ex("Find the value of 27^(−2/3).","Fractional and negative (Extended)",[["Negative power means reciprocal.","27^(−2/3) = 1 ÷ 27^(2/3)",""],["Denominator 3 means cube root; then square.","27^(2/3) = (∛27)² = 3² = 9","Root first, then power"],["Write the answer.","1/9",""]],"1/9")]),
+ sub("1.8","Standard form",CE,["Understanding standard form","Writing numbers in standard form","Converting standard form to ordinary numbers","Multiplication in standard form","Division in standard form","Addition and subtraction in standard form"],
+  `<p class="f">A × 10ⁿ where 1 ≤ A &lt; 10 and n is an integer</p><p>Multiplying: multiply the A parts, add the powers. Adding: change to ordinary numbers (or the same power of 10) first.</p>`,
+  [ex("Work out (3.2 × 10⁵) × (4 × 10⁻²). Give your answer in standard form.","Multiplying",[["Multiply the numbers and add the powers.","12.8 × 10³",""],["12.8 is not between 1 and 10, so adjust.","12.8 × 10³ = 1.28 × 10⁴","Check A is between 1 and 10"]],"1.28 × 10⁴")]),
+ sub("1.9","Estimation",CE,["Rounding to decimal places","Rounding to significant figures","Estimating calculations","Estimating using one significant figure","Checking whether answers are reasonable"],
+  `<p>To estimate, round every number to 1 significant figure, then work it out. Show the rounded numbers.</p><p>Significant figures start at the first non-zero digit.</p>`,
+  [ex("Estimate the value of (48.7 × 3.1) ÷ 0.52.","Estimating",[["Round each number to 1 s.f.","(50 × 3) ÷ 0.5","Write this line down"],["Work it out.","150 ÷ 0.5 = 300",""]],"300"),
+   ex("Round 0.0045672 to 3 significant figures.","Significant figures",[["The first significant figure is 4.","0.00456|72",""],["Look at the next digit (7) to round up.","0.00457",""]],"0.00457")])]},
+{view:"number-2",key:"n2",topical:"https://pastopic.com/cambridge/mathematics-0580/topics/number",title:"Number: Part 2",intro:"Topic 1 of the Cambridge 0580 syllabus, sections 1.10 to 1.18: bounds, ratio, rates, percentages and money, plus the Extended topics.",
+ other:["number-1","Go to Number: Part 1 (1.1 to 1.9)"],
+ subs:[
+ sub("1.10","Limits of accuracy",CE,["Upper bounds","Lower bounds","Intervals of accuracy","Bounds of rounded measurements","Calculating upper and lower bounds of results"+E,"Bounds involving perimeter, area and speed"+E],
+  `<p>Halve the accuracy, then add it for the upper bound and subtract it for the lower bound.</p><p>For a maximum: add and multiply using upper bounds; subtract and divide using upper ÷ lower.</p>`,
+  [ex("A length is 12.4 cm, correct to 1 decimal place. Write down the lower and upper bounds.","Bounds",[["Rounded to 0.1, so half of 0.1 is 0.05.","12.4 − 0.05 and 12.4 + 0.05",""],["Write the bounds.","12.35 ≤ length < 12.45",""]],"Lower 12.35 cm, upper 12.45 cm"),
+   ex("A rectangle measures 6.2 cm by 3.5 cm, both correct to 1 d.p. Find the upper bound of its area.","Bounds of a result (Extended)",[["Use the upper bound of each length.","6.25 and 3.55",""],["Multiply.","6.25 × 3.55 = 22.1875 cm²","Don't round bounds early"]],"22.1875 cm²")]),
+ sub("1.11","Ratio and proportion",CE,["Writing ratios","Simplifying ratios","Equivalent ratios","Dividing quantities in a given ratio","Sharing amounts in a ratio","Ratio in practical situations","Scale drawings and maps","Best-buy problems","Proportional reasoning"],
+  `<p>To share in a ratio: add the parts, find one part, then multiply.</p><p>Map scale 1 : n means 1 cm on the map is n cm in real life.</p><p>Best buy: work out the cost of one unit (or units per $1) for each and compare.</p>`,
+  [ex("Share $360 in the ratio 2 : 3 : 4.","Sharing",[["Add the parts.","2 + 3 + 4 = 9 parts",""],["Find one part.","360 ÷ 9 = 40",""],["Multiply each part.","80, 120, 160","Check: they add to 360"]],"$80, $120, $160"),
+   ex("A map has a scale of 1 : 25 000. Two towns are 6 cm apart on the map. How far apart are they in real life, in km?","Map scale",[["Multiply by the scale.","6 × 25 000 = 150 000 cm",""],["Convert: 100 000 cm = 1 km.","150 000 cm = 1.5 km",""]],"1.5 km")]),
+ sub("1.12","Rates",CE,["Speed","Distance","Time","Average speed","Converting units of speed","Other rates in context","Compound measures"],
+  `<p class="f">speed = distance ÷ time &nbsp; density = mass ÷ volume &nbsp; pressure = force ÷ area</p><p>Average speed = total distance ÷ total time. To change km/h to m/s, × 1000 then ÷ 3600.</p>`,
+  [ex("A car travels 150 km in 2 hours 30 minutes. Find its average speed.","Speed",[["Change the time to hours.","2 h 30 min = 2.5 h","Not 2.3!"],["Divide.","150 ÷ 2.5 = 60",""]],"60 km/h"),
+   ex("Change 72 km/h into m/s.","Converting units",[["Change km to m.","72 km = 72 000 m",""],["One hour is 3600 seconds.","72 000 ÷ 3600 = 20",""]],"20 m/s")]),
+ sub("1.13","Percentages",CE,["Finding a percentage of an amount","Expressing one quantity as a percentage of another","Percentage increase","Percentage decrease","Percentage change","Reverse percentages","Simple interest","Compound interest","Depreciation","Repeated percentage change","Exponential growth and decay"+E],
+  `<p class="f">Percentage change = (change ÷ original) × 100</p><p class="f">Simple interest I = PRT/100 &nbsp; Compound: P × (1 + r/100)ⁿ</p><p>Reverse percentage: divide by the multiplier (e.g. ÷ 1.15 after a 15% increase).</p>`,
+  [ex("After a 15% increase, a price is $92. Find the original price.","Reverse percentage",[["A 15% increase means the new price is 115% of the original.","multiplier = 1.15",""],["Divide to go back.","92 ÷ 1.15 = 80","Don't take 15% off $92"]],"$80"),
+   ex("$2000 is invested at 3% compound interest per year. Find its value after 4 years.","Compound interest",[["The multiplier for a 3% increase is 1.03.","2000 × 1.03⁴",""],["Calculate.","2251.0176…",""],["Round to the nearest cent.","$2251.02",""]],"$2251.02")]),
+ sub("1.14","Using a calculator",CE,["Using calculator functions","Brackets and correct entry of calculations","Working with fractions","Working with powers and roots","Using memory functions","Rounding calculator answers appropriately"],
+  `<p>Put brackets round the whole top and the whole bottom of a fraction. Write down several figures of the full answer before you round it.</p>`,
+  [ex("Work out √(5.6² + 2.1³) ÷ (3.2 − 1.75). Write down all the figures on your calculator, then round to 3 s.f.","Calculator entry",[["Work out the top first.","5.6² + 2.1³ = 31.36 + 9.261 = 40.621",""],["Square root it, then divide by the bracket.","√40.621 ÷ 1.45 = 4.39549…","Use brackets on the calculator"],["Round.","4.40 (3 s.f.)","Keep the zero"]],"4.39549… = 4.40")]),
+ sub("1.15","Time",CE,["12-hour and 24-hour clocks","Converting between units of time","Time calculations","Time intervals","Time zones","Calculating arrival and departure times"],
+  `<p>Count on in steps: to the next hour, then whole hours, then the minutes left.</p><p>Time zones: add or subtract the time difference, and watch for the date changing.</p>`,
+  [ex("A train leaves at 21 47. The journey takes 3 hours 38 minutes. At what time does it arrive?","Time calculation",[["Add the hours.","21 47 + 3 h = 00 47 (next day)",""],["Add the minutes.","00 47 + 38 min = 01 25",""]],"01 25 the next day")]),
+ sub("1.16","Money",CE,["Currency conversions","Exchange rates","Calculating costs","Calculating change","Profit and loss","Financial calculations in context"],
+  `<p>Converting currency: multiply by the rate one way, divide the other way. Check the answer makes sense.</p><p class="f">Percentage profit = profit ÷ cost price × 100</p>`,
+  [ex("The exchange rate is £1 = $1.27. Change £350 into dollars.","Exchange rates",[["Pounds to dollars: multiply by the rate.","350 × 1.27",""],["Calculate.","$444.50","Money to 2 d.p."]],"$444.50"),
+   ex("A shop buys a jacket for $80 and sells it for $92. Find the percentage profit.","Profit",[["Find the profit.","92 − 80 = 12",""],["Divide by the cost price.","12 ÷ 80 × 100 = 15%",""]],"15%")]),
+ sub("1.17","Exponential growth and decay",XO,["Exponential growth","Exponential decay","Repeated percentage growth","Repeated percentage decrease","Growth and decay multipliers","Applying exponential models"],
+  `<p class="f">Growth: amount × (1 + r/100)ⁿ &nbsp; Decay: amount × (1 − r/100)ⁿ</p><p>A 4% increase has multiplier 1.04; a 12% decrease has multiplier 0.88.</p>`,
+  [ex("A town has 25 000 people. The population grows by 4% each year. Find the population after 6 years, to 3 s.f.","Growth",[["Multiplier for 4% growth.","1.04",""],["Raise to the number of years.","25 000 × 1.04⁶ = 31 632.97…",""],["Round.","31 600","3 s.f."]],"31 600"),
+   ex("A car costs $18 000 and loses 12% of its value each year. Find its value after 3 years.","Decay",[["Multiplier for a 12% decrease.","0.88",""],["Calculate.","18 000 × 0.88³ = 12 266.496",""],["Round to the nearest cent.","$12 266.50",""]],"$12 266.50")]),
+ sub("1.18","Surds",XO,["Understanding surds","Simplifying surds","Adding and subtracting surds","Multiplying surds","Dividing surds","Rationalising denominators"],
+  `<p class="f">√(ab) = √a × √b &nbsp; √a × √a = a</p><p>Simplify by finding the largest square factor. To rationalise a/√b, multiply top and bottom by √b.</p>`,
+  [ex("Simplify √72.","Simplifying",[["Find the largest square factor of 72.","72 = 36 × 2",""],["Split the root.","√36 × √2 = 6√2",""]],"6√2"),
+   ex("Rationalise the denominator of 6/√3.","Rationalising",[["Multiply top and bottom by √3.","(6 × √3) ÷ (√3 × √3)",""],["√3 × √3 = 3.","6√3 ÷ 3",""],["Simplify.","2√3",""]],"2√3")])]}];
+
+const exHTML=(u,e,j)=>`<div class="ex" data-shown="0"><span class="lab">Example ${j+1} · ${e.lab}</span><p class="qtext">${e.q}</p><ol class="steps">${e.st.map(st=>`<li class="hide">${st[0]}<span class="m">${st[1]}</span>${st[2]?`<span class="note hand">${st[2]}</span>`:""}</li>`).join("")}</ol><div class="ans hide">Answer: ${e.a}</div><div class="ctrl"><button class="p" data-a="next">Show first step</button><button data-a="all">Show all</button><button data-a="reset">Hide</button></div></div>`;
+function renderTopic(T){
+ const m=document.querySelector(`main[data-view="${T.view}"]`);if(!m)return;
+ T.subs.forEach(u=>u.id=`${T.key}-${u.n.replace(".","-")}`);
+ let tot=0,got=0;const rows=T.subs.map(u=>u.cov.map((c,i)=>{tot++;const v=VIDS.find(x=>(x.on[u.id]||[]).includes(i));if(v)got++;return `<tr><td>${u.n}</td><td>${strip(c)}</td><td class="${v?"ok":"no"}">${v?v.t:"Needed"}</td></tr>`}).join("")).join("");
+ m.innerHTML=`<header class="thead band"><div class="wrap">
+  <a class="back" href="#topics">&larr; All topics</a>
+  <h1>${T.title}</h1>
+  <p class="muted" style="margin:0;max-width:44em">${T.intro} Each part has what you need to know, worked examples to reveal step by step, and videos.</p>
+  <div class="smap">${T.subs.map(u=>`<a href="#${u.id}"><b>${u.n}</b>${u.t}<small>${u.tier}</small></a>`).join("")}</div>
+  <div class="jumps"><a href="#${T.key}-topical">Topical past papers</a><a href="#${T.key}-vids">Video checklist</a><a href="#${T.other[0]}">${T.other[1]}</a></div>
+ </div></header>
+ ${T.subs.map(u=>`<section class="band sub" id="${u.id}"><div class="wrap">
+  <div class="shead"><h2><i>${u.n}</i>${u.t}</h2><span class="tier ${u.x?"x":""}">${u.tier}</span></div>
+  <div class="sgrid"><div><b>What you need to know</b><ul class="cov">${u.cov.map(c=>`<li>${c}</li>`).join("")}</ul><div class="key"><b>Key facts</b>${u.key}</div>
+  <div class="pp">${ptLink(u.n)}<b>Past paper questions on this</b><p class="muted" style="margin:0">${u.ppnote}</p></div></div>
+  <div>${u.ex.map((e,j)=>exHTML(u,e,j)).join("")}</div></div>
+  <div class="vids"><b>Videos for ${u.n}</b><div class="vgrid">${vblock(u)}</div></div>
+ </div></section>`).join("")}
+ <section class="band" id="${T.key}-topical"><div class="wrap"><h2>Topical past papers</h2><p class="muted" style="margin-top:0">Every past paper question on this topic, collected in one place.</p>
+  <div class="tgrid2">${T.topical?`<a class="tp" href="${T.topical}" target="_blank" rel="noopener"><i>&#8599;</i><span><b>${T.tpname||"Number"} topical questions</b><small>Pastopic · IGCSE Maths 0580 · opens in a new tab</small></span></a>`:""}<div class="tp empty"><i>+</i><span><b>More topical sets coming</b><small>Found a good one? Tell us in class.</small></span></div></div></div></section>
+ <section class="band"><div class="wrap"><div class="stuckbox"><div><h2>Still stuck after the videos?</h2><p class="muted">Book a one-to-one help session with Desola on a Saturday or Sunday.</p></div><a class="big" href="#help">Book a session</a></div></div></section>
+ <section class="band" id="${T.key}-vids"><div class="wrap"><h2>Video checklist</h2><p class="vcount">${got} of ${tot} points have a video</p><div class="scroll"><table class="vlist">${rows}</table></div></div></section>`;
+}
+TOPICS.forEach(renderTopic);
+document.addEventListener("click",e=>{const b=e.target.closest(".ex button[data-a]");if(!b)return;const ex=b.closest(".ex"),lis=[...ex.querySelectorAll(".steps li")];let n=+ex.dataset.shown;
+ n=b.dataset.a==="next"?Math.min(n+1,lis.length):b.dataset.a==="all"?lis.length:0;ex.dataset.shown=n;
+ lis.forEach((li,i)=>li.classList.toggle("hide",i>=n));ex.querySelector(".ans").classList.toggle("hide",n<lis.length);
+ const nx=ex.querySelector('[data-a="next"]');nx.textContent=n?"Next step":"Show first step";nx.disabled=n>=lis.length;});
+
+{
+const MAIL="desolaraimi@gmail.com";
+const TIMES=["10:00","11:00","12:00","14:00","15:00","16:00"];
+const MAX_PER_DAY=3;
+const dayCount=d=>[...taken].filter(k=>k.startsWith(d+"_")).length;
+const dayFull=d=>dayCount(d)>=MAX_PER_DAY&&!(mine&&mine.slot&&mine.slot.startsWith(d+"_"));
+const TOPIC_NAMES=["Number 1","Number 2","Algebra and graphs","Trigonometry","Coordinate geometry","Geometry","Mensuration","Transformations and vectors","Probability","Statistics","Something else"];
+const pad=n=>String(n).padStart(2,"0");
+const key=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const nice=k=>{const [y,m,d]=k.split("-").map(Number);return new Date(y,m-1,d).toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"})};
+const days=[];{const t=new Date();t.setHours(0,0,0,0);for(let i=1;days.length<4&&i<22;i++){const x=new Date(t);x.setDate(t.getDate()+i);if(x.getDay()===6||x.getDay()===0)days.push(key(x))}}
+let pickDay="",pickTime="",taken=new Set(),db=null,uid=null,mine=null,emailMode=true;
+const $h=id=>document.getElementById(id);
+$h("b-topic").innerHTML=TOPIC_NAMES.map(t=>`<option>${t}</option>`).join("");
+function msg(text,kind){const m=$h("b-msg");m.className="msg "+kind;m.textContent=text;}
+function renderDays(){$h("b-days").innerHTML=days.map(d=>{const full=dayFull(d);return `<button type="button" class="chip" data-d="${d}" aria-pressed="${d===pickDay}" ${full?"disabled":""}>${nice(d)}${full?" · full":""}</button>`}).join("")}
+function renderTimes(){if(!pickDay){$h("b-times").innerHTML="";return}
+ $h("b-times").innerHTML=TIMES.map(t=>{const k=pickDay+"_"+t.replace(":","");const own=mine&&mine.slot===k;const busy=(taken.has(k)&&!own)||(!own&&dayFull(pickDay));return `<button type="button" class="chip" data-t="${t}" aria-pressed="${t===pickTime}" ${busy?"disabled":""}>${t}</button>`}).join("");
+ $h("b-tnote").textContent=`Each session is 1 hour, one person per session, and at most ${MAX_PER_DAY} sessions a day. Crossed-out times are taken.`;}
+$h("b-days").addEventListener("click",e=>{const b=e.target.closest("[data-d]");if(!b)return;pickDay=b.dataset.d;pickTime="";renderDays();renderTimes()});
+$h("b-times").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(!b||b.disabled)return;pickTime=b.dataset.t;renderTimes()});
+renderDays();
+function mailHref(b){const body=b?`Hi Desola,\n\nI'd like a maths help session.\n\nName: ${b.name}\nClass: ${b.cls||"-"}\nTopic: ${b.topic}\nWhen: ${nice(b.day)} at ${b.time}\nStuck on: ${b.stuck}\nContact: ${b.contact}\n`:"Hi Desola,\n\nI'd like a maths help session.\n";return `mailto:${MAIL}?subject=${encodeURIComponent("Maths help session"+(b?` – ${b.topic}`:""))}&body=${encodeURIComponent(body)}`}
+function bodyText(b){return `Hi Desola,\n\nI'd like a maths help session.\n\nName: ${b.name}\nClass: ${b.cls||"-"}\nTopic: ${b.topic}\nWhen: ${nice(b.day)} at ${b.time}\nStuck on: ${b.stuck}\nContact: ${b.contact}\n`}
+function gmailHref(b){return "https://mail.google.com/mail/?view=cm&fs=1&to="+encodeURIComponent(MAIL)+"&su="+encodeURIComponent("Maths help session – "+b.topic)+"&body="+encodeURIComponent(bodyText(b))}
+function emailPanel(b){const m=$h("b-msg");m.className="msg ok";m.innerHTML="";
+ const h=document.createElement("p");h.style.margin="0 0 8px";h.textContent=`Almost done! Send your booking for ${nice(b.day)} at ${b.time} to Desola:`;
+ const r=document.createElement("div");r.className="row";r.innerHTML=`<a class="big" target="_blank" rel="noopener">Send with Gmail</a><a class="ghost" target="_blank" rel="noopener">Other email app (Outlook, Mail…)</a><button class="ghost" type="button">Copy booking details</button>`;
+ const [ga,oa]=r.querySelectorAll("a");ga.href=gmailHref(b);oa.href=mailHref(b);
+ const note=document.createElement("p");note.className="muted";note.style.margin="8px 0 0";note.textContent="Use Gmail if you have a Google account. If nothing opens, copy your booking details and email them to desolaraimi@gmail.com. Desola will reply to confirm your slot.";
+ r.querySelector("button").onclick=async()=>{try{await navigator.clipboard.writeText(`To: ${MAIL}\nSubject: Maths help session – ${b.topic}\n\n`+bodyText(b));note.textContent="Copied! Paste it into an email to desolaraimi@gmail.com."}catch(e){note.textContent="Couldn't copy here. Email desolaraimi@gmail.com with your name, topic, day, time and what you're stuck on."}};
+ m.append(h,r,note);}
+$h("copy-mail").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(MAIL);$h("copy-note").textContent="Copied. Paste it into your email app."}catch(e){$h("copy-note").textContent="Couldn't copy here. Select the address above instead."}});
+function showMine(){const box=$h("mine");if(!mine){box.hidden=true;return}box.hidden=false;const body=$h("mine-body");body.innerHTML="";
+ const p=document.createElement("p");p.innerHTML="<b></b>";p.firstChild.textContent=`${nice(mine.day)} at ${mine.time}`;
+ const q=document.createElement("p");q.className="muted";q.textContent=`${mine.topic}: ${mine.stuck}`;
+ const r=document.createElement("div");r.className="row";r.innerHTML=`<a class="ghost" target="_blank" rel="noopener">Also email Desola</a><button class="ghost" type="button">Cancel booking</button>`;
+ r.querySelector("a").href=mailHref(mine);
+ r.querySelector("button").onclick=async()=>{try{await db.doc("bookings/"+uid).delete();if(mine.slot)await db.doc("slots/"+mine.slot).delete();mine=null;showMine();renderTimes();msg("Your booking has been cancelled.","ok")}catch(e){msg("Couldn't cancel just now. Try again in a moment.","err")}};
+ body.append(p,q,r);}
+$h("bform").addEventListener("submit",async e=>{e.preventDefault();
+ const b={name:$h("b-name").value.trim(),cls:$h("b-class").value.trim(),topic:$h("b-topic").value,stuck:$h("b-stuck").value.trim(),contact:$h("b-contact").value.trim(),day:pickDay,time:pickTime};
+ if(!b.name||!b.stuck||!b.contact){msg("Please fill in your name, what you're stuck on, and how to reach you.","err");return}
+ if(!b.day||!b.time){msg("Please pick a day and a time.","err");return}
+ $h("mail-link").href=mailHref(b);
+ if(emailMode||!db||!uid){emailPanel(b);return}
+ const slot=b.day+"_"+b.time.replace(":","");const send=$h("b-send");send.disabled=true;
+ try{
+  if(!(mine&&mine.slot===slot)){
+   if(dayFull(b.day)){msg("That day is now full. Please pick another day.","err");send.disabled=false;return}
+   const ref=db.doc("slots/"+slot);const lease=await ref.acquire({holder:uid,ttlMs:5000});
+   if(!lease.acquired){msg("Someone is booking that slot right now. Pick another time.","err");send.disabled=false;return}
+   const s=await ref.get();if(s.exists&&s.data().by&&s.data().by!==uid){msg("Sorry, that slot was just taken. Pick another time.","err");send.disabled=false;return}
+   await ref.set({by:uid});
+   if(mine&&mine.slot)await db.doc("slots/"+mine.slot).delete();
+  }
+  const rec={...b,slot,status:"new",created:Date.now()};
+  await db.doc("bookings/"+uid).set(rec);mine=rec;showMine();renderTimes();
+  msg(`Booked: ${nice(b.day)} at ${b.time}. Desola will get in touch to confirm. You can also email her using the button on the right.`,"ok");
+ }catch(err){if(err&&err.code==="invalid_argument"){emailMode=true;$h("b-send").textContent="Send booking by email";emailPanel(b)}else msg("Couldn't save your booking just now. Try again, or email Desola instead.","err")}
+ send.disabled=false;});
+function ownerPanel(){$h("owner-panel").hidden=false;const list=$h("owner-list");let t=setTimeout(()=>{list.innerHTML='<p class="muted">Bookings can\'t be reached yet.</p>'},10000);
+ db.collection("bookings").onSnapshot(snap=>{clearTimeout(t);const rows=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.slot||"").localeCompare(b.slot||""));
+  list.innerHTML="";if(!rows.length){list.innerHTML='<p class="muted">No bookings yet.</p>';return}
+  rows.forEach(r=>{const d=document.createElement("div");d.className="bk"+(r.status==="done"?" done":"");
+   const when=document.createElement("span");when.className="when";when.textContent=`${r.day?nice(r.day):"?"} at ${r.time||"?"}`;
+   const who=document.createElement("b");who.textContent=`${r.name||"Someone"}${r.cls?` (${r.cls})`:""}: ${r.topic||""}`;
+   const st=document.createElement("p");st.textContent=r.stuck||"";
+   const ct=document.createElement("p");ct.className="muted";ct.textContent="Contact: "+(r.contact||"-");
+   const bt=document.createElement("div");bt.className="row";bt.innerHTML=`<button class="ghost" type="button">${r.status==="done"?"Mark as not done":"Mark as done"}</button><button class="ghost" type="button">Delete</button>`;
+   const [b1,b2]=bt.querySelectorAll("button");
+   b1.onclick=()=>db.doc("bookings/"+r.id).update({status:r.status==="done"?"new":"done"}).catch(()=>{});
+   b2.onclick=async()=>{try{await db.doc("bookings/"+r.id).delete();if(r.slot)await db.doc("slots/"+r.slot).delete()}catch(e){}};
+   d.append(when,who,st,ct,bt);list.append(d)});
+ },()=>{clearTimeout(t);list.innerHTML='<p class="muted">Bookings can\'t be loaded right now.</p>'});}
+(async()=>{try{
+ const c=window.claude;if(!c||!c.use)return;
+ db=await c.use("db");const user=await c.use("user");if(!db)return;
+ uid=user?await user.id():null;
+ let cw=null;try{cw=user?await user.can("data.write"):null}catch(e){}
+ if(uid&&cw!==false){emailMode=false;$h("b-send").textContent="Book my session"}
+ db.collection("slots").onSnapshot(s=>{taken=new Set(s.docs.filter(d=>d.exists).map(d=>d.id));if(pickDay&&dayFull(pickDay)){pickDay="";pickTime=""}renderDays();renderTimes()},()=>{});
+ if(uid){const m=await db.doc("bookings/"+uid).get();if(m.exists){mine=m.data();showMine();renderTimes()}}
+ if(user&&await user.isOwner())ownerPanel();
+}catch(e){}})();
+}
+
+const ALG=[
+{view:"algebra",key:"a",title:"Algebra and graphs",topical:"https://pastopic.com/cambridge/mathematics-0580/topics/algebra-and-graphs",tpname:"Algebra and graphs",intro:"Topic 2 of the Cambridge 0580 syllabus, sections 2.1 to 2.13: expressions, equations, inequalities, sequences, proportion, graphs, differentiation and functions.",
+ other:["topics","Back to all topics"],
+ subs:[
+ sub("2.1","Introduction to algebra",CE,["Using letters to represent numbers","Algebraic notation","Forming algebraic expressions","Substitution into expressions","Substitution into formulae","Evaluating expressions with positive and negative values"],
+  `<p>3x means 3 × x; x² means x × x; ab means a × b.</p><p>Substituting: replace each letter with its value in brackets, then use BODMAS. Take care with negatives: (−2)² = 4.</p>`,
+  [ex("Find the value of 2a² − 3b when a = 3 and b = −2.","Substitution",[["Put the values in, in brackets.","2(3)² − 3(−2)","Brackets keep the signs right"],["Powers first.","2 × 9 − 3 × (−2)",""],["Multiply, then combine.","18 + 6 = 24","Minus a negative is plus"]],"24"),
+   ex("Use v = u + at to find v when u = 5, a = −2 and t = 4.","Substitution into a formula",[["Substitute.","v = 5 + (−2)(4)",""],["Multiply.","v = 5 − 8",""],["Work it out.","v = −3",""]],"v = −3")]),
+ sub("2.2","Algebraic manipulation",CE,["Collecting like terms","Simplifying algebraic expressions","Expanding a single bracket","Expanding double brackets","Expanding multiple brackets"+E,"Factorising by taking out common factors","Factorising by grouping"+E,"Factorising difference of two squares"+E,"Factorising perfect square trinomials"+E,"Factorising quadratic expressions"+E,"Factorising cubic expressions"+E,"Completing the square"+E],
+  `<p>Expanding double brackets: multiply every term in the first bracket by every term in the second.</p><p class="f">a² − b² = (a + b)(a − b)</p><p class="f">x² + bx + c = (x + b/2)² − (b/2)² + c</p><p>Factorising x² + bx + c: find two numbers that multiply to c and add to b.</p>`,
+  [ex("Expand and simplify (x + 3)(x − 5).","Double brackets",[["Multiply each term by each term.","x² − 5x + 3x − 15","FOIL or a grid"],["Collect like terms.","x² − 2x − 15",""]],"x² − 2x − 15"),
+   ex("Factorise x² + x − 12.","Factorising a quadratic (Extended)",[["Find two numbers that multiply to −12 and add to +1.","+4 and −3",""],["Write the brackets.","(x + 4)(x − 3)","Expand to check"]],"(x + 4)(x − 3)"),
+   ex("Write x² + 6x + 11 in the form (x + p)² + q.","Completing the square (Extended)",[["Halve the x coefficient: 6 ÷ 2 = 3.","(x + 3)² = x² + 6x + 9",""],["Adjust the constant: 11 − 9 = 2.","x² + 6x + 11 = (x + 3)² + 2",""]],"(x + 3)² + 2")]),
+ sub("2.3","Algebraic fractions",XO,["Simplifying algebraic fractions","Multiplying algebraic fractions","Dividing algebraic fractions","Adding algebraic fractions","Subtracting algebraic fractions","Finding common denominators","Factorising and simplifying rational expressions"],
+  `<p>Factorise top and bottom first, then cancel whole brackets, never single terms.</p><p>Adding or subtracting: use a common denominator, just like number fractions. Dividing: KCF (Keep, Change, Flip).</p>`,
+  [ex("Simplify (x² − 9) ÷ (x² + 5x + 6), written as a fraction.","Simplifying",[["Factorise the top (difference of two squares).","x² − 9 = (x − 3)(x + 3)",""],["Factorise the bottom.","x² + 5x + 6 = (x + 2)(x + 3)",""],["Cancel the common bracket (x + 3).","(x − 3)/(x + 2)","Cancel brackets, not terms"]],"(x − 3)/(x + 2)"),
+   ex("Write 2/(x + 1) + 3/(x − 2) as a single fraction.","Adding",[["Common denominator: (x + 1)(x − 2).","[2(x − 2) + 3(x + 1)] / [(x + 1)(x − 2)]",""],["Expand the top.","2x − 4 + 3x + 3 = 5x − 1",""],["Write the answer.","(5x − 1)/[(x + 1)(x − 2)]",""]],"(5x − 1)/[(x + 1)(x − 2)]")]),
+ sub("2.5","Equations",CE,["Forming algebraic equations","Solving linear equations","Solving equations involving brackets","Solving equations involving fractions","Solving equations with unknowns on both sides","Rearranging formulae","Changing the subject of a formula","Solving simultaneous linear equations","Solving simultaneous equations algebraically"+E,"Solving quadratic equations by factorisation"+E,"Solving quadratic equations using the quadratic formula"+E,"Solving quadratic equations by completing the square"+E],
+  `<p>Whatever you do to one side, do to the other.</p><p class="f">x = [−b ± √(b² − 4ac)] / 2a</p><p>Simultaneous equations: eliminate one letter (add or subtract) or substitute one equation into the other.</p>`,
+  [ex("Solve 3(2x − 1) = 5x + 4.","Brackets, unknowns on both sides",[["Expand.","6x − 3 = 5x + 4",""],["Subtract 5x from both sides.","x − 3 = 4",""],["Add 3.","x = 7",""]],"x = 7"),
+   ex("Solve the simultaneous equations 2x + 3y = 12 and 5x − y = 13.","Simultaneous equations",[["Rearrange the second equation.","y = 5x − 13",""],["Substitute into the first.","2x + 3(5x − 13) = 12 → 17x − 39 = 12",""],["Solve for x, then y.","x = 3, y = 5(3) − 13 = 2","Check in both equations"]],"x = 3, y = 2"),
+   ex("Solve 2x² − 5x − 1 = 0, giving your answers to 2 decimal places.","Quadratic formula (Extended)",[["a = 2, b = −5, c = −1.","x = [5 ± √(25 + 8)] / 4",""],["Simplify.","x = (5 ± √33)/4",""],["Work out both answers.","x = 2.69 or x = −0.19","Two answers"]],"x = 2.69 or −0.19"),
+   ex("Make r the subject of A = πr².","Changing the subject",[["Divide both sides by π.","r² = A/π",""],["Square root both sides.","r = √(A/π)",""]],"r = √(A/π)")]),
+ sub("2.6","Inequalities",CE,["Understanding inequality symbols","Representing inequalities on a number line","Solving linear inequalities","Representing strict inequalities","Representing inclusive inequalities","Writing inequalities from number lines","Solving inequalities involving brackets","Representing inequalities on graphs"+E,"Finding regions defined by inequalities"+E],
+  `<p>Solve like an equation, but if you multiply or divide by a negative number, flip the inequality sign.</p><p>On a number line: open circle for &lt; or &gt;, filled circle for ≤ or ≥. On graphs: dashed line for strict, solid for inclusive.</p>`,
+  [ex("Solve 5 − 2x < 11.","Solving",[["Subtract 5.","−2x < 6",""],["Divide by −2 and flip the sign.","x > −3","Dividing by a negative flips it"]],"x > −3"),
+   ex("List the integers n that satisfy −3 < 2n + 1 ≤ 7.","Double inequality",[["Subtract 1 from all three parts.","−4 < 2n ≤ 6",""],["Divide all parts by 2.","−2 < n ≤ 3",""],["List the integers.","−1, 0, 1, 2, 3","−2 is not included"]],"−1, 0, 1, 2, 3")]),
+ sub("2.7","Sequences",CE,["Continuing number sequences","Identifying patterns in sequences","Finding the term-to-term rule","Finding the position-to-term rule","Linear sequences","Finding the nth term of linear sequences","Quadratic sequences","Finding the nth term of quadratic sequences","Cubic sequences","Finding the nth term of cubic sequences","Geometric sequences","Exponential sequences"+E,"Recognising relationships between sequences"],
+  `<p>Linear: the difference is constant, so the nth term is (difference)n + (zeroth term).</p><p>Quadratic: the second difference is constant; the n² coefficient is half of it.</p><p>Geometric: multiply by the same number each time.</p>`,
+  [ex("Find the nth term of 5, 9, 13, 17, …","Linear",[["The difference is 4.","4n",""],["Zeroth term: 5 − 4 = 1.","4n + 1","Check: n = 1 gives 5"]],"4n + 1"),
+   ex("Find the nth term of 3, 8, 15, 24, 35, …","Quadratic",[["First differences.","5, 7, 9, 11",""],["Second difference is 2, so start with n².","n²: 1, 4, 9, 16, 25",""],["Subtract n² from the sequence.","2, 4, 6, 8, 10 = 2n",""],["Combine.","n² + 2n","Check: n = 1 gives 3"]],"n² + 2n")]),
+
+ sub("2.8","Proportion",XO,["Direct proportion","Inverse proportion","Proportionality notation (∝)","Linear proportion","Square proportion","Square root proportion","Cube proportion","Cube root proportion","Finding unknown quantities using proportion","Forming equations involving direct and inverse proportion"],
+  `<p class="f">y ∝ x² → y = kx² &nbsp; y ∝ 1/√x → y = k/√x</p><p>Method: write the equation with k, substitute the given values to find k, then use the equation.</p>`,
+  [ex("y is directly proportional to x². When x = 2, y = 12. Find y when x = 5.","Direct proportion",[["Write the equation.","y = kx²",""],["Find k.","12 = k × 4, so k = 3",""],["Use it.","y = 3 × 5² = 75",""]],"75"),
+   ex("y is inversely proportional to √x. When x = 4, y = 6. Find y when x = 9.","Inverse proportion",[["Write the equation.","y = k/√x",""],["Find k.","6 = k/2, so k = 12",""],["Use it.","y = 12/√9 = 12/3 = 4",""]],"4")]),
+ sub("2.9","Graphs in practical situations",CE,["Reading and interpreting graphs","Drawing graphs from given data","Distance–time graphs","Speed–time graphs","Travel graphs","Conversion graphs","Interpreting gradients","Gradient as rate of change","Acceleration","Deceleration","Finding distance from a speed–time graph"+E,"Area under a speed–time graph"+E,"Estimating gradients of tangents"+E],
+  `<p>Distance–time graph: gradient = speed. Speed–time graph: gradient = acceleration, and area under the graph = distance.</p><p>A negative gradient on a speed–time graph means deceleration.</p>`,
+  [ex("A car accelerates from rest to 12 m/s in 8 seconds, then travels at 12 m/s for 10 seconds. Find the acceleration and the total distance.","Speed–time graph",[["Acceleration is the gradient.","12 ÷ 8 = 1.5 m/s²",""],["Distance is the area: a triangle, then a rectangle.","½ × 8 × 12 + 12 × 10",""],["Add.","48 + 120 = 168 m",""]],"1.5 m/s², 168 m")]),
+ sub("2.10","Graphs of functions",CE,["Constructing tables of values","Plotting coordinates","Drawing linear graphs","Drawing quadratic graphs","Drawing reciprocal graphs","Drawing cubic graphs"+E,"Drawing exponential graphs"+E,"Drawing graphs involving powers and roots"+E,"Recognising different graph shapes","Interpreting graphs","Finding roots graphically","Solving equations graphically","Finding points of intersection","Finding intersections between straight lines and curves","Exponential growth and decay graphs"+E],
+  `<p>Make a table of values, plot the points carefully and join quadratics and cubics with a smooth curve, not straight lines.</p><p>Roots are where the curve crosses the x-axis. To solve f(x) = k, draw y = k and read the x-values where it crosses.</p>`,
+  [ex("Complete a table of values for y = x² − 2x − 3 for −2 ≤ x ≤ 4, and use it to solve x² − 2x − 3 = 0.","Quadratic graph",[["Substitute each x-value.","x: −2, −1, 0, 1, 2, 3, 4 → y: 5, 0, −3, −4, −3, 0, 5","Use your calculator's TABLE mode"],["The roots are where y = 0.","x = −1 and x = 3",""],["The lowest point is the turning point.","(1, −4)",""]],"x = −1 or x = 3")]),
+ sub("2.11","Sketching curves",CE,["Sketching linear graphs","Sketching quadratic graphs","Sketching cubic graphs"+E,"Sketching reciprocal graphs"+E,"Sketching exponential graphs"+E,"Identifying roots and intercepts","Identifying turning points"+E,"Identifying maximum and minimum points"+E,"Understanding symmetry","Understanding asymptotes"+E,"Vertical asymptotes"+E,"Horizontal asymptotes"+E,"Completing the square to find turning points of quadratics"+E],
+  `<p>A sketch shows the shape and the key points: where it crosses the axes and any turning points. It doesn't need to be to scale.</p><p class="f">y = (x + p)² + q has turning point (−p, q)</p>`,
+  [ex("Sketch y = (x − 2)(x + 4), showing where it crosses the axes and its turning point.","Sketching a quadratic",[["Roots: set each bracket to zero.","x = 2 and x = −4",""],["y-intercept: put x = 0.","y = (−2)(4) = −8",""],["Turning point is halfway between the roots.","x = −1, y = (−3)(3) = −9, so (−1, −9)",""],["Positive x², so a U shape.","U-shaped curve through (−4, 0), (2, 0), (0, −8) with minimum (−1, −9)",""]],"Minimum (−1, −9); crosses at x = −4, x = 2, y = −8")]),
+ sub("2.12","Differentiation",XO,["Understanding differentiation","Differentiating powers of x","Differentiating constants","Differentiating polynomial expressions","Differentiating sums and differences","Finding the derivative","Using dy/dx notation","Finding gradients of curves","Finding gradients at specific points","Finding stationary points","Finding turning points","Maximum points","Minimum points","Second derivatives","Identifying maxima and minima using differentiation"],
+  `<p class="f">y = axⁿ → dy/dx = naxⁿ⁻¹ &nbsp; y = constant → dy/dx = 0</p><p>Stationary points: solve dy/dx = 0. If d²y/dx² &gt; 0 it's a minimum; if d²y/dx² &lt; 0 it's a maximum.</p>`,
+  [ex("Find the gradient of y = x² + 4x at the point where x = 3.","Gradient at a point",[["Differentiate.","dy/dx = 2x + 4",""],["Substitute x = 3.","2(3) + 4 = 10",""]],"10"),
+   ex("Find the stationary points of y = 2x³ − 3x² − 12x + 5 and say whether each is a maximum or a minimum.","Stationary points",[["Differentiate.","dy/dx = 6x² − 6x − 12",""],["Set it to zero and solve.","6(x − 2)(x + 1) = 0, so x = 2 or x = −1",""],["Find the y-values.","x = 2: y = −15; x = −1: y = 12",""],["Second derivative: d²y/dx² = 12x − 6.","At x = 2 it is 18 (> 0): minimum. At x = −1 it is −18 (< 0): maximum.",""]],"Minimum (2, −15); maximum (−1, 12)")]),
+ sub("2.13","Functions",XO,["Understanding functions","Function notation","Evaluating functions","Finding the domain","Finding the range","Mapping diagrams","Inverse functions","Finding inverse functions","Composite functions","Evaluating composite functions","Function notation involving fg(x) and gf(x)"],
+  `<p>fg(x) means do g first, then f.</p><p>Inverse f⁻¹(x): write y = f(x), swap x and y, then rearrange to make y the subject.</p>`,
+  [ex("f(x) = 2x + 3 and g(x) = x². Find fg(2), gf(x) and f⁻¹(x).","Composite and inverse",[["fg(2): do g first.","g(2) = 4, then f(4) = 2(4) + 3 = 11","Right to left"],["gf(x): do f first, then square.","gf(x) = (2x + 3)²",""],["Inverse: y = 2x + 3, swap x and y.","x = 2y + 3",""],["Rearrange.","f⁻¹(x) = (x − 3)/2",""]],"fg(2) = 11; gf(x) = (2x + 3)²; f⁻¹(x) = (x − 3)/2")])]}];
+ALG.forEach(T=>{TOPICS.push(T);renderTopic(T)});
+const COORD=[
+{view:"coordinate-geometry",key:"c",title:"Coordinate geometry",topical:"https://pastopic.com/cambridge/mathematics-0580/topics/coordinate-geometry",tpname:"Coordinate geometry",intro:"Topic 3 of the Cambridge 0580 syllabus, sections 3.1 to 3.7: coordinates, straight-line graphs, gradient, length and midpoint, y = mx + c, parallel and perpendicular lines.",
+ other:["topics","Back to all topics"],
+ subs:[
+ sub("3.1","Coordinates",CE,["Cartesian coordinate system","The x-axis and y-axis","Origin (0, 0)","Coordinates of points (x, y)","Plotting coordinates","Reading coordinates from a graph","Identifying quadrants","Finding missing coordinates","Interpreting points on a Cartesian plane"],
+  `<p>Coordinates are written (x, y): go <b>across</b> first, then <b>up or down</b>. The origin is (0, 0).</p><p>Quadrants: 1st (+, +) top right, 2nd (−, +) top left, 3rd (−, −) bottom left, 4th (+, −) bottom right.</p>`,
+  [ex("ABCD is a rectangle with A(1, 1), B(6, 1) and C(6, 4). Find D.","Missing coordinate",[["AB is horizontal, so DC is horizontal too: D has the same y as C.","y = 4",""],["AD is vertical, so D has the same x as A.","x = 1",""]],"D(1, 4)"),
+   ex("Which quadrant is the point (−3, 5) in?","Quadrants",[["x is negative, so it is left of the y-axis.","left",""],["y is positive, so it is above the x-axis.","top left",""]],"2nd quadrant")]),
+ sub("3.2","Drawing linear graphs",CE,["Understanding linear graphs","Drawing straight-line graphs","Creating tables of values","Plotting points from tables","Drawing graphs using y = mx + c","Drawing graphs from equations in the form ax + by = c"+E,"Drawing horizontal lines","Drawing vertical lines","Identifying x-intercepts and y-intercepts"],
+  `<p>Make a table of values (at least 3 points), plot them and join with a ruler. The line must go through all points.</p><p class="f">y = k is horizontal &nbsp; x = k is vertical</p><p>For ax + by = c: put x = 0 to get the y-intercept, and y = 0 to get the x-intercept.</p>`,
+  [ex("Complete a table of values for y = 2x − 1 for x = −1, 0, 1, 2.","Table of values",[["x = −1: 2(−1) − 1.","−3",""],["x = 0: 2(0) − 1.","−1",""],["x = 1 and x = 2.","1 and 3","Plot and join with a ruler"]],"−3, −1, 1, 3"),
+   ex("Find where 3x + 2y = 12 crosses the axes.","ax + by = c",[["Put x = 0: 2y = 12.","y = 6","(0, 6)"],["Put y = 0: 3x = 12.","x = 4","(4, 0)"]],"(0, 6) and (4, 0)")]),
+ sub("3.3","Gradient of linear graphs",CE,["Understanding gradient","Positive gradient","Negative gradient","Zero gradient","Undefined gradient","Calculating gradient from a graph","Calculating gradient using rise over run","Calculating gradient using two coordinates"+E,"Understanding steepness of a line"],
+  `<p class="f">gradient = rise ÷ run = (y₂ − y₁) ÷ (x₂ − x₁)</p><p>Uphill left to right: positive. Downhill: negative. Horizontal: 0. Vertical: undefined.</p><p>The bigger the number (ignoring the sign), the steeper the line.</p>`,
+  [ex("Find the gradient of the line through (2, 3) and (6, 11).","Two points",[["Rise: 11 − 3.","8",""],["Run: 6 − 2.","4",""],["Rise ÷ run.","8 ÷ 4 = 2",""]],"2"),
+   ex("Find the gradient of the line through (−1, 5) and (3, −3).","Negative gradient",[["Rise: −3 − 5.","−8",""],["Run: 3 − (−1).","4",""],["Rise ÷ run.","−8 ÷ 4 = −2","Downhill, so negative"]],"−2")]),
+ sub("3.4","Length and midpoint",XO,["Distance between two points","Length of a line segment","Distance formula","Midpoint of a line segment","Midpoint formula","Finding missing coordinates using the midpoint","Finding unknown endpoints using the midpoint","Applying length and midpoint in geometric problems"],
+  `<p class="f">length = √((x₂ − x₁)² + (y₂ − y₁)²)</p><p class="f">midpoint = ((x₁ + x₂) ÷ 2, (y₁ + y₂) ÷ 2)</p><p>Length is just Pythagoras: the run and rise are the two shorter sides.</p>`,
+  [ex("A is (1, 2) and B is (7, 10). Find the length of AB and its midpoint.","Length and midpoint",[["Differences: 7 − 1 and 10 − 2.","6 and 8",""],["Pythagoras.","√(36 + 64) = √100 = 10",""],["Midpoint: average the x's and the y's.","((1 + 7) ÷ 2, (2 + 10) ÷ 2) = (4, 6)",""]],"AB = 10, midpoint (4, 6)"),
+   ex("The midpoint of PQ is (3, −1). P is (−2, 4). Find Q.","Unknown endpoint",[["x: P to the midpoint goes −2 → 3, so +5. Do it again.","3 + 5 = 8",""],["y: 4 → −1, so −5. Do it again.","−1 − 5 = −6",""]],"Q(8, −6)")]),
+ sub("3.5","Equations of linear graphs",CE,["Understanding y = mx + c","Identifying the gradient","Identifying the y-intercept","Finding the equation from a graph","Finding the equation using gradient and y-intercept","Finding the equation using two points"+E,"Writing equations in the form ax + by = c"+E,"Writing equations in the form x = k","Rearranging equations into y = mx + c","Finding the gradient and intercept from an equation"],
+  `<p class="f">y = mx + c &nbsp; m = gradient, c = y-intercept</p><p>To read m and c, the equation must start "y = ". Rearrange first if it doesn't.</p><p>Through two points: find m, then substitute one point to find c.</p>`,
+  [ex("Find the gradient and y-intercept of 2y − 6x = 8.","Rearranging",[["Add 6x.","2y = 6x + 8",""],["Divide by 2.","y = 3x + 4",""]],"gradient 3, y-intercept 4"),
+   ex("Find the equation of the line through (1, 5) and (4, 11).","Two points",[["Gradient: (11 − 5) ÷ (4 − 1).","m = 2",""],["Substitute (1, 5) into y = 2x + c.","5 = 2 + c, so c = 3",""]],"y = 2x + 3")]),
+ sub("3.6","Parallel lines",CE,["Understanding parallel lines","Properties of parallel lines","Gradients of parallel lines","Identifying parallel lines from equations","Finding the gradient of a parallel line","Finding the equation of a parallel line","Finding the equation of a parallel line through a given point"],
+  `<p>Parallel lines never meet and have the <b>same gradient</b>.</p><p>To find a parallel line through a point: keep m, substitute the point to find the new c.</p>`,
+  [ex("Find the equation of the line parallel to y = 3x − 2 that passes through (2, 9).","Parallel through a point",[["Parallel, so the same gradient.","m = 3",""],["Substitute (2, 9) into y = 3x + c.","9 = 6 + c, so c = 3",""]],"y = 3x + 3"),
+   ex("Are y = 4x + 1 and 2y − 8x = 5 parallel?","From equations",[["Rearrange the second: 2y = 8x + 5.","y = 4x + 2.5",""],["Compare gradients.","both 4","Same gradient, different intercept"]],"Yes, they are parallel")]),
+ sub("3.7","Perpendicular lines",XO,["Understanding perpendicular lines","Properties of perpendicular lines","Gradients of perpendicular lines","Negative reciprocal gradients","Identifying perpendicular lines from equations","Finding the gradient of a perpendicular line","Finding the equation of a perpendicular line","Finding the perpendicular bisector of a line segment","Finding the midpoint of a line segment","Finding the equation of a perpendicular bisector"],
+  `<p>Perpendicular lines meet at 90°. Their gradients multiply to −1.</p><p class="f">perpendicular gradient = −1 ÷ m &nbsp; (flip it and change the sign)</p><p>Perpendicular bisector: goes through the <b>midpoint</b> with the <b>perpendicular gradient</b>.</p>`,
+  [ex("Find the gradient of a line perpendicular to y = ⅔x + 1.","Negative reciprocal",[["Gradient of the line.","⅔",""],["Flip it and change the sign.","−3/2",""]],"−3/2"),
+   ex("A is (2, 1) and B is (6, 9). Find the equation of the perpendicular bisector of AB.","Perpendicular bisector",[["Midpoint.","((2 + 6) ÷ 2, (1 + 9) ÷ 2) = (4, 5)",""],["Gradient of AB: 8 ÷ 4.","2",""],["Perpendicular gradient.","−½",""],["Substitute (4, 5) into y = −½x + c.","5 = −2 + c, so c = 7",""]],"y = −½x + 7")])
+ ]}
+];
+COORD.forEach(T=>{TOPICS.push(T);renderTopic(T)});
+
+const views=[...document.querySelectorAll("main[data-view]")];
+const owner=id=>{const el=document.getElementById(id);return el?el.closest("main[data-view]"):null};
+function route(){const h=location.hash.slice(1)||"home";
+ const direct=views.find(v=>v.dataset.view===h);const m=direct||owner(h)||views[0];
+ views.forEach(v=>v.hidden=v!==m);
+ if(direct||!document.getElementById(h))window.scrollTo(0,0);else document.getElementById(h).scrollIntoView();
+ if(m.dataset.view==="home")draw();}
+window.addEventListener("hashchange",route);
+const s=$("tri");
+function draw(){if(!s)return;const W=s.clientWidth,H=s.clientHeight;if(!W)return;
+ const m=Math.min(W,H),ax=W*.12,ay=H*.82,bx=W*.88,by=H*.82,cx=W*.38,cy=H*.24;
+ const fs=Math.max(15,Math.min(24,m*.06)),hs=fs*1.35;
+ s.innerHTML=`<polygon points="${ax},${ay} ${bx},${by} ${cx},${cy}" fill="color-mix(in srgb,var(--blue) 10%,transparent)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>
+ <path d="M ${ax+m*.11} ${ay} A ${m*.11} ${m*.11} 0 0 0 ${ax+(cx-ax)*m*.11/Math.hypot(cx-ax,cy-ay)} ${ay+(cy-ay)*m*.11/Math.hypot(cx-ax,cy-ay)}" fill="none" stroke="var(--red)" stroke-width="3"/>
+ <text x="${ax-6}" y="${ay+fs*1.2}" font-size="${fs}" font-weight="800" fill="var(--ink)" text-anchor="end">A</text>
+ <text x="${bx+6}" y="${by+fs*1.2}" font-size="${fs}" font-weight="800" fill="var(--ink)">B</text>
+ <text x="${cx}" y="${cy-10}" font-size="${fs}" font-weight="800" fill="var(--ink)" text-anchor="middle">C</text>
+ <text x="${ax+m*.14}" y="${ay-8}" font-size="${hs}" fill="var(--red)" font-family="Caveat,cursive" font-weight="600">52°</text>
+ <text x="${(ax+bx)/2}" y="${ay+fs*1.6}" font-size="${hs}" fill="var(--blue)" font-family="Caveat,cursive" font-weight="600" text-anchor="middle">8 cm</text>
+ <text x="${(ax+cx)/2-10}" y="${(ay+cy)/2}" font-size="${hs}" fill="var(--blue)" font-family="Caveat,cursive" font-weight="600" text-anchor="end">11 cm</text>
+ <text x="${(bx+cx)/2+12}" y="${(by+cy)/2}" font-size="${hs}" fill="var(--red)" font-family="Caveat,cursive" font-weight="600">x = 8.75 cm</text>
+ <text x="${W*.98}" y="${hs}" font-size="${Math.min(hs*.9,W/18)}" fill="var(--blue)" font-family="Caveat,cursive" font-weight="600" text-anchor="end">x² = 11² + 8² − 2(11)(8)cos 52°</text>`;}
+const ro=new ResizeObserver(draw);if(s)ro.observe(s);
+route();
+}
+</script>
+<style>
+.tick{margin-left:auto;align-self:center;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.tick::before{content:"";width:18px;height:18px;border-radius:5px;border:2px solid var(--soft);box-sizing:border-box}
+.tick.on{border-color:var(--blue);background:var(--blue);color:#fff}
+.tick.on::before{border-color:#fff;background:#fff;box-shadow:inset 0 0 0 3px var(--blue)}
+.sp{margin-top:18px;max-width:560px}
+.sp .sp-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:700}
+.sp .sp-row small{font-weight:600;color:var(--soft)}
+.sp-bar{height:12px;border-radius:99px;background:var(--grid);overflow:hidden;margin-top:6px}
+.sp-bar i{display:block;height:100%;width:0;background:var(--blue);border-radius:99px;transition:width .3s}
+.sp.sp-big{max-width:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-top:20px}
+.sp.sp-big .sp-row{font-size:18px}
+.sp.sp-big .sp-bar{height:16px}
+.topic .sp{margin-top:4px}
+.topic .sp .sp-row{font-size:14px}
+.topic .sp-bar{height:8px}
+.smap a.done{border-color:var(--blue);box-shadow:inset 4px 0 0 var(--blue)}
+.smap a.done b::after{content:" ✓";color:var(--blue)}
+</style>
+<script>
+{
+const KEY="mh-subs",TOTAL=71;
+let done={};try{done=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}};
+const VIEWS=["number-1","number-2","algebra","coordinate-geometry","trigonometry"];
+const subsOf=v=>[...document.querySelectorAll(`main[data-view="${v}"] section.sub`)];
+const bar=(cls,label,d,t)=>`<div class="sp ${cls}"><div class="sp-row"><span>${label}</span><small>${d} of ${t} subtopics · ${t?Math.round(d/t*100):0}%</small></div><div class="sp-bar"><i style="width:${t?d/t*100:0}%"></i></div></div>`;
+VIEWS.forEach(v=>{
+  subsOf(v).forEach(sec=>{const h=sec.querySelector(".shead");if(h&&!h.querySelector(".tick")){const b=document.createElement("button");b.className="tick";b.type="button";b.dataset.sid=sec.id;h.appendChild(b)}});
+  const w=document.querySelector(`main[data-view="${v}"] .thead .wrap`);
+  if(w&&!w.querySelector(".sp")){const d=document.createElement("div");d.className="pslot";const after=w.querySelector("p.muted");after?after.after(d):w.appendChild(d)}
+});
+const tg=document.getElementById("tgrid");
+if(tg&&!document.getElementById("allprog")){const d=document.createElement("div");d.id="allprog";tg.before(d)}
+function update(){
+  let all=0;
+  VIEWS.forEach(v=>{
+    const ss=subsOf(v),d=ss.filter(x=>done[x.id]).length;all+=d;
+    ss.forEach(x=>{const b=x.querySelector(".tick");if(b){const on=!!done[x.id];b.classList.toggle("on",on);b.textContent=on?"Done":"Mark as done";b.setAttribute("aria-pressed",on)}
+      document.querySelectorAll(`main[data-view="${v}"] .smap a[href="#${x.id}"]`).forEach(a=>a.classList.toggle("done",!!done[x.id]))});
+    const slot=document.querySelector(`main[data-view="${v}"] .pslot`);if(slot)slot.innerHTML=bar("","Your progress on this topic",d,ss.length);
+    const card=document.querySelector(`#tgrid a.tag.ok[href="#${v}"]`);
+    if(card){const top=card.closest(".topic");let s=top.querySelector(".pcard");if(!s){s=document.createElement("div");s.className="pcard";card.before(s)}s.innerHTML=bar("","Progress",d,ss.length)}
+  });
+  const ap=document.getElementById("allprog");if(ap)ap.innerHTML=bar("sp-big","Your progress on the whole syllabus",all,TOTAL)+`<p class="muted" style="margin:8px 0 0;font-size:14px">Tick “Mark as done” at the top of each subtopic once you’ve learnt it. Your ticks are saved on this device and browser only.</p>`;
+}
+document.addEventListener("click",e=>{const b=e.target.closest(".tick");if(!b)return;const id=b.dataset.sid;if(done[id])delete done[id];else done[id]=1;save();update()});
+update();
+}
+</script>
+<script>
+{
+const b=document.getElementById("themeBtn"),R=document.documentElement;
+const cur=()=>R.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+const paint=()=>{const d=cur()==="dark";b.innerHTML=d?"&#9728;&#65039; Light mode":"&#127769; Dark mode";b.title=d?"Switch to light mode":"Switch to dark mode"};
+b.addEventListener("click",()=>{const n=cur()==="dark"?"light":"dark";R.dataset.theme=n;try{localStorage.setItem("mh-theme",n)}catch(e){}paint()});
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",paint);
+paint();
+}
+</script>
+<script>
+(async()=>{
+ let room=null,user=null;
+ try{[room,user]=await Promise.all([window.claude?.use?.("room"),window.claude?.use?.("user")])}catch(e){}
+ if(!room)return;
+ const box=document.getElementById("online"),n=document.getElementById("onlineN");
+ let owner=false,myId=null;
+ try{owner=(await user?.isOwner())??false}catch(e){}
+ try{myId=await user?.id?.()}catch(e){}
+ const NAMES={home:"Home",topics:"Topics",trigonometry:"Trigonometry","number-1":"Number 1","number-2":"Number 2",algebra:"Algebra","coordinate-geometry":"Coordinate geometry",help:"Book help",papers:"Past papers"};
+ const curView=()=>{const m=[...document.querySelectorAll("main[data-view]")].find(x=>!x.hidden);return m?m.dataset.view:"home"};
+ const send=()=>{try{room.presence({uid:myId||null,view:curView()})}catch(e){}};
+ window.addEventListener("hashchange",()=>setTimeout(send,50));send();
+ let panel=null;
+ if(owner){
+  box.setAttribute("role","button");box.tabIndex=0;box.classList.add("own");
+  panel=document.createElement("div");panel.className="onl-panel";panel.hidden=true;
+  box.after(panel);
+  const tog=()=>{panel.hidden=!panel.hidden;if(!panel.hidden)render()};
+  box.addEventListener("click",tog);box.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();tog()}});
+  document.addEventListener("click",e=>{if(!panel.hidden&&!panel.contains(e.target)&&!box.contains(e.target))panel.hidden=true});
+ }
+ let people=[];
+ async function render(){
+  if(!panel||panel.hidden)return;
+  const ids=[...new Set(people.map(p=>p.id).filter(Boolean))];
+  let ps={};try{if(ids.length)ps=await user.profiles(ids)}catch(e){}
+  panel.textContent="";
+  const h=document.createElement("b");h.textContent="Online now (only you can see this)";panel.appendChild(h);
+  const ul=document.createElement("ul");
+  people.forEach(p=>{const li=document.createElement("li");
+   const nm=document.createElement("span");nm.textContent=(p.me?"You":((p.id&&ps[p.id]?.name)||"Someone"))+(p.guest?" (guest)":"");
+   const pg=document.createElement("small");pg.textContent=p.views.map(v=>NAMES[v]||"Home").join(", ")+(p.tabs>1?` · ${p.tabs} tabs`:"");
+   li.append(nm,pg);ul.appendChild(li)});
+  panel.appendChild(ul);
+ }
+ room.onPeers(ch=>{
+  const map=new Map();
+  ch.peers.filter(p=>p.kind!=="agent").forEach(p=>{
+   const id=p.by||(typeof p.presence?.uid==="string"?p.presence.uid:null);
+   const key=p.isMe?"__me":(id||p.peer);
+   const v=typeof p.presence?.view==="string"?p.presence.view:"home";
+   const e=map.get(key)||{id,me:p.isMe,guest:p.guest,views:[],tabs:0};
+   e.tabs++;if(!e.views.includes(v))e.views.push(v);map.set(key,e)});
+  if(!map.has("__me"))map.set("__me",{id:myId,me:true,guest:false,views:[curView()],tabs:1});
+  people=[...map.values()].sort((a,b)=>(b.me?1:0)-(a.me?1:0));
+  const c=people.length;n.textContent=String(c);
+  box.title=owner?"Click to see who is online":(c===1?"Just you right now":c+" people have the site open right now")+". The person who runs this site can see who is online.";
+  box.hidden=false;render();
+ },()=>{});
+})();
+</script>
+</body>
+</html>
