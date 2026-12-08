@@ -40,6 +40,7 @@ nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:12
 .logo b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:7px;background:var(--blue);color:#fff;font-size:17px}
 nav a.l{color:var(--ink);text-decoration:none;font-weight:600;padding:6px 2px}
 .online{margin-left:auto;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:99px;background:color-mix(in srgb,#1aa34a 12%,transparent);color:var(--ink);font-weight:600;font-size:15px}
+.online[hidden],.onl-panel[hidden]{display:none}
 .online i{width:10px;height:10px;border-radius:50%;background:#1aa34a;box-shadow:0 0 0 0 rgb(26 163 74 / .6);animation:pulse 2s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 8px rgb(26 163 74 / 0)}100%{box-shadow:0 0 0 0 rgb(26 163 74 / 0)}}
 .online:not([hidden])~.theme{margin-left:0}
@@ -57,11 +58,15 @@ nav a.l:hover{color:var(--blue)}
 </style>
 <nav><div class="wrap">
   <a class="logo" href="#home"><b>&Sigma;</b>IGCSE Maths Hub</a>
-  <a class="l" href="#home">Home</a>
+  <div class="links">
+  <a class="l" href="#dash">My progress</a>
   <a class="l" href="#topics">Topics</a>
-  <a class="l" href="#trigonometry">Trigonometry</a>
+  <a class="l" href="#formulas">Formulas</a>
+  <a class="l" href="#challenge">Challenge</a>
+  <a class="l" href="#exam">Exams</a>
   <a class="l" href="#papers">Past papers</a>
   <a class="l" href="#help">Book help</a>
+  </div>
   <span class="online" id="online" hidden aria-live="polite"><i></i><span id="onlineN">1</span> online now</span>
   <button class="theme" id="themeBtn" type="button" aria-label="Switch between light and dark mode"></button>
 </div></nav>
@@ -84,7 +89,70 @@ nav a.l:hover{color:var(--blue)}
 svg text{paint-order:stroke;stroke:var(--bg);stroke-width:5px}
 @media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.fig{min-height:300px}}
 </style>
-<header class="hero band" id="top"><div class="wrap">
+<style>
+#dash{background:var(--card);border-bottom:1px solid var(--line)}
+.dhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px}
+.dhead h2{margin:0;font-size:clamp(26px,4vw,36px)}
+.dhead h2 em{font-style:normal;color:var(--blue)}
+.dhead p{margin:4px 0 0;color:var(--soft)}
+.dname{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.dname[hidden]{display:none}
+.dname input{padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+.dname button,.dbtn{padding:8px 14px;border-radius:10px;border:0;background:var(--blue);color:#fff;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin-top:20px}
+.dcard{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:18px}
+.dcard h3{margin:0 0 12px;font-size:15px;color:var(--soft);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.ring{position:relative;width:150px;height:150px;margin:0 auto}
+.ring svg{width:150px;height:150px;transform:rotate(-90deg)}
+.ring .lv{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring .lv small{color:var(--soft);font-weight:700}
+.ring .lv b{font-size:44px;line-height:1}
+.xp{text-align:center;margin:10px 0 0;font-weight:700}
+.xp small{display:block;color:var(--soft);font-weight:500}
+.streakn{font-size:34px;font-weight:800;line-height:1}
+.streakn span{font-size:18px}
+.heat{display:grid;grid-template-rows:repeat(7,12px);grid-auto-flow:column;grid-auto-columns:12px;gap:3px;margin-top:12px}
+.heat i{border-radius:3px;background:var(--line)}
+.heat i.l1{background:color-mix(in srgb,var(--blue) 45%,var(--line))}
+.heat i.l2{background:color-mix(in srgb,var(--blue) 75%,var(--line))}
+.heat i.l3{background:var(--blue)}
+.heat i.today{outline:2px solid var(--red);outline-offset:1px}
+.nextt{font-size:22px;font-weight:800;margin:4px 0}
+.dstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin-top:16px}
+.dstat{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px}
+.dstat b{display:block;font-size:26px}
+.dstat small{color:var(--soft)}
+.mast{display:grid;gap:8px}
+.mrow{display:grid;grid-template-columns:minmax(120px,190px) 1fr 44px;gap:10px;align-items:center;font-size:14px}
+.mrow a{color:var(--ink);text-decoration:none;font-weight:600}
+.mbar{height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.mbar i{display:block;height:100%;background:var(--blue);border-radius:99px}
+.mrow small{text-align:right;color:var(--soft)}
+.dtip{margin-top:12px;font-size:14px;color:var(--soft)}
+.dtags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.dtags span{font-size:13px;padding:4px 10px;border-radius:99px;border:1px solid var(--line)}
+.dtags span.s{border-color:var(--blue);color:var(--blue)}
+.dtags span.w{border-color:var(--red);color:var(--red)}
+</style>
+<section class="band" id="dash"><div class="wrap">
+ <div class="dhead"><div><h2 id="dHello">Your progress</h2><p id="dSub">Everything you tick on this site is saved on this device.</p></div>
+  <div class="dname" id="dName"><input id="dNameIn" maxlength="24" placeholder="Your first name" aria-label="Your first name"><button type="button" id="dNameBtn">Save</button></div></div>
+ <div class="dgrid">
+  <div class="dcard"><h3>XP and level</h3><div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--line)" stroke-width="10"/><circle id="dRing" cx="60" cy="60" r="52" fill="none" stroke="var(--blue)" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7"/></svg><div class="lv"><small>Level</small><b id="dLv">1</b></div></div><p class="xp" id="dXp">0 XP<small>500 XP to level 2</small></p></div>
+  <div class="dcard"><h3>Study streak</h3><div class="streakn" id="dStreak">0 <span>days</span></div><p class="dtip" id="dStreakTip" style="margin:4px 0 0">Do something today to start a streak.</p><div class="heat" id="dHeat" aria-label="Activity over the last 12 weeks"></div><p class="dtip">Last 12 weeks. A day counts when you tick a subtopic or paper, mark a challenge, reveal a worked example or open a video.</p></div>
+  <div class="dcard"><h3>Next up</h3><div id="dNext"></div></div>
+ </div>
+ <div class="dstats">
+  <div class="dstat"><b id="sOverall">0%</b><small>of the syllabus done</small></div>
+  <div class="dstat"><b id="sSubs">0</b><small>subtopics marked done</small></div>
+  <div class="dstat"><b id="sPapers">0</b><small>past papers ticked</small></div>
+  <div class="dstat"><b id="sCh">0</b><small>challenge questions solved</small></div>
+  <div class="dstat"><b id="sAcc">–</b><small>challenge accuracy</small></div>
+  <div class="dstat"><b id="sEx">0</b><small id="sExL">practice exams taken</small></div>
+ </div>
+ <div class="dcard" style="margin-top:16px"><h3>Topic mastery</h3><div class="mast" id="dMast"></div><div class="dtags" id="dTags"></div></div>
+</div></section>
+<header class="hero band" id="top"><div class="floaters" aria-hidden="true"><span style="--x:2%;--d:14s;--dl:-0.0s;--s:0.90">π</span><span style="--x:55%;--d:21s;--dl:-3.7s;--s:1.25">√</span><span style="--x:12%;--d:17s;--dl:-7.4s;--s:1.60">x²</span><span style="--x:65%;--d:24s;--dl:-11.1s;--s:1.95">∑</span><span style="--x:22%;--d:20s;--dl:-0.8s;--s:0.90">θ</span><span style="--x:75%;--d:16s;--dl:-4.5s;--s:1.25">÷</span><span style="--x:32%;--d:23s;--dl:-8.2s;--s:1.60">∞</span><span style="--x:85%;--d:19s;--dl:-11.9s;--s:1.95">%</span><span style="--x:42%;--d:15s;--dl:-1.6s;--s:0.90">Δ</span><span style="--x:95%;--d:22s;--dl:-5.3s;--s:1.25">½</span><span style="--x:52%;--d:18s;--dl:-9.0s;--s:1.60">≤</span><span style="--x:9%;--d:14s;--dl:-12.7s;--s:1.95">∠</span><span style="--x:62%;--d:21s;--dl:-2.4s;--s:0.90">y=mx+c</span><span style="--x:19%;--d:17s;--dl:-6.1s;--s:1.25">a²+b²</span><span style="--x:72%;--d:24s;--dl:-9.8s;--s:1.60">sin</span><span style="--x:29%;--d:20s;--dl:-13.5s;--s:1.95">3.14</span><span style="--x:82%;--d:16s;--dl:-3.2s;--s:0.90">≠</span><span style="--x:39%;--d:23s;--dl:-6.9s;--s:1.25">×</span></div><div class="wrap">
   <div>
     <h1>IGCSE Maths, worked out step by step</h1>
     <p>Notes, past-paper style questions with full working, videos and a past paper tracker for Cambridge IGCSE Mathematics (0580). Made by students, for students in our school.</p>
@@ -107,7 +175,7 @@ svg text{paint-order:stroke;stroke:var(--bg);stroke-width:5px}
 </style>
 <section class="band" id="topics"><div class="wrap">
   <h2>Topics</h2>
-  <p class="muted">Following the Cambridge 0580 syllabus. Tap a topic to open it. Number, Algebra, Coordinate geometry and Trigonometry are ready; the rest are being written.</p>
+  <p class="muted">Following the Cambridge 0580 syllabus. Tap a topic to open it. All nine topics are ready, from Number to Statistics. Revising? Every formula is on the <a href="#formulas">formulas page</a>. Want something harder? Try the <a href="#challenge">challenge questions</a>.</p>
   <div class="tgrid" id="tgrid"></div>
 </div></section><style>
 #videos{background:var(--card);border-top:1px solid var(--line)}
@@ -137,6 +205,11 @@ a.vid:hover{border-color:var(--blue)}
 .start small{display:block;color:var(--soft)}
 .vid .chk{color:var(--red);font-weight:700}
 .vid .cv{margin-top:4px;color:var(--ink)}
+.vid .pdf{display:inline-block;margin:6px 0 2px;padding:4px 8px;border-radius:8px;background:color-mix(in srgb,var(--blue) 12%,var(--bg));color:var(--blue);font-weight:700}
+.vgh{grid-column:1/-1;margin:14px 0 -4px;font-size:16px;color:var(--blue)}
+.vgh:first-child{margin-top:0}
+.vnote{grid-column:1/-1;margin:0;padding:12px 16px;border-radius:12px;border:1px dashed var(--line);color:var(--soft)}
+.wide{border-left:6px solid var(--blue)}
 .tgrid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px;margin-top:16px}
 .tp{display:flex;gap:14px;align-items:center;padding:16px 18px;border-radius:12px;border:2px solid var(--blue);background:var(--bg);color:var(--ink);text-decoration:none}
 .tp:hover{background:color-mix(in srgb,var(--blue) 8%,var(--bg))}
@@ -181,6 +254,19 @@ a.vid:hover{border-color:var(--blue)}
 .ans{margin-top:10px;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--blue) 12%,transparent);font-weight:700}
 .ans.hide{display:none}
 .pp{margin-top:16px}
+.inote{position:relative;margin:16px 0 8px;padding:20px 20px 16px 26px;border-radius:6px 16px 6px 6px;transform:rotate(-0.6deg);background:#fff9c4 repeating-linear-gradient(transparent 0 27px,#c9d8ef 27px 28px);color:#1f2a44;font-family:"Segoe Print","Bradley Hand","Chalkboard SE","Comic Sans MS",cursive;font-size:16px;line-height:28px;box-shadow:0 8px 18px rgb(0 0 0 / .18);border-left:3px solid #ef8f8f}
+.inote b,.inote u,.inote small{display:inline!important;margin:0!important}
+.inote b{color:#c0262d}.inote u{text-decoration-color:#c0262d;text-decoration-thickness:2px}
+.inote ul{margin:4px 0;padding-left:20px}.inote li b{color:#1f2a44;background:linear-gradient(transparent 55%,#ffe066 55%)}
+.inote small{color:#5a6274}.inote .test{margin:6px 0 0;color:#1f4fa3}
+.inote .frac{display:inline-flex!important;flex-direction:column;align-items:center;vertical-align:middle;margin:0 4px!important;line-height:1.25;font-weight:700;background:linear-gradient(transparent 0,#ffe066 0);padding:2px 6px;border-radius:3px}
+.inote .frac>span:first-child{border-bottom:2px solid #1f2a44;padding:0 4px 2px}
+.inote .frac>span:last-child{padding-top:2px}
+.inote .frac.sm{font-weight:400;background:none;padding:0}
+.inote li{margin:6px 0}
+.inote .trap{margin:10px 0 0;padding:8px 10px;border:2px dashed #c0262d;border-radius:8px;background:rgb(255 255 255 / .45)}
+.inote s{color:#c0262d;text-decoration-thickness:2px}
+.inote .pin{position:absolute;top:-8px;left:50%;width:16px;height:16px;border-radius:50%;background:#e5484d;box-shadow:0 2px 4px rgb(0 0 0 / .35)}
 .ptl{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;margin-bottom:12px;border-radius:10px;font-weight:700;text-decoration:none;border:2px solid var(--blue);color:var(--blue)}
 .ptl:hover{background:var(--blue);color:#fff}
 .pp b{display:block;margin-bottom:4px}
@@ -242,6 +328,351 @@ a.vs:hover{border-color:var(--blue)}
 <main data-view="number-2" hidden></main>
 <main data-view="algebra" hidden></main>
 <main data-view="coordinate-geometry" hidden></main>
+<main data-view="geometry" hidden></main>
+<main data-view="mensuration" hidden></main>
+<main data-view="probability" hidden></main>
+<main data-view="transformations" hidden></main>
+<main data-view="statistics" hidden></main>
+<main data-view="formulas" hidden><style>
+.fsgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;margin-top:16px}
+.fcard{border:1px solid var(--line);border-radius:14px;background:var(--card,var(--bg));padding:16px 18px}
+.fcard h3{margin:0 0 8px;font-size:17px;color:var(--blue)}
+.fcard ul{margin:0;padding-left:18px}
+.fcard li{margin:6px 0;line-height:1.5}
+.fm{font-family:"Cambria Math","STIX Two Math","Times New Roman",serif;font-size:1.08em}
+.fx{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 3px;line-height:1.15}
+.fx>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px 1px}
+.fx>span:last-child{padding:1px 3px 0}
+.fnote{margin-top:12px;padding:12px 14px;border-radius:10px;background:light-dark(#fff6cc,#3a3210);color:light-dark(#3b3000,#fff2b8);border-left:5px solid #f2c200}
+.fnote>b:first-child{display:block;margin-bottom:4px}
+.fwarn{margin-top:12px;padding:12px 14px;border-radius:10px;background:color-mix(in srgb,var(--red) 10%,var(--bg));border-left:5px solid var(--red)}
+.fwarn>b:first-child{display:block;margin-bottom:4px;color:var(--red)}
+.ftop{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.ftop a{padding:6px 12px;border-radius:999px;border:1px solid var(--line);text-decoration:none;font-weight:600;font-size:14px}
+.fprint{padding:8px 14px;border-radius:10px;border:2px solid var(--blue);background:none;color:var(--blue);font-weight:700;cursor:pointer}
+.ctable{width:100%;border-collapse:collapse;margin-top:4px}
+.ctable td,.ctable th{border:1px solid var(--line);padding:6px 8px;text-align:center}
+@media print{nav,.ftop,.fprint,footer,.back{display:none!important}.fcard{break-inside:avoid}}
+</style>
+<header class="thead band"><div class="wrap">
+  <a class="back" href="#topics">&larr; All topics</a>
+  <h1>Formulas and key facts</h1>
+  <p class="muted" style="margin:0;max-width:46em">Everything to learn for 0580 on one page: formulas, rules, the names of every circle theorem, and the mistakes that lose the most marks. Read it the night before, or print it.</p>
+  <div class="ftop"><a href="#f-number">Number</a><a href="#f-algebra">Algebra</a><a href="#f-coord">Coordinate geometry</a><a href="#f-geometry">Geometry</a><a href="#f-mens">Mensuration</a><a href="#f-trig">Trigonometry</a><a href="#f-vectors">Transformations and vectors</a><a href="#f-prob">Probability</a><a href="#f-stats">Statistics</a><button class="fprint" type="button" onclick="window.print()">Print or save as PDF</button></div>
+</div></header>
+
+<section class="band" id="f-number"><div class="wrap"><h2>Number</h2><div class="fsgrid">
+ <div class="fcard"><h3>Types of number</h3><ul>
+  <li><b>Prime:</b> exactly two factors (1 and itself). 1 is <b>not</b> prime; 2 is the only even prime.</li>
+  <li><b>Rational:</b> can be written as a fraction <span class="fm">a/b</span> (includes recurring decimals). <b>Irrational:</b> cannot, e.g. <span class="fm">π, √2</span>.</li>
+  <li><b>Reciprocal</b> of <span class="fm">a</span> is <span class="fm"><span class="fx"><span>1</span><span>a</span></span></span>.</li>
+  <li><b>HCF:</b> multiply the prime factors they share. <b>LCM:</b> multiply the highest power of every prime that appears.</li></ul></div>
+ <div class="fcard"><h3>Laws of indices</h3><ul>
+  <li class="fm">a<sup>m</sup> × a<sup>n</sup> = a<sup>m+n</sup></li>
+  <li class="fm">a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m−n</sup></li>
+  <li class="fm">(a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup></li>
+  <li class="fm">a<sup>0</sup> = 1 &nbsp; a<sup>−n</sup> = <span class="fx"><span>1</span><span>a<sup>n</sup></span></span></li>
+  <li class="fm">a<sup>1/n</sup> = <sup>n</sup>√a &nbsp; a<sup>m/n</sup> = (<sup>n</sup>√a)<sup>m</sup></li></ul>
+  <div class="fnote"><b>Tip</b>Negative power: flip. Fraction power: bottom is the root, top is the power. Do the root first.</div></div>
+ <div class="fcard"><h3>Standard form and surds</h3><ul>
+  <li><span class="fm">A × 10<sup>n</sup></span> where <span class="fm">1 ≤ A &lt; 10</span> and n is an integer.</li>
+  <li class="fm">√a × √b = √(ab) &nbsp; √a × √a = a</li>
+  <li>Simplify using the biggest square factor: <span class="fm">√72 = √36 × √2 = 6√2</span>.</li>
+  <li>Rationalise <span class="fm"><span class="fx"><span>k</span><span>√a</span></span></span>: multiply top and bottom by <span class="fm">√a</span>.</li></ul></div>
+ <div class="fcard"><h3>Recurring decimals to fractions</h3><ul>
+  <li>Let <span class="fm">x</span> = the decimal. Multiply by 10, 100 or 1000 so the repeating part lines up.</li>
+  <li>Subtract to remove the repeating part, then divide. Example: <span class="fm">x = 0.4545…</span>, <span class="fm">100x = 45.4545…</span>, so <span class="fm">99x = 45</span> and <span class="fm">x = <span class="fx"><span>5</span><span>11</span></span></span>.</li></ul></div>
+ <div class="fcard"><h3>Bounds</h3><ul>
+  <li>Bounds are <b>half a unit</b> either side: 6.4 to 1 d.p. gives <span class="fm">6.35 ≤ x &lt; 6.45</span>.</li>
+  <li><b>Max of a + b</b> = UB + UB. <b>Max of a − b</b> = UB of a − LB of b.</li>
+  <li><b>Max of a × b</b> = UB × UB. <b>Max of a ÷ b</b> = UB of a ÷ LB of b.</li>
+  <li>Minimums are the other way round.</li></ul>
+  <div class="fwarn"><b>Common mistake</b>For subtracting or dividing, using both upper bounds. To make a − b or a ÷ b big, make b <b>small</b>.</div></div>
+ <div class="fcard"><h3>Percentages and interest</h3><ul>
+  <li class="fm">% change = <span class="fx"><span>change</span><span>original</span></span> × 100</li>
+  <li>Multiplier: +15% → 1.15, −12% → 0.88.</li>
+  <li><b>Reverse %:</b> original = new amount ÷ multiplier.</li>
+  <li><b>Simple interest:</b> <span class="fm">I = <span class="fx"><span>P × R × T</span><span>100</span></span></span></li>
+  <li><b>Compound interest / growth:</b><br><span class="fm" style="white-space:nowrap">A = P(1 + <span class="fx"><span>r</span><span>100</span></span>)<sup>n</sup></span></li>
+  <li><b>Depreciation / decay:</b><br><span class="fm" style="white-space:nowrap">A = P(1 − <span class="fx"><span>r</span><span>100</span></span>)<sup>n</sup></span></li></ul>
+  <div class="fwarn"><b>Common mistake</b>Reverse percentages: never take the % off the new price. If a price after 20% off is $40, the original is 40 ÷ 0.8 = $50, not $48.</div></div>
+ <div class="fcard"><h3>Speed, rates and money</h3><ul>
+  <li class="fm">speed = <span class="fx"><span>distance</span><span>time</span></span></li><li class="fm">density = <span class="fx"><span>mass</span><span>volume</span></span></li><li class="fm">pressure = <span class="fx"><span>force</span><span>area</span></span></li>
+  <li><b>Average speed</b> = total distance ÷ total time (not the average of the speeds).</li>
+  <li>km/h to m/s: ÷ 3.6. m/s to km/h: × 3.6.</li>
+  <li class="fm">profit % = <span class="fx"><span>profit</span><span>cost price</span></span> × 100</li>
+  <li>Time: 1 hour = 60 minutes, so 2.25 hours = 2 h 15 min, <b>not</b> 2 h 25 min.</li></ul></div>
+</div></div></section>
+
+<section class="band" id="f-algebra"><div class="wrap"><h2>Algebra and graphs</h2><div class="fsgrid">
+ <div class="fcard"><h3>Expanding and factorising</h3><ul>
+  <li><b>Difference of two squares:</b> <span class="fm">a² − b² = (a + b)(a − b)</span></li>
+  <li class="fm">(a + b)² = a² + 2ab + b²</li>
+  <li>Always take out the HCF first, then look for brackets.</li></ul></div>
+ <div class="fcard"><h3>Quadratics</h3><ul>
+  <li><b>Quadratic formula</b> for <span class="fm">ax² + bx + c = 0</span>:<br><span class="fm">x = <span class="fx"><span>−b ± √(b² − 4ac)</span><span>2a</span></span></span></li>
+  <li><b>Completing the square:</b> <span class="fm">x² + bx + c = (x + <span class="fx"><span>b</span><span>2</span></span>)² − (<span class="fx"><span>b</span><span>2</span></span>)² + c</span></li>
+  <li>From <span class="fm">(x + p)² + q</span>, the turning point is <span class="fm">(−p, q)</span>.</li></ul></div>
+ <div class="fcard"><h3>Sequences</h3><ul>
+  <li><b>Linear:</b> nth term = <span class="fm">dn + (first term − d)</span>, where d is the common difference.</li>
+  <li><b>Quadratic:</b> the coefficient of n² is half the second difference.</li>
+  <li><b>Geometric:</b> nth term = <span class="fm">a × r<sup>n−1</sup></span>.</li></ul></div>
+ <div class="fcard"><h3>Proportion</h3><ul>
+  <li>Direct: <span class="fm">y = kx</span> (or <span class="fm">kx², kx³, k√x</span>)</li>
+  <li>Inverse: <span class="fm">y = <span class="fx"><span>k</span><span>x</span></span></span> (or <span class="fm"><span class="fx"><span>k</span><span>x²</span></span></span>, <span class="fm"><span class="fx"><span>k</span><span>√x</span></span></span>)</li>
+  <li>Find k first using the values given, then write the equation.</li></ul></div>
+ <div class="fcard"><h3>Inequalities</h3><ul>
+  <li>Solve like an equation, but <b>flip the sign</b> if you multiply or divide by a negative.</li>
+  <li>Number line: open circle for &lt; or &gt;, filled circle for ≤ or ≥.</li>
+  <li>Regions: solid line for ≤ / ≥, dashed line for &lt; / &gt;.</li></ul></div>
+ <div class="fcard"><h3>Functions</h3><ul>
+  <li><span class="fm">fg(x)</span> means do <b>g first</b>, then f.</li>
+  <li><b>Inverse</b> <span class="fm">f<sup>−1</sup>(x)</span>: write y = f(x), swap x and y, rearrange for y.</li></ul></div>
+ <div class="fcard"><h3>Differentiation</h3><ul>
+  <li class="fm">y = axⁿ → <span class="fx"><span>dy</span><span>dx</span></span> = anx<sup>n−1</sup></li>
+  <li>Gradient at a point: put the x value into <span class="fm">dy/dx</span>.</li>
+  <li>Turning points: solve <span class="fm">dy/dx = 0</span>, then find y.</li>
+  <li>Maximum or minimum: check the gradient either side, or the second derivative (positive → minimum, negative → maximum).</li></ul></div>
+ <div class="fcard"><h3>Graphs in real life</h3><ul>
+  <li><b>Distance–time:</b> gradient = speed.</li>
+  <li><b>Speed–time:</b> gradient = acceleration; area under the graph = distance.</li>
+  <li>Graph shapes: quadratic (U or ∩), cubic (S), reciprocal (two curves, asymptotes), exponential (shoots up, never touches the x-axis).</li></ul></div>
+</div></div></section>
+
+<section class="band" id="f-coord"><div class="wrap"><h2>Coordinate geometry</h2><div class="fsgrid">
+ <div class="fcard"><h3>Lines</h3><ul>
+  <li class="fm">gradient m = <span class="fx"><span>y₂ − y₁</span><span>x₂ − x₁</span></span></li>
+  <li class="fm">midpoint = (<span class="fx"><span>x₁ + x₂</span><span>2</span></span>, <span class="fx"><span>y₁ + y₂</span><span>2</span></span>)</li>
+  <li class="fm">length = √((x₂ − x₁)² + (y₂ − y₁)²)</li>
+  <li><span class="fm">y = mx + c</span>: m is the gradient, c is the y-intercept.</li></ul></div>
+ <div class="fcard"><h3>Parallel and perpendicular</h3><ul>
+  <li><b>Parallel</b> lines have the <b>same gradient</b>.</li>
+  <li><b>Perpendicular:</b> <span class="fm">m₁ × m₂ = −1</span>, so flip and change the sign (2 → −½).</li>
+  <li><b>Perpendicular bisector:</b> midpoint + perpendicular gradient, then <span class="fm">y − y₁ = m(x − x₁)</span>.</li>
+  <li>Horizontal line: <span class="fm">y = k</span>. Vertical line: <span class="fm">x = k</span>.</li></ul></div>
+</div></div></section>
+
+<section class="band" id="f-geometry"><div class="wrap"><h2>Geometry</h2><div class="fsgrid">
+ <div class="fcard"><h3>Angle facts</h3><ul>
+  <li>Straight line 180°, around a point 360°, triangle 180°, quadrilateral 360°.</li>
+  <li>Vertically opposite angles are equal.</li>
+  <li>Parallel lines: <b>alternate</b> angles equal (Z), <b>corresponding</b> angles equal (F), <b>co-interior</b> angles add to 180° (C).</li>
+  <li>Isosceles triangle: two equal sides, two equal base angles.</li></ul></div>
+ <div class="fcard"><h3>Polygons</h3><ul>
+  <li><b>Sum</b> of interior angles = <span class="fm">(n − 2) × 180°</span></li>
+  <li>Exterior angles always add up to <b>360°</b>.</li>
+  <li>Regular polygon: each exterior = <span class="fm"><span class="fx"><span>360°</span><span>n</span></span></span>, each interior = <span class="fm">180° − exterior</span>.</li>
+  <li>Number of sides = <span class="fm"><span class="fx"><span>360°</span><span>exterior angle</span></span></span></li></ul>
+  <div class="fnote"><b>Note: "interior angle" is not "sum of interior angles"</b>For a triangle, the <b>sum</b> is 180°, but each interior angle of an equilateral triangle is <span class="fm"><span class="fx"><span>180°</span><span>3</span></span></span> = 60°. For a regular hexagon the sum is 720° and each angle is <span class="fm"><span class="fx"><span>720°</span><span>6</span></span></span> = 120°. Read whether the question says <b>sum</b> or <b>each</b>.</div></div>
+ <div class="fcard"><h3>Circle theorems (the 9 names)</h3><ul>
+  <li><b>Angle in a semicircle</b> is 90°.</li>
+  <li><b>Tangent and radius</b> meet at 90°.</li>
+  <li><b>Two tangents</b> from the same point are equal in length.</li>
+  <li><b>Angle at the centre</b> is twice the angle at the circumference.</li>
+  <li><b>Angles in the same segment</b> are equal.</li>
+  <li><b>Opposite angles in a cyclic quadrilateral</b> add up to 180°.</li>
+  <li><b>Alternate segment theorem:</b> angle between tangent and chord = angle in the alternate segment.</li>
+  <li><b>Perpendicular from the centre to a chord</b> bisects the chord.</li>
+  <li><b>Equal chords</b> are the same distance from the centre.</li></ul>
+  <div class="fwarn"><b>Common mistake</b>Writing only "circle theorem" as a reason. Give the full name, for example "angle at the centre is twice the angle at the circumference".</div></div>
+ <div class="fcard"><h3>Similarity and congruence</h3><ul>
+  <li>Length scale factor <span class="fm">k</span> → area factor <span class="fm">k²</span> → volume factor <span class="fm">k³</span>.</li>
+  <li>From areas: <span class="fm">k = √(area ratio)</span>. From volumes: <span class="fm">k = ∛(volume ratio)</span>.</li>
+  <li>Congruent triangles: <b>SSS, SAS, ASA (or AAS), RHS</b>.</li>
+  <li>Similar triangles: all three angles equal, or all sides in the same ratio.</li></ul></div>
+ <div class="fcard"><h3>Bearings and constructions</h3><ul>
+  <li>Bearings: from <b>north</b>, <b>clockwise</b>, always <b>3 figures</b> (e.g. 045°).</li>
+  <li>Back bearing = bearing ± 180°.</li>
+  <li>Scale: 1 : 50 000 means 1 cm on the map is 50 000 cm = 0.5 km.</li>
+  <li>Leave your compass arcs showing in constructions.</li></ul></div>
+ <div class="fcard"><h3>Symmetry</h3><ul>
+  <li>Line symmetry: mirror lines. Rotational symmetry: how many times it fits onto itself in one turn.</li>
+  <li>3D: planes of symmetry and axes of rotational symmetry.</li></ul></div>
+</div></div></section>
+
+<section class="band" id="f-mens"><div class="wrap"><h2>Mensuration</h2><div class="fsgrid">
+ <div class="fcard"><h3>Area and perimeter</h3><ul>
+  <li>Rectangle <span class="fm">l × w</span>, parallelogram <span class="fm">b × h</span>, triangle <span class="fm">½ × b × h</span></li>
+  <li>Trapezium <span class="fm">½(a + b)h</span></li>
+  <li>Circle: area <span class="fm">πr²</span>, circumference <span class="fm">2πr = πd</span></li></ul></div>
+ <div class="fcard"><h3>Arcs and sectors</h3><ul>
+  <li class="fm">arc length = <span class="fx"><span>θ</span><span>360</span></span> × 2πr</li>
+  <li class="fm">sector area = <span class="fx"><span>θ</span><span>360</span></span> × πr²</li>
+  <li>Perimeter of a sector = arc + 2 radii.</li></ul></div>
+ <div class="fcard"><h3>Volume and surface area</h3><ul>
+  <li>Prism: volume = cross-section area × length</li>
+  <li>Cylinder: <span class="fm">V = πr²h</span>, curved area <span class="fm">2πrh</span></li>
+  <li>Cone: <span class="fm">V = ⅓πr²h</span>, curved area <span class="fm">πrl</span> (l = slant height)</li>
+  <li>Sphere: <span class="fm">V = <span class="fx"><span>4</span><span>3</span></span>πr³</span>, area <span class="fm">4πr²</span></li>
+  <li>Pyramid: <span class="fm">V = ⅓ × base area × h</span></li>
+  <li>Hemisphere: half the sphere, plus the flat circle <span class="fm">πr²</span> if solid.</li></ul></div>
+ <div class="fcard"><h3>Units</h3><ul>
+  <li>1 m = 100 cm, so 1 m² = 10 000 cm² and 1 m³ = 1 000 000 cm³.</li>
+  <li>1 cm³ = 1 ml, 1 litre = 1000 cm³, 1 kg = 1000 g.</li></ul>
+  <div class="fwarn"><b>Common mistake</b>Converting area or volume with the length factor. cm² to m² is ÷ 10 000, not ÷ 100.</div></div>
+</div></div></section>
+
+<section class="band" id="f-trig"><div class="wrap"><h2>Trigonometry</h2><div class="fsgrid">
+ <div class="fcard"><h3>Right-angled triangles</h3><ul>
+  <li><b>Pythagoras:</b> <span class="fm">a² + b² = c²</span> (c is the hypotenuse)</li>
+  <li><b>SOH CAH TOA:</b> <span class="fm">sin = <span class="fx"><span>O</span><span>H</span></span> &nbsp; cos = <span class="fx"><span>A</span><span>H</span></span> &nbsp; tan = <span class="fx"><span>O</span><span>A</span></span></span></li>
+  <li>Elevation is measured up from the horizontal, depression down from the horizontal.</li></ul></div>
+ <div class="fcard"><h3>Any triangle</h3><ul>
+  <li><b>Sine rule:</b> <span class="fm"><span class="fx"><span>a</span><span>sin A</span></span> = <span class="fx"><span>b</span><span>sin B</span></span> = <span class="fx"><span>c</span><span>sin C</span></span></span></li>
+  <li><b>Cosine rule:</b> <span class="fm">a² = b² + c² − 2bc cos A</span></li>
+  <li>Angle: <span class="fm">cos A = <span class="fx"><span>b² + c² − a²</span><span>2bc</span></span></span></li>
+  <li><b>Area:</b> <span class="fm">½ab sin C</span></li></ul>
+  <div class="fnote"><b>Which rule?</b>A side and its opposite angle known → sine rule. Two sides and the angle between them, or all three sides → cosine rule.</div></div>
+ <div class="fcard"><h3>Exact values</h3>
+  <table class="ctable"><tr><th></th><th>0°</th><th>30°</th><th>45°</th><th>60°</th><th>90°</th></tr>
+  <tr><td>sin</td><td>0</td><td>½</td><td>√2/2</td><td>√3/2</td><td>1</td></tr>
+  <tr><td>cos</td><td>1</td><td>√3/2</td><td>√2/2</td><td>½</td><td>0</td></tr>
+  <tr><td>tan</td><td>0</td><td>√3/3</td><td>1</td><td>√3</td><td>–</td></tr></table>
+  <ul><li><span class="fm">sin x = sin(180° − x)</span>, so a sine equation has two answers between 0° and 180°.</li></ul></div>
+ <div class="fcard"><h3>3D and bearings</h3><ul>
+  <li>Find a right-angled triangle inside the shape. The angle between a line and a plane uses the line's shadow on the plane.</li>
+  <li>Shortest distance from a point to a line is the perpendicular distance.</li></ul></div>
+</div></div></section>
+
+<section class="band" id="f-vectors"><div class="wrap"><h2>Transformations and vectors</h2><div class="fsgrid">
+ <div class="fcard"><h3>Describe fully</h3><ul>
+  <li><b>Reflection:</b> mirror line equation.</li>
+  <li><b>Rotation:</b> centre, angle, direction.</li>
+  <li><b>Enlargement:</b> centre, scale factor.</li>
+  <li><b>Translation:</b> column vector.</li></ul>
+  <div class="fwarn"><b>Common mistake</b>Giving two transformations when the question asks for a single one, or leaving out the centre.</div></div>
+ <div class="fcard"><h3>Vectors</h3><ul>
+  <li class="fm">|a| = √(x² + y²)</li>
+  <li class="fm">AB = OB − OA = b − a</li>
+  <li>Parallel: one vector is a number times the other.</li>
+  <li>Collinear: parallel <b>and</b> a shared point.</li>
+  <li>M divides AB in the ratio 1 : 2 → <span class="fm">AM = ⅓AB</span>.</li></ul></div>
+</div></div></section>
+
+<section class="band" id="f-prob"><div class="wrap"><h2>Probability</h2><div class="fsgrid">
+ <div class="fcard"><h3>Rules</h3><ul>
+  <li class="fm">P(not A) = 1 − P(A)</li>
+  <li>Expected frequency = probability × number of trials.</li>
+  <li>Relative frequency = <span class="fm"><span class="fx"><span>times it happened</span><span>number of trials</span></span></span></li>
+  <li><b>AND</b> (independent): multiply. <b>OR</b> (can't both happen): add.</li>
+  <li class="fm">P(A ∪ B) = P(A) + P(B) − P(A ∩ B)</li>
+  <li class="fm">P(A | B) = <span class="fx"><span>P(A ∩ B)</span><span>P(B)</span></span></li></ul>
+  <div class="fwarn"><b>Common mistake</b>Without replacement, the second fraction changes: top and bottom both go down by 1.</div></div>
+</div></div></section>
+
+<section class="band" id="f-stats"><div class="wrap"><h2>Statistics</h2><div class="fsgrid">
+ <div class="fcard"><h3>Averages and spread</h3><ul>
+  <li>Median position: <span class="fm"><span class="fx"><span>n + 1</span><span>2</span></span></span></li>
+  <li>From a table: mean = <span class="fm"><span class="fx"><span>Σfx</span><span>Σf</span></span></span>. Grouped: use midpoints, it's an estimate.</li>
+  <li>Range = largest − smallest. IQR = UQ − LQ.</li>
+  <li>Compare two sets: one comment on the average, one on the spread.</li></ul></div>
+ <div class="fcard"><h3>Charts</h3><ul>
+  <li class="fm">pie angle = <span class="fx"><span>frequency</span><span>total</span></span> × 360°</li>
+  <li class="fm">frequency density = <span class="fx"><span>frequency</span><span>class width</span></span></li>
+  <li>Cumulative frequency: plot at the <b>upper end</b> of each class; median at n ÷ 2, quartiles at n ÷ 4 and 3n ÷ 4.</li>
+  <li>Scatter: positive, negative or no correlation. Line of best fit is straight; only trust estimates inside the data.</li></ul></div>
+</div></div></section>
+</main>
+
+<main data-view="exam" hidden><style>
+.excards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin-top:16px}
+.excard{border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--card)}
+.excard h3{margin:0 0 6px}
+.excard p{margin:0 0 12px;color:var(--soft)}
+.exbtns{display:flex;flex-wrap:wrap;gap:8px}
+.exbtns button,.exbar button,.dbtn2{padding:9px 14px;border-radius:10px;border:2px solid var(--blue);background:none;color:var(--blue);font-weight:700;cursor:pointer;font:inherit;font-weight:700}
+.exbtns button.p,.exbar button.p{background:var(--blue);color:#fff}
+.exbar{position:sticky;top:64px;z-index:5;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:12px 16px;margin:16px 0;border-radius:14px;background:var(--card);border:1px solid var(--line);box-shadow:0 6px 18px rgba(0,0,0,.06)}
+.extime{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums}
+.extime.low{color:var(--red)}
+.exq{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0;background:var(--bg)}
+.exq.good{border-left:6px solid #1a9b5a}.exq.bad{border-left:6px solid var(--red)}
+.exqh{display:flex;justify-content:space-between;gap:10px;color:var(--soft);font-size:14px}
+.exqh b{color:var(--ink);font-size:16px}
+.exq p{margin:8px 0}
+.exin{display:flex;flex-wrap:wrap;gap:12px}
+.exin label{display:flex;gap:8px;align-items:center;font-weight:600}
+.exin input,.rpf input,.rpf select{padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;width:140px}
+.rpf select{width:auto}
+.exbig{font-size:44px;font-weight:800}
+.exbig small{font-size:20px;color:var(--soft);margin-left:10px}
+.exyou{font-size:15px}
+.exsteps{margin:6px 0 0;padding-left:20px;color:var(--soft)}
+.rpf{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:12px}
+.rpf label{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:14px}
+</style>
+<header class="thead band"><div class="wrap">
+  <a class="back" href="#home">&larr; Home</a>
+  <h1>Exam simulator</h1>
+  <p class="muted" style="margin:0;max-width:46em">Sit a timed exam, get marked straight away and go through your mistakes. Use the practice exams for quick timed practice, or time yourself on a real past paper.</p>
+</div></header>
+<section class="band" id="exam"><div class="wrap">
+ <div id="exSetup">
+  <h2>Practice exam (marked for you)</h2>
+  <p class="muted" style="margin-top:0">New questions every time, written for this site in the style of the exam. Timed at about 1.2 minutes per mark, like the real papers. Type numbers only; fractions like 3/7 are fine.</p>
+  <div class="excards">
+   <div class="excard"><h3>Paper 2 style</h3><p>Non-calculator. Put your calculator away.</p><div class="exbtns"><button type="button" class="p" data-exstart data-p="2" data-n="10">Short: 10 questions</button><button type="button" data-exstart data-p="2" data-n="20">Long: 20 questions</button></div></div>
+   <div class="excard"><h3>Paper 4 style</h3><p>Calculator allowed. Round answers as each question says.</p><div class="exbtns"><button type="button" class="p" data-exstart data-p="4" data-n="10">Short: 10 questions</button><button type="button" data-exstart data-p="4" data-n="20">Long: 20 questions</button></div></div>
+  </div>
+ </div>
+ <div id="exRun" hidden>
+  <div class="exbar"><b id="exTitle"></b><span class="extime" id="exTime">0:00</span><button type="button" class="p" id="exSubmit">Finish and mark</button></div>
+  <div id="exQs"></div>
+  <div class="exbar" style="position:static"><span class="muted">Checked everything?</span><button type="button" class="p" onclick="document.getElementById('exSubmit').click()">Finish and mark</button></div>
+ </div>
+ <div id="exRes" hidden>
+  <h2>Your result</h2><div id="exScore"></div>
+  <div class="exbtns"><button type="button" class="p" id="exAgain">Try another exam</button></div>
+  <h3 style="margin-top:24px">Review your answers</h3><p class="muted" style="margin-top:0">Every question you got wrong shows the working.</p><div id="exReview"></div>
+ </div>
+</div></section>
+<section class="band" style="background:var(--card)"><div class="wrap">
+ <h2>Real past paper, timed</h2>
+ <p class="muted" style="margin-top:0">Pick a paper, start the clock, and do it on paper. When time runs out (or you stop), open the mark scheme, mark it yourself and save your score.</p>
+ <div id="rpSetup"><div class="rpf"><label>Paper<select id="rpP"><option value="4">Paper 4 (calculator)</option><option value="2">Paper 2 (non-calculator)</option></select></label><label>Series<select id="rpS"></select></label><button type="button" class="dbtn" id="rpGo">Start the clock</button></div>
+ <p class="muted" style="margin:0;font-size:14px">From 2025, Paper 2 and Paper 4 are both 2 hours and 100 marks. Older papers: Paper 2 was 1 hour 30 minutes (70 marks) and Paper 4 was 2 hours 30 minutes (130 marks).</p></div>
+ <div id="rpRun" hidden>
+  <div class="exbar"><b id="rpTitle"></b><span class="extime" id="rpTime">0:00</span><button type="button" id="rpStop">Stop and mark</button></div>
+  <p id="rpLinks"></p>
+  <div id="rpMark" hidden class="rpf"><label>Your mark (out of <span id="rpTot"></span>)<input id="rpScore" inputmode="numeric"></label><button type="button" class="dbtn" id="rpSave">Save my score</button></div>
+ </div>
+</div></section>
+<section class="band"><div class="wrap"><h2>Your exam history</h2><div class="scroll" id="exHist"></div></div></section>
+</main>
+<main data-view="challenge" hidden><style>
+.chgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:18px;margin-top:14px}
+.ex.ch .stars{color:var(--red);letter-spacing:1px;margin-left:6px}
+.hint{margin:4px 0 10px}
+.hint summary{cursor:pointer;font-weight:700;color:var(--blue)}
+.hint p{margin:6px 0 0;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--blue) 8%,var(--bg))}
+.chsec h2{margin-bottom:0}
+.chmark{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);font-size:14px;color:var(--soft)}
+.chmark button{padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);font-weight:700;cursor:pointer}
+.chmark button[data-m=right].on{background:#1a9b5a;border-color:#1a9b5a;color:#fff}
+.chmark button[data-m=wrong].on{background:var(--red);border-color:var(--red);color:#fff}
+.qhead{display:flex;gap:14px;align-items:center;margin-bottom:6px}
+.qbadge{flex:none;min-width:84px;padding:8px 12px;border-radius:12px;background:var(--red);color:#fff;text-align:center;line-height:1.1}
+.qbadge small{display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;opacity:.9}
+.qbadge b{display:block;font-size:22px;font-weight:800}
+.qbadge.long{max-width:140px}
+.qbadge.long b{font-size:16px}
+.qmeta{display:flex;flex-direction:column;gap:2px}
+.qmeta b{font-size:17px}
+.qmeta span{color:var(--soft);font-size:14px}
+.chlinks{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:12px}
+.chlinks a{font-weight:700}
+.chlinks a.big{padding:8px 14px;border-radius:10px;background:var(--blue);color:#fff;text-decoration:none}
+.chlinks small{flex-basis:100%}
+</style>
+<header class="thead band"><div class="wrap">
+  <a class="back" href="#topics">&larr; All topics</a>
+  <h1>Challenge questions</h1>
+  <p class="muted" style="margin:0;max-width:46em">The hardest real past paper questions for every topic, picked from recent 0580 Paper 4 (Extended) papers, including one that mixes vectors with similar triangles. Open the paper, find the question, and try it on paper before you look at the hint or the mark scheme.</p>
+</div></header>
+<div id="chList"></div>
+<section class="band"><div class="wrap"><div class="stuckbox"><div><h2>Still stuck?</h2><p class="muted">Book a one-to-one help session with Desola on a Saturday or Sunday.</p></div><a class="big" href="#help">Book a session</a></div></div></section>
+</main>
+
 <main data-view="help" hidden><style>
 .hgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;margin-top:20px;align-items:start}
 .card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,24px)}
@@ -379,12 +810,12 @@ const topics=[
  ["1","Number 2","Bounds, ratio, rates, percentages, calculators, time, money, exponential growth, surds","number-2"],
  ["2","Algebra and graphs","Expressions, factorising, equations, inequalities, sequences, proportion, graphs, differentiation, functions","algebra"],
  ["3","Coordinate geometry","Coordinates, straight-line graphs, gradient, length and midpoint, y = mx + c, parallel and perpendicular lines","coordinate-geometry"],
- ["4","Geometry","Angle properties, circle theorems, similarity, constructions",0],
- ["5","Mensuration","Perimeter, area, volume, arcs and sectors, surface area",0],
+ ["4","Geometry","Geometrical terms, constructions, bearings, similarity, symmetry, angles and circle theorems","geometry"],
+ ["5","Mensuration","Units, area and perimeter, circles and sectors, surface area and volume, compound shapes","mensuration"],
  ["6","Trigonometry","SOHCAHTOA, sine and cosine rules, area of a triangle, bearings, 3D","trigonometry"],
- ["7","Transformations and vectors","Reflections, rotations, enlargements, column vectors",0],
- ["8","Probability","Tree diagrams, Venn diagrams, conditional probability",0],
- ["9","Statistics","Averages, cumulative frequency, histograms, scatter diagrams",0]];
+ ["7","Transformations and vectors","Reflections, rotations, enlargements, column vectors","transformations"],
+ ["8","Probability","Probability scale, relative and expected frequency, tree and Venn diagrams, conditional probability","probability"],
+ ["9","Statistics","Averages, cumulative frequency, histograms, scatter diagrams","statistics"]];
 $("tgrid").innerHTML=topics.map(t=>`<div class="topic"><h3><i>${t[0]}</i>${t[1]}</h3><p>${t[2]}</p>${t[3]?`<a class="tag ok" href="#${t[3]}">Open topic</a>`:'<span class="tag soon">Coming soon</span>'}</div>`).join("");
 
 
@@ -406,7 +837,7 @@ const trig=[
  ["0580/22/F/M/23","March 2023 · Paper 2","Q14, Q22","Using trig to find a sector angle for an arc length; angle between a line and a plane in a prism (3D)",I(2,"March 2023","QP"),A("March 2023","MS")]];
 document.querySelector("#trigt tbody").innerHTML=trig.map(r=>`<tr><td><b>${r[0]}</b><small>${r[1]}</small></td><td>${r[2]}</td><td>${r[3]}</td><td><span class="lk"><a href="${r[4]}" target="_blank" rel="noopener">Paper</a><a href="${r[5]}" target="_blank" rel="noopener">Mark scheme</a></span></td></tr>`).join("");
 const PQ=(code,q,what)=>({code,q,what});
-const PT_BASE="https://pastopic.com/cambridge/mathematics-0580/topics/",PT={"1.1":"types-of-number-and-sets","1.2":"types-of-number-and-sets","1.3":"powers-roots-and-surds","1.7":"powers-roots-and-surds","1.18":"powers-roots-and-surds","1.4":"fractions-decimals-and-ordering","1.5":"fractions-decimals-and-ordering","1.6":"fractions-decimals-and-ordering","1.8":"standard-form","1.9":"estimation-and-limits-of-accuracy","1.10":"estimation-and-limits-of-accuracy","1.11":"ratio-proportion-and-rates","1.12":"ratio-proportion-and-rates","1.13":"percentages-and-exponential-change","1.17":"percentages-and-exponential-change","1.14":"calculators-time-and-money","1.15":"calculators-time-and-money","1.16":"calculators-time-and-money","2.1":"algebraic-manipulation","2.2":"algebraic-manipulation","2.3":"algebraic-manipulation","2.5":"equations","2.6":"inequalities","2.7":"sequences","2.8":"direct-and-inverse-proportion","2.9":"graphs-in-practical-situations","2.10":"graphs-of-functions","2.11":"graphs-of-functions","2.12":"differentiation","2.13":"functions","3.1":"coordinate-geometry","3.2":"coordinate-geometry","3.3":"coordinate-geometry","3.4":"coordinate-geometry","3.5":"coordinate-geometry","3.6":"coordinate-geometry","3.7":"coordinate-geometry","6.1":"pythagoras-and-right-angled-triangles","6.2":"pythagoras-and-right-angled-triangles","6.3":"trigonometric-functions","6.4":"trigonometric-functions","6.5":"non-right-angled-triangles","6.6":"trigonometry-in-3d"};
+const PT_BASE="https://pastopic.com/cambridge/mathematics-0580/topics/",PT={"1.1":"types-of-number-and-sets","1.2":"types-of-number-and-sets","1.3":"powers-roots-and-surds","1.7":"powers-roots-and-surds","1.18":"powers-roots-and-surds","1.4":"fractions-decimals-and-ordering","1.5":"fractions-decimals-and-ordering","1.6":"fractions-decimals-and-ordering","1.8":"standard-form","1.9":"estimation-and-limits-of-accuracy","1.10":"estimation-and-limits-of-accuracy","1.11":"ratio-proportion-and-rates","1.12":"ratio-proportion-and-rates","1.13":"percentages-and-exponential-change","1.17":"percentages-and-exponential-change","1.14":"calculators-time-and-money","1.15":"calculators-time-and-money","1.16":"calculators-time-and-money","2.1":"algebraic-manipulation","2.2":"algebraic-manipulation","2.3":"algebraic-manipulation","2.5":"equations","2.6":"inequalities","2.7":"sequences","2.8":"direct-and-inverse-proportion","2.9":"graphs-in-practical-situations","2.10":"graphs-of-functions","2.11":"graphs-of-functions","2.12":"differentiation","2.13":"functions","3.1":"coordinate-geometry","3.2":"coordinate-geometry","3.3":"coordinate-geometry","3.4":"coordinate-geometry","3.5":"coordinate-geometry","3.6":"coordinate-geometry","3.7":"coordinate-geometry","4.1":"geometrical-terms-and-symmetry","4.5":"geometrical-terms-and-symmetry","4.2":"constructions-scale-drawings-and-bearings","4.3":"constructions-scale-drawings-and-bearings","4.4":"similarity","4.6":"angles","4.7":"circle-theorems","5.1":"units-area-and-perimeter","5.2":"units-area-and-perimeter","5.3":"circles-arcs-and-sectors","5.4":"surface-area-and-volume","5.5":"surface-area-and-volume","8.1":"probability","7.1":"transformations","7.2":"vectors","7.3":"vectors","7.4":"vectors","9.1":"averages-and-spread","9.2":"averages-and-spread","9.3":"averages-and-spread","9.4":"statistical-charts-and-scatter-diagrams","9.5":"statistical-charts-and-scatter-diagrams","9.6":"cumulative-frequency-and-histograms","9.7":"cumulative-frequency-and-histograms","6.1":"pythagoras-and-right-angled-triangles","6.2":"pythagoras-and-right-angled-triangles","6.3":"trigonometric-functions","6.4":"trigonometric-functions","6.5":"non-right-angled-triangles","6.6":"trigonometry-in-3d"};
 const ptLink=n=>PT[n]?`<a class="ptl" href="${PT_BASE}${PT[n]}" target="_blank" rel="noopener">&#8599; Topical questions for ${n} (Pastopic)</a>`:"";
 const subs=[
  {id:"t61",n:"6.1",t:"Pythagoras' theorem",tier:"Core + Extended",
@@ -463,21 +894,21 @@ const strip=h=>h.replace(/<[^>]+>/g,"").trim();
 const VIDS=[
  {y:"CnHgqfBSgco",t:"Pythagoras' Theorem and how to use it",c:"Cognito",on:{t61:[0,1,2]}},
  {y:"WFH_7n7hpHo",t:"Trigonometry (SOH CAH TOA)",c:"Cognito",on:{t62:[0,1,2,3]}},
- {y:"pm8i-thxvCo",t:"What are bearings?",c:"Cognito",on:{t62:[4]}},
+ {y:"pm8i-thxvCo",t:"What are bearings?",c:"Cognito",on:{t62:[4],"g-4-3":[1,2]}},
  {y:"Y2px3FOt4Hk",t:"Sine and cosine rules",c:"IGCSE, GCSE & O Level",on:{t65:[0,1,2,3]}},
- {y:"MBKmLYqjCLE",t:"How to find the area of a triangle",c:"Cognito",on:{t65:[4]}},
+ {y:"MBKmLYqjCLE",t:"How to find the area of a triangle",c:"Cognito",on:{t65:[4],"m-5-2":[2]}},
  {y:"nlTq5nBpDvE",t:"1.1 Types of number: IGCSE Mathematics (0580)",c:"YouTube",on:{"n1-1-1":[0,1,2,3,4,10,11]}},
  {y:"kHLwbPwvTtw",t:"HCF and LCM",c:"GCSE Maths",on:{"n1-1-1":[5,6,7,8,9]}},
  {y:"kOIY8T99wh0",t:"Set Venn diagrams",c:"IGCSE, GCSE & O Level",on:{"n1-1-2":[0,1,2,3,4,5,6,7,8,9]}},
- {y:"siw6VuotIQY",t:"Everything you need to know about IGCSE Sets and Venn Diagrams in 38 minutes",c:"YouTube",on:{"n1-1-2":[0,1,2,3,4,5,6,7,8,9]}},
- {y:"gPuFFX8OHmQ",t:"IGCSE/O Level Maths: Sets and Venn diagrams",c:"YouTube",on:{"n1-1-2":[0,1,2,3,4,5,6,7,8,9]}},
+ {y:"siw6VuotIQY",t:"Everything you need to know about IGCSE Sets and Venn Diagrams in 38 minutes",c:"Ginger Mathematician",on:{"n1-1-2":[0,1,2,3,4,5,6,7,8,9]}},
+ {y:"gPuFFX8OHmQ",t:"IGCSE/O Level Maths: Sets and Venn diagrams",c:"Mathlete by Saad",on:{"n1-1-2":[0,1,2,3,4,5,6,7,8,9]}},
  {y:"VSPZ4gwmxyA",t:"IGCSE Mathematics, Chapter 1 Lesson 4: Powers, roots and indices",c:"IGCSE 0580",on:{"n1-1-3":[0,1,2,3,4,5]}},
  {y:"RO0i-oj-0SA",t:"Powers and roots",c:"KS3/GCSE Maths",on:{"n1-1-3":[0,1,2,3,4,5]}},
  {y:"zGFKb9GTbgE",t:"Converting improper fractions to and from mixed numbers",c:"KS3/GCSE Maths",on:{"n1-1-4":[0,1,2]}},
  {y:"RQ4hPtYOh4E",t:"Simplifying fractions",c:"YouTube",on:{"n1-1-4":[3,4]}},
- {y:"uXFMQvKnt4w",t:"Fractions, decimals and percentages",c:"The GCSE Maths Tutor",on:{"n1-1-4":[5,6,7,8]}},
+ {y:"uXFMQvKnt4w",t:"Fractions, decimals and percentages",c:"GCSE Maths Tutor",on:{"n1-1-4":[5,6,7,8]}},
  {y:"zNe2qXCDPIM",t:"How to convert fractions to recurring decimals",c:"Cognito",on:{"n1-1-4":[9,11]}},
- {y:"K5FhK9Nc4bY",t:"Writing recurring decimals as fractions",c:"The GCSE Maths Tutor",on:{"n1-1-4":[10]}},
+ {y:"K5FhK9Nc4bY",t:"Writing recurring decimals as fractions",c:"GCSE Maths Tutor",on:{"n1-1-4":[10]}},
  {y:"KB2GPAamr8k",t:"Ordering numbers (including negatives)",c:"Corbettmaths",on:{"n1-1-5":[0,1]}},
  {y:"gOmj58JdxL8",t:"Ordering fractions, decimals and percentages",c:"Corbettmaths",on:{"n1-1-5":[2,3,4]}},
  {y:"Emq5lunry9o",t:"Ordering and comparing numbers using inequality symbols",c:"BossMaths",on:{"n1-1-5":[5,6]}},
@@ -489,11 +920,10 @@ const VIDS=[
  {y:"ziCjq2YrsE4",t:"Division by decimals",c:"Corbettmaths",on:{"n1-1-6":[6]}},
  {y:"CJMeYvS-NUo",t:"Arithmetic with mixed numbers",c:"Mr Jeffery",on:{"n1-1-6":[7]}},
  {y:"70cAYYCJBuQ",t:"How to use BODMAS (order of operations)",c:"Cognito",on:{"n1-1-6":[8,9]}},
- {y:"E9xEeT0_zqk",t:"All of IGCSE laws of indices: what you need to know",c:"YouTube",on:{"n1-1-7":[0,1,2,3,4,5,6,7,8,9]}},
- {y:"T-MluIgPLd4",t:"Everything about indices you need to know for GCSE",c:"YouTube",on:{"n1-1-7":[0,1,2,3,4,5,6,7,8,9]}},
- {y:"QI1RHk8Q_FQ",t:"IGCSE/O Level Maths: Indices (concepts and past papers)",c:"YouTube",on:{"n1-1-7":[0,1,2,3,4,5,6,7,8,9]}},
- {y:"s7meFR3BKxs",t:"Fractional indices",c:"GCSE Higher Maths",on:{"n1-1-7":[3]}},
- {y:"nj7GeAWJsBg",t:"All of IGCSE standard form in 20 minutes",c:"YouTube",on:{"n1-1-8":[0,1,2,3,4,5]}},
+ {y:"E9xEeT0_zqk",t:"All of IGCSE laws of indices: what you need to know",c:"Ginger Mathematician",on:{"n1-1-7":[0,1,2,3,4,5,6,7,8,9]}},
+ {y:"QI1RHk8Q_FQ",t:"IGCSE/O Level Maths: Indices (concepts and past papers)",c:"Mathlete by Saad",on:{"n1-1-7":[0,1,2,3,4,5,6,7,8,9]}},
+ {y:"s7meFR3BKxs",t:"Fractional indices",c:"1st Class Maths",on:{"n1-1-7":[3]}},
+ {y:"nj7GeAWJsBg",t:"All of IGCSE standard form in 20 minutes",c:"Ginger Mathematician",on:{"n1-1-8":[0,1,2,3,4,5]}},
  {y:"H3ewmorcYjU",t:"What is standard form? (Part 1/4)",c:"Cognito",on:{"n1-1-8":[0]}},
  {y:"cW8e4KknHS8",t:"How to convert numbers into standard form (Part 2/4)",c:"Cognito",on:{"n1-1-8":[1,2]}},
  {y:"u3FZaXs3hDE",t:"How to multiply and divide in standard form (Part 3/4)",c:"Cognito",on:{"n1-1-8":[3,4]}},
@@ -504,29 +934,25 @@ const VIDS=[
  {y:"qd9PvihkdS4",t:"How to estimate the square root of non-square numbers",c:"Cognito",on:{"n1-1-9":[2]}},
  {y:"xyb6HMDbrKk",t:"Estimation (non-calculator) for 0580 Paper 2",c:"YouTube",on:{"n1-1-9":[2,3,4]}},
  {y:"ju_s78hxQOE",t:"Estimating calculations by rounding to 1 significant figure",c:"YouTube",on:{"n1-1-9":[3]}},
- {y:"IRLYK-PRW1s",t:"Everything you need to know about IGCSE upper and lower bounds in 27 minutes",c:"YouTube",on:{"n2-1-10":[0,1,2,3,4,5]}},
- {y:"kP1lZuKZjzg",t:"Bounds and error intervals",c:"YouTube",f:1,on:{"n2-1-10":[0,1,2,3]}},
- {y:"amXEukN42wY",t:"Upper and lower bounds: harder calculations",c:"GCSEMathsPro",f:1,on:{"n2-1-10":[4,5]}},
+ {y:"IRLYK-PRW1s",t:"Everything you need to know about IGCSE upper and lower bounds in 27 minutes",c:"Ginger Mathematician",on:{"n2-1-10":[0,1,2,3,4,5]}},
+ 
  {y:"STTmr1bKa60",t:"All of IGCSE Maths ratio: what you need to know",c:"Ginger Mathematician",on:{"n2-1-11":[0,1,2,3,4,5,6,7,8]}},
- {y:"bIzZWMWoq8c",t:"All of ratio in 30 minutes",c:"The GCSE Maths Tutor",f:1,on:{"n2-1-11":[0,1,2,3,4,5,6,7,8]}},
+ {y:"bIzZWMWoq8c",t:"All of ratio in 30 minutes",c:"GCSE Maths Tutor",f:1,on:{"n2-1-11":[0,1,2,3,4,5,6,7,8]}},
  {y:"8xJjRX-qavI",t:"IGCSE CAIE Maths: Ratio and proportion (Part 1)",c:"Centaurus Academy",f:1,on:{"n2-1-11":[0,1,3,8]}},
  {y:"UcPVAh4igpI",t:"What are ratios and how to simplify them (Part 1)",c:"Cognito",on:{"n2-1-11":[0,1]}},
  {y:"0loUi7GI-wY",t:"Simplifying harder ratios (Part 2)",c:"Cognito",on:{"n2-1-11":[1]}},
  {y:"oIHRXW4v8yk",t:"How to scale up ratios",c:"Cognito",on:{"n2-1-11":[2,5]}},
  {y:"c9RH8_zl50g",t:"Sharing using ratio",c:"YouTube",f:1,on:{"n2-1-11":[3,4]}},
- {y:"6XpBX-7cDPE",t:"Using scales on maps and scale diagrams",c:"Cognito",on:{"n2-1-11":[6]}},
+ {y:"6XpBX-7cDPE",t:"Using scales on maps and scale diagrams",c:"Cognito",on:{"n2-1-11":[6],"g-4-3":[0]}},
  {y:"03JX5c2AY8M",t:"How to solve best buy questions",c:"Cognito",on:{"n2-1-11":[7]}},
  {y:"5-yGnKdei_g",t:"GCSE and IGCSE Maths: Speed, distance and time",c:"YouTube",f:1,on:{"n2-1-12":[0,1,2]}},
  {y:"jcv51f9emok",t:"Speed, distance, time (including different units)",c:"YouTube",f:1,on:{"n2-1-12":[0,1,2,4]}},
  {y:"Nf443CPKx1o",t:"Average speed problems: IGCSE Core and Extended",c:"YouTube",f:1,on:{"n2-1-12":[3]}},
  {y:"AUznpl8tEb4",t:"Compound measures: speed, density and pressure",c:"YouTube",f:1,on:{"n2-1-12":[5,6]}},
- {y:"uHYywMkaZC8",t:"Multipliers: percentages of amounts, increase and decrease",c:"Corbettmaths",f:1,on:{"n2-1-13":[0,2,3]}},
  {y:"zlF1O62X_Zc",t:"How to express one number as a percentage of another",c:"Cognito",on:{"n2-1-13":[1]}},
  {y:"MTxNPBupKMo",t:"Percentage increase and decrease (multiplier method)",c:"Cognito",on:{"n2-1-13":[2,3]}},
- {y:"KNc9gQSm24o",t:"Percentage change",c:"YouTube",f:1,on:{"n2-1-13":[4]}},
  {y:"dIeb2ryQ1ko",t:"Reverse percentages: the cost before the discount",c:"Cognito",on:{"n2-1-13":[5]}},
  {y:"fqDOKz2m5rY",t:"How to calculate simple interest",c:"Cognito",on:{"n2-1-13":[6]}},
- {y:"q5nMqzQ65YM",t:"Compound interest and reverse percentages",c:"YouTube",f:1,on:{"n2-1-13":[7,8,9]}},
  {y:"4fIjSemw2NM",t:"Exponential growth and decay questions: IGCSE 0580",c:"YouTube",f:1,on:{"n2-1-13":[10],"n2-1-17":[0,1,2,3,4,5]}},
  {y:"8fu23JZRHEM",t:"Exponential growth and decay: O Level and IGCSE exam questions",c:"YouTube",f:1,on:{"n2-1-17":[0,1,2,3,4,5]}},
  {y:"shSNF5M17aI",t:"All of IGCSE 0580 surds: what you need to know",c:"Ginger Mathematician",f:1,on:{"n2-1-18":[0,1,2,3,4,5]}},
@@ -544,17 +970,17 @@ const VIDS=[
  {y:"PeKf5TvyBw4",t:"Percentage profit and loss (O Level/IGCSE 0580)",c:"YouTube",f:1,on:{"n2-1-16":[4]}},
  {y:"zZZ3XMqvgjg",t:"GCSE Maths: using algebraic notation and substituting into formulae",c:"YouTube",f:1,on:{"a-2-1":[0,1,3,4]}},
  {y:"QvxWrYtzrtM",t:"Expressions vs equations",c:"Cognito",on:{"a-2-1":[1,2]}},
- {y:"oGFLF_mpXH8",t:"Substitution (Higher and Foundation)",c:"The GCSE Maths Tutor",f:1,on:{"a-2-1":[3,4]}},
+ {y:"oGFLF_mpXH8",t:"Substitution (Higher and Foundation)",c:"GCSE Maths Tutor",f:1,on:{"a-2-1":[3,4]}},
  {y:"YdSaDbvRBHs",t:"Using algebraic formulae (GCSE/IGCSE)",c:"YouTube",f:1,on:{"a-2-1":[4]}},
  {y:"G4XpJH7a7eI",t:"Substituting positive and negative numbers",c:"YouTube",f:1,on:{"a-2-1":[5]}},
  {y:"honqw6r8uQY",t:"How to simplify algebraic expressions",c:"Cognito",on:{"a-2-2":[0,1]}},
  {y:"p4xLly9IcK0",t:"Everything expanding brackets in 20 minutes",c:"YouTube",f:1,on:{"a-2-2":[2,3,4]}},
  {y:"Dvo1Q-yBBhk",t:"How to expand double brackets",c:"Cognito",on:{"a-2-2":[3]}},
  {y:"7PmCEF0_Yrk",t:"Expanding triple brackets",c:"Cognito",on:{"a-2-2":[4]}},
- {y:"yIShSwge8bw",t:"Factorising",c:"The GCSE Maths Tutor",f:1,on:{"a-2-2":[5]}},
+ {y:"yIShSwge8bw",t:"Factorising",c:"GCSE Maths Tutor",f:1,on:{"a-2-2":[5]}},
  {y:"PThDV22GscQ",t:"Factorising by grouping (IGCSE/GCSE)",c:"ExplainingMaths",f:1,on:{"a-2-2":[6]}},
  {y:"JmyBxpYPIS0",t:"What is the difference of two squares (DOTS)?",c:"Cognito",on:{"a-2-2":[7]}},
- {y:"CPzWzl3U5Gg",t:"Factorising quadratics",c:"The GCSE Maths Tutor",f:1,on:{"a-2-2":[8,9]}},
+ {y:"CPzWzl3U5Gg",t:"Factorising quadratics",c:"GCSE Maths Tutor",f:1,on:{"a-2-2":[8,9]}},
  {y:"Q9dNpUAdFzk",t:"Factorising cubic expressions (GCSE Higher)",c:"YouTube",f:1,on:{"a-2-2":[10]}},
  {y:"ov3r4hXBU98",t:"Completing the square (Part 1)",c:"Cognito",on:{"a-2-2":[11],"a-2-5":[11]}},
  {y:"IEqawIOPWrQ",t:"Completing the square made easy",c:"YouTube",on:{"a-2-2":[11],"a-2-5":[11]}},
@@ -579,7 +1005,7 @@ const VIDS=[
  {y:"L_AfY1Bqosk",t:"Solving inequalities with 2 inequality signs (Part 3)",c:"Cognito",f:1,on:{"a-2-6":[2]}},
  {y:"VeT9HYKY3yM",t:"Inequalities 2: solving, including brackets and fractions",c:"YouTube",f:1,on:{"a-2-6":[2,6]}},
  {y:"b9ODSx3RJAE",t:"Inequalities on a graph (Part 4)",c:"Cognito",f:1,on:{"a-2-6":[7,8]}},
- {y:"RpufI-AD7U8",t:"Coordinate geometry and graphs of inequalities",c:"Mathlete by Saad",f:1,on:{"a-2-6":[7,8]}},
+ {y:"RpufI-AD7U8",t:"Coordinate geometry and graphs of inequalities",c:"Mathlete by Saad",f:1,on:{"c-3-1":[0,1,2,3,4,5,6,7,8],"c-3-2":[0,1,2,3,4,5,6,7,8],"c-3-3":[0,1,2,3,4,5,6,7,8],"c-3-4":[0,1,2,3,4,5,6,7],"c-3-5":[0,1,2,3,4,5,6,7,8,9],"c-3-6":[0,1,2,3,4,5,6],"c-3-7":[0,1,2,3,4,5,6,7,8,9],"a-2-6":[7,8]}},
  {y:"ChrX2MNLQX8",t:"Inequality regions",c:"YouTube",f:1,on:{"a-2-6":[7,8]}},
  {y:"zVySDM6wttk",t:"Number sequences (concepts and past papers)",c:"Mathlete by Saad",on:{"a-2-7":[0,1,2,3,4,5,6,7]}},
  {y:"LAaXgMC_FKY",t:"Number sequences (past papers)",c:"Mathlete by Saad",on:{"a-2-7":[4,5,6,7]}},
@@ -606,7 +1032,6 @@ const VIDS=[
  {y:"0D1tAcZbWy8",t:"IGCSE Maths: distance-time and speed-time graphs",c:"YouTube",f:1,on:{"a-2-9":[0,2,3,4]}},
  {y:"B6ADkp5VdWc",t:"Drawing distance-time graphs",c:"YouTube",f:1,on:{"a-2-9":[1,2,4]}},
  {y:"2OPzQl5Ddh0",t:"Kinematics 2: speed-time graphs (O Level 4024 / IGCSE 0580)",c:"YouTube",f:1,on:{"a-2-9":[3,8,9,10,11]}},
- {y:"erzKyR0aAtQ",t:"Speed-time graphs (GCSE/IGCSE)",c:"YouTube",f:1,on:{"a-2-9":[3,8,9,10,11]}},
  {y:"a-vjlVK42bo",t:"Conversion graphs and rate of change",c:"Mr Morley Maths",f:1,on:{"a-2-9":[0,5,7]}},
  {y:"xYUuiDf5KPw",t:"Estimating areas and gradients of graphs",c:"Save My Exams",f:1,on:{"a-2-9":[7,11,12]}},
  {y:"vADfOI5rDe8",t:"Graphs of functions (concepts and past papers)",c:"Mathlete by Saad",f:1,on:{"a-2-10":[0,1,2,3,4,5,6,7,8,9,10,11,12,13]}},
@@ -639,7 +1064,7 @@ const VIDS=[
  {y:"lSRehCwoxs8",t:"Composite functions",c:"1st Class Maths",on:{"a-2-13":[8,9,10]}},
  {y:"1aBkyMVvlsU",t:"Inverse functions",c:"1st Class Maths",on:{"a-2-13":[6,7]}},
  {y:"KA7lnihSN9U",t:"Function notation (IGCSE, GCSE and O Level)",c:"YouTube",on:{"a-2-13":[0,1,2]}},
- {y:"KJuuqF6alRY",t:"Everything you need to know about IGCSE functions in 54 minutes",c:"YouTube",on:{"a-2-13":[0,1,2,3,4,5,6,7,8,9,10]}},
+ {y:"KJuuqF6alRY",t:"Everything you need to know about IGCSE functions in 54 minutes",c:"Ginger Mathematician",on:{"a-2-13":[0,1,2,3,4,5,6,7,8,9,10]}},
  {y:"c171899RZmM",t:"Functions and equations",c:"1st Class Maths",on:{"a-2-13":[1,2]}},
  {y:"I_Mys8RNt30",t:"Calculating with surds",c:"1st Class Maths",on:{"n2-1-18":[0,1,2,3,4]}},
  {y:"auYQ38gjJzk",t:"Surds and brackets",c:"1st Class Maths",on:{"n2-1-18":[3,5]}},
@@ -671,34 +1096,177 @@ const VIDS=[
  {y:"xzIkZUQjVWU",t:"Writing ax + by + c = 0 as y = mx + c",c:"YouTube",f:1,on:{"c-3-5":[8,9]}},
  {y:"U5k0VuUFvIo",t:"Standard form of linear equations (ax + by + c = 0)",c:"YouTube",f:1,on:{"c-3-5":[6,8]}},
  {y:"0SD0z2VMS7M",t:"Parallel lines",c:"Cognito",f:1,on:{"c-3-6":[0,1,2,3,4,5,6]}},
- {y:"4WwjgQfPnPM",t:"How to find the equation of parallel lines",c:"ExplainingMaths",f:1,on:{"c-3-6":[4,5,6]}},
  {y:"KZG5ByowCrA",t:"Perpendicular lines",c:"1st Class Maths",on:{"c-3-7":[0,1,2,3,4,5,6]}},
  {y:"S-qGvHP1LBE",t:"Equation of a perpendicular bisector (O Level, A Level, IGCSE)",c:"YouTube",on:{"c-3-7":[7,8,9]}},
  {y:"tXxIwT6ZSwQ",t:"Perpendicular lines",c:"Cognito",f:1,on:{"c-3-7":[0,1,2,3,4,5,6]}},
  {y:"it13GsIMQeg",t:"Finding the equation of a perpendicular bisector",c:"The Maths Prof",f:1,on:{"c-3-7":[7,8,9]}},
+ {y:"NAxRP38GtzQ",t:"Types of triangle",c:"Cognito",f:1,on:{"g-4-1":[3]}},
+ {y:"mlG56WCfobI",t:"Types of quadrilateral",c:"Cognito",f:1,on:{"g-4-1":[4]}},
+ {y:"t8YgPDA3hIg",t:"Polygons: identify, classify and their properties",c:"GCSE Maths Tutor",f:1,on:{"g-4-1":[3,4,5]}},
+ {y:"lEijwy3lrZ8",t:"The eight 3D shapes you need to know: vertices, edges and faces",c:"Cognito",f:1,on:{"g-4-1":[0,6]}},
+ {y:"nDMpINuq1w0",t:"What are chords, segments, arcs and sectors? (Circles Part 2)",c:"Cognito",f:1,on:{"g-4-1":[7]}},
+ {y:"eJuEMkCPnJk",t:"Angle types, notation and measuring angles with a protractor",c:"YouTube",f:1,on:{"g-4-1":[1,2],"g-4-2":[0]}},
+ {y:"dcEJUztd8kg",t:"Nets of 3D shapes",c:"YouTube",f:1,on:{"g-4-1":[6],"g-4-2":[2]}},
+ {y:"OBsjKqOlWak",t:"Constructing triangles (SAS, ASA, SSS)",c:"YouTube",f:1,on:{"g-4-2":[0,1]}},
+ {y:"nzCb1pUL80Y",t:"How to construct a triangle with a compass (IGCSE)",c:"ExplainingMaths",f:1,on:{"g-4-2":[1]}},
+ {y:"GdKgyXYlNO8",t:"Bearings",c:"1st Class Maths",f:1,on:{"g-4-3":[1,2]}},
+ {y:"iogOcbvx5lE",t:"Bearings and scale drawing (iGCSE)",c:"YouTube",f:1,on:{"g-4-3":[0,1]}},
+ {y:"XD9KckQ5POo",t:"Similar and congruent triangles (O Level / IGCSE)",c:"Mathlete by Saad",f:1,on:{"g-4-4":[0,1,2]}},
+ {y:"8-4KQw8unfY",t:"Similar shapes",c:"Cognito",f:1,on:{"g-4-4":[0,1]}},
+ {y:"z0eW9aXQE8w",t:"How to do similar shapes questions for iGCSE (length, area and volume factors)",c:"YouTube",f:1,on:{"g-4-4":[0,1,3,4]}},
+ {y:"W3M1DL_mkgs",t:"Area and volume of similar shapes",c:"YouTube",f:1,on:{"g-4-4":[3,4]}},
+ {y:"jVObqHDVOdQ",t:"Lines of symmetry",c:"Cognito",f:1,on:{"g-4-5":[0]}},
+ {y:"XkzpDDRpSPM",t:"Lines of symmetry and order of rotational symmetry",c:"YouTube",f:1,on:{"g-4-5":[0,1]}},
+ {y:"qInW8jMDVlM",t:"Line, plane and rotational symmetry (IGCSE CIE)",c:"YouTube",f:1,on:{"g-4-5":[0,1,2,3]}},
+ {y:"lE3ORTCRwlA",t:"Planes of symmetry in 3D shapes",c:"Mr Mathematics",f:1,on:{"g-4-5":[2,3]}},
+ {y:"FD9DVFBpCMI",t:"5 angle rules to know",c:"Cognito",f:1,on:{"g-4-6":[0,1,2,3,4]}},
+ {y:"I5auyoXYoX0",t:"Alternate, corresponding and allied angles: parallel lines",c:"Cognito",f:1,on:{"g-4-6":[5,6,7,8]}},
+ {y:"GPHFmjFhxmk",t:"Polygons: introduction, interior and exterior angles (O Level / IGCSE)",c:"Mathlete by Saad",on:{"g-4-6":[9,10]}},
+ 
+ {y:"yFo_mKvwjsM",t:"Angle properties of circles (concepts and past papers)",c:"Mathlete by Saad",f:1,on:{"g-4-7":[0,1,2,3,4,5,7,8]}},
+ {y:"MzNHjChsszU",t:"All of iGCSE Circle Theorems: everything you need to know",c:"Ginger Mathematician",f:1,on:{"g-4-7":[0,1,2,3,4,5,7,8]}},
+ {y:"dBIlCD_JF9Q",t:"Circle theorems",c:"1st Class Maths",f:1,on:{"g-4-7":[0,1,2,3,4,5,8]}},
+ {y:"BawHQ2UoEFM",t:"Circle theorems and how to use them in exams",c:"GCSE Maths Tutor",f:1,on:{"g-4-7":[0,1,2,3,4,5,8]}},
+ {y:"z9XMYCmyybY",t:"All circle theorems in under 4 minutes",c:"YouTube",f:1,on:{"g-4-7":[0,1,2,3,4,5,7,8]}},
+ {y:"GW0I_ZplHNM",t:"Equal chords of a circle are equidistant from the centre",c:"YouTube",f:1,on:{"g-4-7":[6]}},
+ {y:"lo4nGQ5mkjM",t:"Metric conversions: length, mass, volume and area",c:"YouTube",f:1,on:{"m-5-1":[0,1,3,4,5]}},
+ {y:"sL5emlCVfto",t:"Measurements and conversions: length, weight and capacity",c:"GCSE Maths Tutor",f:1,on:{"m-5-1":[0,3,4]}},
+ {y:"I4MWIotucuw",t:"How to convert units of length, area and volume (IGCSE)",c:"YouTube",f:1,on:{"m-5-1":[0,1,2]}},
+ {y:"12fyIacU50E",t:"Converting between area and volume units",c:"YouTube",f:1,on:{"m-5-1":[1,2]}},
+ {y:"aFeqbds1y9Y",t:"Area of shapes",c:"1st Class Maths",f:1,on:{"m-5-2":[1,2,3,4]}},
+ {y:"2Eq5NlFquAI",t:"IGCSE Mensuration: area and perimeter",c:"YouTube",f:1,on:{"m-5-2":[0,1,2,3,4]}},
+ {y:"WL1OjxhDiuo",t:"Mensuration (past papers)",c:"Mathlete by Saad",f:1,on:{"m-5-3":[0,1,2,3,5],"m-5-4":[2,5,7,11],"m-5-5":[4,5]}},
+ {y:"7T_kT3J1L00",t:"Mensuration (non-calculator practise)",c:"Mathlete by Saad",f:1,on:{"m-5-3":[0,1,2,3]}},
+ {y:"X3ZyTM78ygk",t:"Area and circumference of a circle (Circles Part 1)",c:"Cognito",f:1,on:{"m-5-3":[0,1]}},
+ {y:"Wcv0f5PpTv0",t:"Area of a sector and length of an arc (Circles Part 3)",c:"Cognito",f:1,on:{"m-5-3":[2,3,4]}},
+ {y:"Pyegtuzo5OU",t:"Sectors",c:"1st Class Maths",f:1,on:{"m-5-3":[2,3,5]}},
+ {y:"eMjcaOWy3w8",t:"Introduction to 2-D mensuration: circles, sectors and arc length",c:"YouTube",f:1,on:{"m-5-3":[0,1,2,3,4]}},
+ {y:"tN95TLKpmVQ",t:"How to find the area of rectangles, parallelograms, triangles and trapeziums",c:"Cognito",f:1,on:{"m-5-2":[1,2,3,4]}},
+ {y:"cS28z1cdAdY",t:"Surface area and volumes of all solids for iGCSE (with past paper examples)",c:"YouTube",f:1,on:{"m-5-4":[0,1,2,3,4,5,6,7,8,9,10,11]}},
+ {y:"J3MyJmgypUc",t:"Volumes of cubes and cuboids",c:"Cognito",f:1,on:{"m-5-4":[1]}},
+ {y:"_QdIzOVcjNI",t:"Volumes of cylinders and prisms",c:"Cognito",f:1,on:{"m-5-4":[1,2,5]}},
+ {y:"e_jqJtObKfI",t:"How to find the volumes of cones and pyramids",c:"Cognito",f:1,on:{"m-5-4":[8,11]}},
+ {y:"0FPCoUiJDGE",t:"Volume and surface area of prisms",c:"1st Class Maths",f:1,on:{"m-5-4":[0,1,2]}},
+ {y:"WJ9EIMcfOhM",t:"Volume and surface area of cylinders",c:"1st Class Maths",f:1,on:{"m-5-4":[3,4,5]}},
+ {y:"crxFsKRGEqk",t:"Volume and surface area of cones",c:"1st Class Maths",f:1,on:{"m-5-4":[9,10,11]}},
+ {y:"n9HpfwFCe9w",t:"Volume and surface area of a sphere (and hemispheres)",c:"GCSE Maths Tutor",f:1,on:{"m-5-4":[6,7]}},
+ {y:"J8o6E81pZvg",t:"Surface area of a cone, sphere and pyramid",c:"Mr Morley Maths",f:1,on:{"m-5-4":[6,8,9,10]}},
+ {y:"gXnsjZQFusQ",t:"Compound shapes: area and perimeter",c:"1st Class Maths",f:1,on:{"m-5-5":[0,1,2]}},
+ {y:"EoMPwuBBYq8",t:"How to find the area of compound shapes",c:"YouTube",f:1,on:{"m-5-5":[1,2]}},
+ {y:"DaALx4eU634",t:"Volume and surface area of composite shapes (IGCSE / O Level)",c:"YouTube",f:1,on:{"m-5-5":[3,4,5]}},
+ {y:"j06P-oKn094",t:"How to find the volume of a frustum",c:"Cognito",f:1,on:{"m-5-5":[6]}},
+ {y:"xLR9fs71fTM",t:"Volume of a frustum and hemisphere",c:"GCSE Maths Tutor",f:1,on:{"m-5-5":[4,5,6]}},
+ {y:"pOaRJC74cdo",t:"Probability (concepts and past papers)",c:"Mathlete by Saad",f:1,on:{"p-8-1":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21]}},
+ {y:"9WiCRHYqLkc",t:"All of iGCSE Probability: what you need to know",c:"Ginger Mathematician",f:1,on:{"p-8-1":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21]}},
+ {y:"jzpXQm6GNh8",t:"All of iGCSE Maths Probability (2025 edition)",c:"Ginger Mathematician",f:1,on:{"p-8-1":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21]}},
+ {y:"numCJoYbcgo",t:"Probability 1: intro and basic concepts",c:"YouTube",f:1,on:{"p-8-1":[0,1,2,3,4]}},
+ {y:"QDnDtxDEHWg",t:"Probability and relative frequency",c:"YouTube",f:1,on:{"p-8-1":[6,7,8,9,10]}},
+ {y:"BvGUCEofXsc",t:"Relative frequency and expected frequency (IGCSE 0580)",c:"YouTube",f:1,on:{"p-8-1":[6,8,9]}},
+ {y:"tSVRqAdsviE",t:"Probability: sample space diagrams",c:"YouTube",f:1,on:{"p-8-1":[12,15]}},
+ {y:"WHfef-NghN8",t:"Sets and Venn diagrams (with probabilities)",c:"1st Class Maths",f:1,on:{"p-8-1":[5,13,18]}},
+ {y:"xPPBM7MM8-I",t:"Venn diagrams and set theory",c:"GCSE Maths Tutor",f:1,on:{"p-8-1":[5,13,18]}},
+ {y:"Z5BX-LbG7mI",t:"Probability tree diagrams",c:"1st Class Maths",f:1,on:{"p-8-1":[14,15,16,17]}},
+ {y:"jQq-rVRUu50",t:"Probability trees: exam questions (independent and dependent)",c:"YouTube",f:1,on:{"p-8-1":[14,15,16,17,20]}},
+ {y:"sqDVrXq_eh0",t:"Conditional probability with Venn diagrams and two-way tables",c:"The Organic Chemistry Tutor",f:1,on:{"p-8-1":[19,21]}},
+ {y:"gRL9FFOS8f8",t:"Conditional probability (including tree diagrams)",c:"YouTube",f:1,on:{"p-8-1":[19,20]}},
+ {y:"ZiOaE0qiJQk",t:"Transformation (past papers)",c:"Mathlete by Saad",f:1,on:{"v-7-1":[0,1,2,3,4,5,6,7,8,9,10,11,12]}},
+ {y:"8UIUkshzMf8",t:"All of iGCSE Transformations in 1 hour",c:"Ginger Mathematician",f:1,on:{"v-7-1":[0,1,2,3,4,5,6,7,8,9,10,11,12]}},
+ {y:"3RlioQo8qwE",t:"Reflections",c:"1st Class Maths",f:1,on:{"v-7-1":[0,1,2]}},
+ {y:"F9FIFXctEpo",t:"Reflections",c:"GCSE Maths Tutor",f:1,on:{"v-7-1":[0,1,2]}},
+ {y:"gKdTYgrk_8U",t:"Rotations",c:"1st Class Maths",f:1,on:{"v-7-1":[3,4,5]}},
+ {y:"zSB3AFyd-D8",t:"Rotations: drawing and describing",c:"GCSE Maths Tutor",f:1,on:{"v-7-1":[3,4,5]}},
+ {y:"z8NUrhU2e6M",t:"Enlargements",c:"1st Class Maths",f:1,on:{"v-7-1":[6,7,8,9]}},
+ {y:"I9aRKwuq7s4",t:"Enlargements: drawing and describing",c:"GCSE Maths Tutor",f:1,on:{"v-7-1":[6,7,8,9]}},
+ {y:"0_hclyERGAw",t:"Enlargements (negative scale factor)",c:"1st Class Maths",f:1,on:{"v-7-1":[10]}},
+ {y:"DkcC3yDPXcQ",t:"Negative enlargements: drawing and describing",c:"GCSE Maths Tutor",f:1,on:{"v-7-1":[10]}},
+ {y:"iSzIrrydyLM",t:"Translations",c:"1st Class Maths",h:"v-7-1",f:1,on:{"v-7-1":[11],"v-7-2":[1,2]}},
+ {y:"hJ5tjLjwINU",t:"Translations using a vector",c:"GCSE Maths Tutor",h:"v-7-1",f:1,on:{"v-7-1":[11],"v-7-2":[2]}},
+ {y:"LqZO9ksLpyI",t:"Vectors (past papers)",c:"Mathlete by Saad",f:1,on:{"v-7-2":[0,1,2,3,4,5,6],"v-7-3":[0,1,2],"v-7-4":[0,1,2,3,4,5,6,7,8]}},
+ {y:"lYvGwee3rOA",t:"Vectors continued (past papers)",c:"Mathlete by Saad",f:1,on:{"v-7-2":[0,1,2,3,4,5,6],"v-7-3":[0,1,2],"v-7-4":[0,1,2,3,4,5,6,7,8]}},
+ {y:"RUE_AGEOH-Q",t:"Vectors (difficult past paper questions)",c:"Mathlete by Saad",on:{"v-7-4":[0,1,2,3,4,5,6,7,8]}},
+ {y:"MFepLynmXiY",t:"All of iGCSE Vectors in 50 minutes",c:"Ginger Mathematician",f:1,on:{"v-7-2":[0,1,2,3,4,5,6],"v-7-3":[0,1,2],"v-7-4":[0,1,2,3,4,5,6,7,8]}},
+ {y:"CDvYOajt-BA",t:"Column vectors",c:"GCSE Maths Tutor",f:1,on:{"v-7-2":[0,1,2,3,4,5,6]}},
+ {y:"PxDfkq3FMaw",t:"Vectors - GCSE Higher Maths",c:"1st Class Maths",on:{"v-7-2":[3,4,5],"v-7-4":[0,1,2,3,4,5,6,7,8]}},
+ {y:"Xwi7AEfaRoA",t:"Vectors and vector proofs",c:"GCSE Maths Tutor",f:1,on:{"v-7-4":[0,1,2,3,4,5,8]}},
+ {y:"z4qiMIocwoM",t:"The 5 hardest vector questions (including ratios)",c:"GCSE Maths Tutor",f:1,on:{"v-7-4":[4,5,6,7,8]}},
+ {y:"m4QJZr3vioA",t:"Vector proofs without diagrams",c:"GCSE Maths Tutor",f:1,on:{"v-7-4":[2,3,8]}},
+ {y:"v7iWSCClphs",t:"Statistics (concepts and past papers) part 1",c:"Mathlete by Saad",f:1,on:{"s-9-1":[0,1,2,3],"s-9-2":[0,1,2,3,4],"s-9-3":[0,1,2,3,4,5,6,7,8,9],"s-9-4":[0,1,2,3,4,5,6],"s-9-5":[0,1,2,3,4,5,6],"s-9-6":[0,1,2,3,4,5,6],"s-9-7":[0,1,2,3,4,5,6]}},
+ {y:"Pa7DDJl9FTU",t:"Statistics continued (concepts and past papers) part 2",c:"Mathlete by Saad",f:1,on:{"s-9-1":[0,1,2,3],"s-9-2":[0,1,2,3,4],"s-9-3":[0,1,2,3,4,5,6,7,8,9],"s-9-4":[0,1,2,3,4,5,6],"s-9-5":[0,1,2,3,4,5,6],"s-9-6":[0,1,2,3,4,5,6],"s-9-7":[0,1,2,3,4,5,6]}},
+ {y:"g_LvRxzbcpE",t:"All of iGCSE Statistics: everything you need to know",c:"Ginger Mathematician",f:1,on:{"s-9-1":[0,1,2,3],"s-9-2":[0,1,2,3,4],"s-9-3":[0,1,2,3,4,5,6,7,8,9],"s-9-4":[0,1,2,3,4,5,6],"s-9-5":[0,1,2,3,4,5,6],"s-9-6":[0,1,2,3,4,5,6],"s-9-7":[0,1,2,3,4,5,6]}},
+ {y:"UK3vRw1MKps",t:"All of Statistics in 30 minutes",c:"GCSE Maths Tutor",f:1,on:{"s-9-3":[0,1,2,3,4,5,6,7,8,9],"s-9-4":[0,1,2,3,4,5,6],"s-9-5":[0,1,2,3,4,5,6],"s-9-6":[0,1,2,3,4,5,6],"s-9-7":[0,1,2,3,4,5,6]}},
+ {y:"MgwdxJzAqYo",t:"Averages and the range",c:"1st Class Maths",f:1,on:{"s-9-3":[0,1,2,3]}},
+ {y:"1k3_cFj4uGY",t:"Averages from frequency tables and diagrams",c:"1st Class Maths",f:1,on:{"s-9-1":[1],"s-9-3":[0,1,2,3]}},
+ {y:"X98Q4iK3IfA",t:"How to work out all of the averages from frequency tables",c:"GCSE Maths Tutor",f:1,on:{"s-9-1":[1],"s-9-3":[0,1,2,3]}},
+ {y:"15YWrT7mlEs",t:"Averages from grouped frequency tables",c:"1st Class Maths",f:1,on:{"s-9-3":[6,7,8,9]}},
+ {y:"R6eMvC-LB34",t:"Averages from a stem and leaf diagram",c:"GCSE Maths Tutor",f:1,on:{"s-9-3":[0,1,2,3],"s-9-4":[5]}},
+ {y:"h77zAyvojt4",t:"Stem and leaf diagrams",c:"1st Class Maths",f:1,on:{"s-9-4":[5]}},
+ {y:"t4aAOzSNabI",t:"Drawing pie charts",c:"1st Class Maths",f:1,on:{"s-9-4":[3]}},
+ {y:"RX4k1tgCKvM",t:"Pie charts",c:"GCSE Maths Tutor",f:1,on:{"s-9-4":[3]}},
+ {y:"lNIy2P0Pmag",t:"Scatter graphs",c:"GCSE Maths Tutor",f:1,on:{"s-9-5":[0,1,2,3,4,5,6]}},
+ {y:"PzBE82c1dfY",t:"Cumulative frequency diagrams",c:"1st Class Maths",f:1,on:{"s-9-6":[0,1,2,3,4,5,6]}},
+ {y:"heeYqUnkCV8",t:"Box plots and cumulative frequency graphs",c:"GCSE Maths Tutor",f:1,on:{"s-9-3":[4,5],"s-9-6":[0,1,2,3,4,5,6]}},
+ {y:"g7Jnrf0g2tQ",t:"Drawing histograms",c:"1st Class Maths",f:1,on:{"s-9-7":[0,1,3,4,5]}},
+ {y:"NiAmwLiVGv0",t:"Interpreting histograms",c:"1st Class Maths",f:1,on:{"s-9-7":[0,2,3,4,6]}},
+ {y:"Dq-QHTyRNcc",t:"Histograms: how to draw and interpret a histogram",c:"GCSE Maths Tutor",f:1,on:{"s-9-7":[0,1,2,3,4,5,6]}},
+ {y:"l8qdSQp6BQg",t:"All of Number in less than 1 hour",c:"GCSE Maths Tutor",f:1,on:{"n1-1-1":[0,1,2,3,4,5,6,7,8,9,10,11],"n1-1-2":[0,1,2,3,4,5,6,7,8,9],"n1-1-3":[0,1,2,3,4,5],"n1-1-4":[0,1,2,3,4,5,6,7,8,9,10,11],"n1-1-5":[0,1,2,3,4,5,6],"n1-1-6":[0,1,2,3,4,5,6,7,8,9],"n1-1-7":[0,1,2,3,4,5,6,7,8,9],"n1-1-8":[0,1,2,3,4,5],"n1-1-9":[0,1,2,3,4],"n2-1-10":[0,1,2,3,4,5],"n2-1-11":[0,1,2,3,4,5,6,7,8],"n2-1-12":[0,1,2,3,4,5,6],"n2-1-13":[0,1,2,3,4,5,6,7,8,9,10],"n2-1-14":[0,1,2,3,4,5],"n2-1-15":[0,1,2,3,4,5],"n2-1-16":[0,1,2,3,4,5],"n2-1-17":[0,1,2,3,4,5],"n2-1-18":[0,1,2,3,4,5]}},
+ {y:"8SEIHxtpnJw",t:"All of iGCSE Algebra: everything you need to know",c:"Ginger Mathematician",f:1,on:{"a-2-1":[0,1,2,3,4,5],"a-2-2":[0,1,2,3,4,5,6,7,8,9,10,11],"a-2-3":[0,1,2,3,4,5,6],"a-2-5":[0,1,2,3,4,5,6,7,8,9,10,11],"a-2-6":[0,1,2,3,4,5,6,7,8],"a-2-7":[0,1,2,3,4,5,6,7,8,9,10,11,12],"a-2-8":[0,1,2,3,4,5,6,7,8,9],"a-2-9":[0,1,2,3,4,5,6,7,8,9,10,11,12],"a-2-10":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14],"a-2-11":[0,1,2,3,4,5,6,7,8,9,10,11,12],"a-2-12":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14],"a-2-13":[0,1,2,3,4,5,6,7,8,9,10]}},
+ {y:"LPKH04Nw8Zk",t:"All of Algebra in just over 1 hour",c:"GCSE Maths Tutor",f:1,on:{"a-2-1":[0,1,2,3,4,5],"a-2-2":[0,1,2,3,4,5,6,7,8,9,10,11],"a-2-3":[0,1,2,3,4,5,6],"a-2-5":[0,1,2,3,4,5,6,7,8,9,10,11],"a-2-6":[0,1,2,3,4,5,6,7,8],"a-2-7":[0,1,2,3,4,5,6,7,8,9,10,11,12],"a-2-8":[0,1,2,3,4,5,6,7,8,9],"a-2-9":[0,1,2,3,4,5,6,7,8,9,10,11,12],"a-2-10":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14],"a-2-11":[0,1,2,3,4,5,6,7,8,9,10,11,12],"a-2-12":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14],"a-2-13":[0,1,2,3,4,5,6,7,8,9,10]}},
+ {y:"RMJCOl6qtUA",t:"All of Geometry in 1 hour",c:"GCSE Maths Tutor",f:1,on:{"g-4-1":[0,1,2,3,4,5,6,7],"g-4-2":[0,1,2],"g-4-3":[0,1,2],"g-4-4":[0,1,2,3,4],"g-4-5":[0,1,2,3],"g-4-6":[0,1,2,3,4,5,6,7,8,9,10],"g-4-7":[0,1,2,3,4,5,6,7,8]}},
+ {y:"TNgugGHU00A",t:"All of iGCSE Trigonometry in 1 hour",c:"Ginger Mathematician",on:{"t61":[0,1,2],"t62":[0,1,2,3,4,5,6],"t63":[0,1,2,3],"t64":[0,1,2,3,4],"t65":[0,1,2,3,4],"t66":[0,1,2,3,4]}},
+ {y:"RR7nI2NMTV8",t:"Trigonometry 2-D and 3-D (past papers)",c:"Mathlete by Saad",f:1,on:{"t61":[0,1,2],"t62":[0,1,2,3,4,5,6],"t63":[0,1,2,3],"t64":[0,1,2,3,4],"t65":[0,1,2,3,4],"t66":[0,1,2,3,4]}},
+ {y:"csAOTDu36t0",t:"All the trigonometry equations you need to know",c:"Cognito",on:{"t61":[0,1,2],"t62":[0,1,2,3,4,5,6],"t63":[0,1,2,3],"t64":[0,1,2,3,4],"t65":[0,1,2,3,4],"t66":[0,1,2,3,4]}},
+ {y:"KY1LlKcIVvw",t:"Prime factorisation",c:"1st Class Maths",f:1,on:{"n1-1-1":[2,9]}},
+ {y:"LhfBLYQ5T7E",t:"Converting recurring decimals to fractions",c:"1st Class Maths",f:1,on:{"n1-1-4":[9,10,11]}},
+ {y:"CPqhM8sFleM",t:"Angles in parallel lines",c:"1st Class Maths",f:1,on:{"g-4-6":[5,6,7,8]}},
+ {y:"FZw0XTHA2Eo",t:"Angles in polygons",c:"1st Class Maths",f:1,on:{"g-4-6":[9,10]}},
+ {y:"3viWgGJmkFo",t:"Constructions",c:"1st Class Maths",f:1,on:{"g-4-2":[1]}},
+ {y:"cMevvdGsrtA",t:"Equations of parallel lines",c:"1st Class Maths",f:1,on:{"c-3-6":[2,3,4,5,6]}},
+ {y:"z9t1HGRNpPA",t:"Error intervals",c:"1st Class Maths",f:1,on:{"n2-1-10":[0,1,2,3]}},
+ {y:"38aztTAQJDs",t:"Upper and lower bounds",c:"1st Class Maths",f:1,on:{"n2-1-10":[0,1,3,4,5]}},
+ {y:"Kh-euMm_6Is",t:"Percentage change",c:"1st Class Maths",f:1,on:{"n2-1-13":[2,3,4]}},
+ {y:"MzDpBzXqZU8",t:"Reverse percentages",c:"1st Class Maths",f:1,on:{"n2-1-13":[5]}},
+ {y:"JxzhTD50dQg",t:"Compound interest",c:"1st Class Maths",f:1,on:{"n2-1-13":[6,7,8,9]}},
+ {y:"UsmhVCjfzYQ",t:"Speed time graphs",c:"1st Class Maths",f:1,on:{"a-2-9":[3,6,8,9,10,11]}},
  {y:"M-nOEV2OcVo",t:"Problem involving trig ratios (with shortest distance)",c:"YouTube",on:{t62:[5]}},
  {y:"uyKvSe6Ltgs",t:"Angle of elevation and depression word problems",c:"YouTube",on:{t62:[6]}},
  {y:"PF2nmCVSUEs",t:"Exact trig values: hand trick",c:"FuseSchool",on:{t63:[0,1,2,3]}},
  {y:"Cu5df8WSo7E",t:"IGCSE: Trigonometric graphs explained",c:"YouTube",on:{t64:[0,1,2,3]}},
  {y:"I33Tqh4eekg",t:"IGCSE: Trigonometric equations explained",c:"YouTube",on:{t64:[4]}},
- {y:"99CL-tNyNR0",t:"3D trigonometry and Pythagoras",c:"GCSE Higher Maths",on:{t66:[0,1,2,3,4]}},
- {y:"uG8T-l9MziM",t:"All of IGCSE 3D trigonometry: what you need to know",c:"YouTube",on:{t66:[0,1,2,3,4]}}];
+ {y:"99CL-tNyNR0",t:"3D trigonometry and Pythagoras",c:"1st Class Maths",on:{t66:[0,1,2,3,4]}},
+ {y:"uG8T-l9MziM",t:"All of IGCSE 3D trigonometry: what you need to know",c:"Ginger Mathematician",on:{t66:[0,1,2,3,4]}}];
 const START=[{y:"csAOTDu36t0",t:"All the trigonometry equations you need to know",c:"Cognito",d:"a quick overview of which formula to use when"},{y:"TNgugGHU00A",t:"Everything you need to know about IGCSE Trigonometry in 55 minutes",c:"YouTube",d:"the whole topic in one go, great before a test"}];
 const vidsFor=u=>VIDS.filter(v=>v.on[u.id]);
 const covered=u=>new Set(vidsFor(u).flatMap(v=>v.on[u.id]));
-const vcard=(u,v)=>`<a class="vid" href="https://www.youtube.com/watch?v=${v.y}" target="_blank" rel="noopener"><div class="thumb"><span></span></div><div class="t"><b>${v.t}</b><small>${u.n} · ${v.c} · watch on YouTube</small>${v.f?`<small class="chk">Found by search: not yet checked</small>`:""}<small class="cv">Covers: ${v.on[u.id].map(i=>strip(u.cov[i])).join(", ")}</small></div></a>`;
+const covText=(u,v)=>v.on[u.id].length>=u.cov.length?`all of ${u.n}`:v.on[u.id].map(i=>strip(u.cov[i])).join(", ");
+const vcard=(u,v)=>`<a class="vid" href="https://www.youtube.com/watch?v=${v.y}" target="_blank" rel="noopener"><div class="thumb"><span></span></div><div class="t"><b>${v.t}</b><small>${u.n} · ${v.c} · watch on YouTube</small>${v.c==="Mathlete by Saad"?`<small class="pdf">Free PDF notes: link in the video description</small>`:""}${v.f?`<small class="chk">Found by search: not yet checked</small>`:""}</div></a>`;
 const vempty=(u,c)=>`<div class="vid empty"><div class="thumb"><span></span></div><div class="t"><b>${strip(c)}</b><small>${u.n} · ${u.tier} · video coming soon</small></div></div>`;
-const vblock=u=>{const cv=covered(u);return vidsFor(u).map(v=>vcard(u,v)).join("")+u.cov.map((c,i)=>cv.has(i)?"":vempty(u,c)).join("")};
+const wideSet=subs=>new Set(VIDS.filter(v=>{const on=subs.filter(u=>v.on[u.id]);return on.length>=3||(on.length>=2&&on.every(u=>v.on[u.id].length>=u.cov.length))||(subs.length===1&&on.length===1&&v.on[on[0].id].length>=on[0].cov.length)}).map(v=>v.y));
+const homeMap=(subs,W)=>{const H={};VIDS.forEach(v=>{if(W.has(v.y))return;const on=subs.filter(u=>v.on[u.id]);if(on.length<2)return;if(v.h){const f=on.find(u=>u.id===v.h);if(f){H[v.y]=f;return}}let best=on[0],bf=-1;on.forEach(u=>{const f=v.on[u.id].length/u.cov.length;if(f>bf){bf=f;best=u}});H[v.y]=best});return H};
+const vblock=(u,W=new Set(),href="",H={})=>{const all=vidsFor(u),own=all.filter(v=>!W.has(v.y)&&(!H[v.y]||H[v.y]===u)),away=all.filter(v=>!W.has(v.y)&&H[v.y]&&H[v.y]!==u);
+ const cv=new Set(own.flatMap(v=>v.on[u.id])),wv=new Set(all.filter(v=>W.has(v.y)).flatMap(v=>v.on[u.id])),av=new Set(away.flatMap(v=>v.on[u.id]));
+ const G=new Map();own.forEach(v=>{const ix=v.on[u.id].slice().sort((a,b)=>a-b),k=ix.length>=u.cov.length?"all":ix.join(",");if(!G.has(k))G.set(k,{ix,vs:[]});G.get(k).vs.push(v)});
+ const keys=[...G.keys()].sort((a,b)=>a==="all"?-1:b==="all"?1:G.get(a).ix[0]-G.get(b).ix[0]||G.get(a).ix.length-G.get(b).ix.length);
+ let h=keys.map(k=>`<h4 class="vgh">${k==="all"?"All of "+u.n:G.get(k).ix.map(i=>strip(u.cov[i])).join(" · ")}</h4>`+G.get(k).vs.map(v=>vcard(u,v)).join("")).join("");
+ const miss=u.cov.map((c,i)=>cv.has(i)||wv.has(i)||av.has(i)?"":vempty(u,c)).join("");
+ if(miss)h+=`<h4 class="vgh">Still looking for a video</h4>`+miss;
+ const rest=u.cov.map((c,i)=>!cv.has(i)&&wv.has(i)?strip(c):null).filter(Boolean);
+ if(rest.length)h+=`<p class="vnote">${rest.length==u.cov.length?"All of "+u.n:rest.join(", ")} ${rest.length==1?"is":"are"} also in the <a href="${href}">whole-topic videos</a> at the top of this topic.</p>`;
+ const AG=new Map();away.forEach(v=>{const k=H[v.y].id+"|"+v.on[u.id].join(",");if(!AG.has(k))AG.set(k,{hs:H[v.y],ix:v.on[u.id],vs:[]});AG.get(k).vs.push(v)});
+ AG.forEach(g=>{h+=`<p class="vnote">${g.ix.map(i=>strip(u.cov[i])).join(", ")}: see ${g.vs.map(v=>`<a href="#${g.hs.id}">${v.t} (${v.c})</a>`).join(" and ")} in ${g.hs.n}.</p>`});
+ return h};
+const wideHTML=(subs,W,id)=>{if(!W.size)return"";const vs=VIDS.filter(v=>W.has(v.y));
+ return `<section class="band wide" id="${id}"><div class="wrap"><h2>Whole-topic videos</h2><p class="muted" style="margin:0">These cover most of the topic, so they are listed once here instead of under every part. The videos under each part below are the ones for that part only.</p><div class="vgrid">${vs.map(v=>`<a class="vid" href="https://www.youtube.com/watch?v=${v.y}" target="_blank" rel="noopener"><div class="thumb"><span></span></div><div class="t"><b>${v.t}</b><small>${v.c} · watch on YouTube</small>${v.c==="Mathlete by Saad"?`<small class="pdf">Free PDF notes: link in the video description</small>`:""}${v.f?`<small class="chk">Found by search: not yet checked</small>`:""}<small class="cv">Covers: ${subs.filter(u=>v.on[u.id]).map(u=>u.n).join(", ")}</small></div></a>`).join("")}</div></div></section>`};
 const TOPICAL=[{u:"https://pastopic.com/cambridge/mathematics-0580/topics/trigonometry",t:"Trigonometry topical questions",c:"Pastopic · IGCSE Maths 0580"}];
 $("topical").innerHTML=TOPICAL.map(x=>`<a class="tp" href="${x.u}" target="_blank" rel="noopener"><i>&#8599;</i><span><b>${x.t}</b><small>${x.c} · opens in a new tab</small></span></a>`).join("")+`<div class="tp empty"><i>+</i><span><b>More topical sets coming</b><small>Found a good one? Tell us in class.</small></span></div>`;
-$("start").innerHTML=START.map(v=>`<a class="start" href="https://www.youtube.com/watch?v=${v.y}" target="_blank" rel="noopener"><i></i><span><b>Overview: ${v.t}</b><small>${v.c} · ${v.d}</small></span></a>`).join("");
+$("start").innerHTML="";[].map(v=>`<a class="start" href="https://www.youtube.com/watch?v=${v.y}" target="_blank" rel="noopener"><i></i><span><b>Overview: ${v.t}</b><small>${v.c} · ${v.d}</small></span></a>`).join("");
 $("smap").innerHTML=subs.map(u=>`<a href="#${u.id}"><b>${u.n}</b>${u.t}<small>${u.tier}</small></a>`).join("");
-$("subs").innerHTML=subs.map(u=>`<section class="band sub" id="${u.id}"><div class="wrap">
+const TW=wideSet(subs),TH=homeMap(subs,TW);
+$("subs").innerHTML=wideHTML(subs,TW,"trig-wide")+subs.map(u=>`<section class="band sub" id="${u.id}"><div class="wrap">
  <div class="shead"><h2><i>${u.n}</i>${u.t}</h2><span class="tier ${u.x?"x":""}">${u.tier}</span></div>
  <div class="sgrid"><div><b>What you need to know</b><ul class="cov">${u.cov.map(c=>`<li>${c}</li>`).join("")}</ul><div class="key"><b>Key facts</b>${u.key}</div>
  <div class="pp">${ptLink(u.n)}<b>Past paper questions on this</b>${u.pp.length?`<ul>${u.pp.map(p=>`<li><b style="display:inline">${p.code} ${p.q}</b>: ${p.what}. ${ppLink(p.code)}</li>`).join("")}</ul>`:`<p class="muted" style="margin:0">${u.ppnote}</p>`}</div></div>
  <div>${u.ex.map((e,j)=>`<div class="ex" data-ex="${u.id}-${j}" data-shown="0"><span class="lab">Example ${j+1} · ${e.lab}</span><p class="qtext">${e.q}</p><ol class="steps">${e.st.map(st=>`<li class="hide">${st[0]}<span class="m">${st[1]}</span>${st[2]?`<span class="note hand">${st[2]}</span>`:""}</li>`).join("")}</ol><div class="ans hide">Answer: ${e.a}</div><div class="ctrl"><button class="p" data-a="next">Show first step</button><button data-a="all">Show all</button><button data-a="reset">Hide</button></div></div>`).join("")}</div></div>
- <div class="vids"><b>Videos for ${u.n}</b><div class="vgrid">${vblock(u)}</div></div>
+ <div class="vids"><b>Videos for ${u.n}</b><div class="vgrid">${vblock(u,TW,"#trig-wide",TH)}</div></div>
 </div></section>`).join("");
 {let tot=0,got=0;$("vlist").innerHTML=subs.map(u=>u.cov.map((c,i)=>{tot++;const v=VIDS.find(x=>(x.on[u.id]||[]).includes(i));if(v)got++;return `<tr><td>${u.n}</td><td>${strip(c)}</td><td class="${v?"ok":"no"}">${v?v.t:"Needed"}</td></tr>`}).join("")).join("");$("vcount").textContent=`${got} of ${tot} points covered by ${VIDS.filter(v=>Object.keys(v.on).some(k=>k.startsWith("t6"))).length} videos`;}
 
@@ -813,6 +1381,7 @@ const exHTML=(u,e,j)=>`<div class="ex" data-shown="0"><span class="lab">Example 
 function renderTopic(T){
  const m=document.querySelector(`main[data-view="${T.view}"]`);if(!m)return;
  T.subs.forEach(u=>u.id=`${T.key}-${u.n.replace(".","-")}`);
+ const W=wideSet(T.subs),H=homeMap(T.subs,W);
  let tot=0,got=0;const rows=T.subs.map(u=>u.cov.map((c,i)=>{tot++;const v=VIDS.find(x=>(x.on[u.id]||[]).includes(i));if(v)got++;return `<tr><td>${u.n}</td><td>${strip(c)}</td><td class="${v?"ok":"no"}">${v?v.t:"Needed"}</td></tr>`}).join("")).join("");
  m.innerHTML=`<header class="thead band"><div class="wrap">
   <a class="back" href="#topics">&larr; All topics</a>
@@ -821,12 +1390,12 @@ function renderTopic(T){
   <div class="smap">${T.subs.map(u=>`<a href="#${u.id}"><b>${u.n}</b>${u.t}<small>${u.tier}</small></a>`).join("")}</div>
   <div class="jumps"><a href="#${T.key}-topical">Topical past papers</a><a href="#${T.key}-vids">Video checklist</a><a href="#${T.other[0]}">${T.other[1]}</a></div>
  </div></header>
- ${T.subs.map(u=>`<section class="band sub" id="${u.id}"><div class="wrap">
+ ${wideHTML(T.subs,W,`${T.key}-wide`)}${T.subs.map(u=>`<section class="band sub" id="${u.id}"><div class="wrap">
   <div class="shead"><h2><i>${u.n}</i>${u.t}</h2><span class="tier ${u.x?"x":""}">${u.tier}</span></div>
   <div class="sgrid"><div><b>What you need to know</b><ul class="cov">${u.cov.map(c=>`<li>${c}</li>`).join("")}</ul><div class="key"><b>Key facts</b>${u.key}</div>
   <div class="pp">${ptLink(u.n)}<b>Past paper questions on this</b><p class="muted" style="margin:0">${u.ppnote}</p></div></div>
   <div>${u.ex.map((e,j)=>exHTML(u,e,j)).join("")}</div></div>
-  <div class="vids"><b>Videos for ${u.n}</b><div class="vgrid">${vblock(u)}</div></div>
+  <div class="vids"><b>Videos for ${u.n}</b><div class="vgrid">${vblock(u,W,`#${T.key}-wide`,H)}</div></div>
  </div></section>`).join("")}
  <section class="band" id="${T.key}-topical"><div class="wrap"><h2>Topical past papers</h2><p class="muted" style="margin-top:0">Every past paper question on this topic, collected in one place.</p>
   <div class="tgrid2">${T.topical?`<a class="tp" href="${T.topical}" target="_blank" rel="noopener"><i>&#8599;</i><span><b>${T.tpname||"Number"} topical questions</b><small>Pastopic · IGCSE Maths 0580 · opens in a new tab</small></span></a>`:""}<div class="tp empty"><i>+</i><span><b>More topical sets coming</b><small>Found a good one? Tell us in class.</small></span></div></div></div></section>
@@ -1014,6 +1583,358 @@ const COORD=[
  ]}
 ];
 COORD.forEach(T=>{TOPICS.push(T);renderTopic(T)});
+const GEOM=[
+{view:"geometry",key:"g",title:"Geometry",topical:"https://pastopic.com/cambridge/mathematics-0580/topics/geometry",tpname:"Geometry",intro:"Topic 4 of the Cambridge 0580 syllabus, sections 4.1 to 4.8: geometrical terms, constructions, scale drawings and bearings, similarity, symmetry, angles and circle theorems.",
+ other:["topics","Back to all topics"],
+ subs:[
+ sub("4.1","Geometrical terms",CE,["Points, vertices and lines","Parallel and perpendicular lines","Types of angles","Triangles and their properties","Special quadrilaterals","Regular and irregular polygons","Nets and 3D solids","Circle terminology"],
+  `<p>Angles: acute (&lt; 90°), right (90°), obtuse (90°–180°), reflex (180°–360°).</p><p>Triangles: equilateral (3 equal sides, all 60°), isosceles (2 equal sides, 2 equal base angles), scalene (no equal sides), right-angled.</p><p>Quadrilaterals: square, rectangle, rhombus, parallelogram, trapezium, kite. A regular polygon has all sides and all angles equal.</p><p>Circle words: radius, diameter, chord, tangent, arc, sector, segment, circumference.</p>`,
+  [ex("Name the quadrilateral: both pairs of opposite sides parallel, all sides equal, but no right angles.","Special quadrilaterals",[["Both pairs of sides parallel.","a parallelogram family",""],["All four sides equal, angles not 90°.","not a square","A square needs right angles"]],"Rhombus"),
+   ex("A cuboid is 4 cm by 3 cm by 2 cm. How many faces, edges and vertices does it have?","3D solids",[["Faces: top/bottom, front/back, two sides.","6",""],["Edges: 4 on top, 4 on the bottom, 4 upright.","12",""],["Vertices: 4 on top, 4 on the bottom.","8",""]],"6 faces, 12 edges, 8 vertices")]),
+ sub("4.2","Geometrical constructions",CE,["Measuring and drawing lines and angles","Constructing triangles using a ruler and compasses","Drawing and interpreting nets"],
+  `<p>Measure lines to the nearest millimetre and angles to the nearest degree with a protractor.</p><p>Triangle from 3 sides: draw the base, set the compasses to each other side, draw two arcs from the ends, and join to where they cross. <b>Leave your arcs showing.</b></p><p>A net is the flat shape that folds into a solid. A cube has 11 different nets.</p>`,
+  [ex("Describe how to construct triangle ABC with AB = 7 cm, BC = 5 cm, AC = 6 cm.","Ruler and compasses",[["Draw AB 7 cm long with a ruler.","base AB",""],["Compasses at 6 cm, arc from A; compasses at 5 cm, arc from B.","arcs cross at C",""],["Join C to A and to B. Keep the arcs.","triangle ABC",""]],"Triangle drawn with arcs showing"),
+   ex("Which solid does a net of 2 triangles and 3 rectangles make?","Nets",[["2 identical triangles are the ends.","triangular cross-section",""],["3 rectangles join them.","the sides",""]],"Triangular prism")]),
+ sub("4.3","Scale drawings",CE,["Scale drawings","Three-figure bearings","Compass directions"],
+  `<p class="f">real length = map length × scale</p><p>Bearings: measured <b>from North</b>, <b>clockwise</b>, always written with <b>3 figures</b> (e.g. 045°).</p><p class="f">back bearing = bearing ± 180°</p>`,
+  [ex("A map has scale 1 : 50 000. Two towns are 6 cm apart on the map. How far apart are they in km?","Scale",[["Real distance in cm: 6 × 50 000.","300 000 cm",""],["÷ 100 for metres, ÷ 1000 for km.","3 km",""]],"3 km"),
+   ex("The bearing of B from A is 070°. Find the bearing of A from B.","Back bearing",[["The bearing is less than 180°, so add 180°.","070 + 180",""]],"250°")]),
+ sub("4.4","Similarity",CE,["Similar shapes","Calculating lengths of similar shapes","Similarity of triangles"+E,"Area and length scale factors"+E,"Volume and surface-area scale factors"+E],
+  `<p>Similar shapes: same shape, one is an enlargement of the other. Angles are equal, sides are in the same ratio.</p><p class="f">length factor k &nbsp; area factor k² &nbsp; volume factor k³</p>`,
+  [ex("Two similar triangles have corresponding sides 4 cm and 10 cm. The smaller triangle has another side of 6 cm. Find the matching side on the larger triangle.","Lengths",[["Length scale factor: 10 ÷ 4.","k = 2.5",""],["Multiply.","6 × 2.5 = 15",""]],"15 cm"),
+   ex("Two similar jugs have heights 10 cm and 15 cm. The small jug holds 400 ml. How much does the large jug hold?","Volume scale factor",[["Length factor: 15 ÷ 10.","k = 1.5",""],["Volume factor: k³.","1.5³ = 3.375",""],["Multiply.","400 × 3.375 = 1350",""]],"1350 ml")]),
+ sub("4.5","Symmetry",CE,["Line symmetry","Rotational symmetry","Symmetry of 3D solids"+E,"Planes and axes of symmetry"+E],
+  `<p>Line symmetry: a mirror line folds the shape onto itself.</p><p>Order of rotational symmetry: how many times it fits onto itself in one full turn.</p><p>A regular n-sided polygon has n lines of symmetry and rotational symmetry of order n.</p><p>3D: a <b>plane</b> of symmetry cuts a solid into two mirror halves; an <b>axis</b> of symmetry is a line the solid can turn around.</p>`,
+  [ex("State the number of lines of symmetry and the order of rotational symmetry of a regular hexagon.","2D symmetry",[["Regular polygon with 6 sides.","n = 6",""]],"6 lines, order 6"),
+   ex("How many planes of symmetry does a cuboid with three different side lengths have?","3D symmetry",[["One plane cuts through the middle parallel to each pair of faces.","3 planes","No diagonal planes, because the faces are not squares"]],"3")]),
+ sub("4.6","Angles",CE,["Angles at a point","Angles on a straight line","Vertically opposite angles","Angles in triangles","Angles in quadrilaterals","Angles in parallel lines","Corresponding angles","Alternate angles","Co-interior angles","Interior and exterior angles of polygons","Angle sum of polygons"],
+  `<p class="f">point 360° &nbsp; straight line 180° &nbsp; triangle 180° &nbsp; quadrilateral 360°</p><p>Vertically opposite angles are equal.</p><p>Parallel lines: corresponding angles equal, alternate angles equal, co-interior angles add to 180°.</p><p class="f">interior angle sum = (n − 2) × 180° &nbsp; exterior angles add to 360°</p><div class="inote" role="note"><span class="pin" aria-hidden="true"></span><b>Note!</b> Interior angle and <u>SUM of</u> interior angles are <b>different</b>:<ul><li>Sum of interior angles = <b>(n − 2) × 180</b></li><li>Each interior angle = <span class="frac"><span>(n − 2) × 180</span><span>n</span></span> &nbsp;<small>(regular polygon)</small></li><li>Sum of exterior angles = <b>360</b></li><li>Each exterior angle = <span class="frac"><span>360</span><span>n</span></span> &nbsp;<small>(regular polygon)</small></li></ul><p class="test">Test it with a triangle (n = 3):<br>sum = (3 − 2) × 180 = 180° ✓<br>each = <span class="frac sm"><span>(3 − 2) × 180</span><span>3</span></span> = 60° ✓<br>each exterior = <span class="frac sm"><span>360</span><span>3</span></span> = 120° ✓ (and 60 + 120 = 180)</p><p class="trap"><b>⚠ Common mistake!</b><br>"Find each <u>interior angle</u> of a regular (equilateral) triangle" → lots of people write <s>180°</s>. Wrong!<br>It is <span class="frac sm"><span>180</span><span>3</span></span> = <b>60°</b><br>Only if it says "find the <u>SUM</u> of the interior angles" is the answer <b>180°</b>.<br>Always check: does the question say <u>sum</u> or not?</p></div><p>Always give a reason for each angle in the exam.</p>`,
+  [ex("Find the size of each interior angle of a regular octagon.","Polygons",[["Exterior angle: 360 ÷ 8.","45°",""],["Interior = 180 − exterior.","180 − 45 = 135°",""]],"135°"),
+   ex("Two parallel lines are cut by a transversal. One co-interior angle is 115°. Find the other.","Parallel lines",[["Co-interior angles add to 180°.","180 − 115",""]],"65°")]),
+ sub("4.7","Circle theorems",CE,["Angle in a semicircle","Angle between tangent and radius","Angle at the centre and circumference"+E,"Angles in the same segment"+E,"Cyclic quadrilaterals"+E,"Alternate segment theorem"+E,"Equal chords and their distances from the centre"+E,"Perpendicular bisector of a chord"+E,"Tangents from an external point"+E],
+  `<p><b>Core and Extended:</b></p><p>The angle in a semicircle is <b>90°</b> (the triangle is drawn on the diameter).</p><p>A tangent meets the radius at <b>90°</b>.</p><p><b>Extended only:</b></p><p>Angle at the centre = 2 × angle at the circumference (same arc).</p><p>Angles in the same segment are equal.</p><p>Opposite angles of a cyclic quadrilateral add to 180°.</p><p>Alternate segment: angle between tangent and chord = angle in the alternate segment.</p><p>Equal chords are the same distance from the centre. The perpendicular from the centre bisects a chord. Two tangents from a point are equal in length.</p><p>Always name the theorem as your reason.</p>`,
+  [ex("AB is a diameter and C is on the circle. Angle CAB = 35°. Find angle CBA.","Semicircle",[["Angle in a semicircle.","ACB = 90°",""],["Angles in a triangle.","180 − 90 − 35 = 55°",""]],"55°"),
+   ex("A tangent touches a circle, centre O, at T. P is on the tangent and angle TOP = 62°. Find angle OPT.","Tangent and radius",[["Tangent meets radius at 90°.","OTP = 90°",""],["Angles in a triangle.","180 − 90 − 62 = 28°",""]],"28°"),
+   ex("A, B and C are on a circle with centre O. Angle ACB = 48°. Find angle AOB.","Centre and circumference",[["Angle at the centre is twice the angle at the circumference.","2 × 48",""]],"96°"),
+   ex("ABCD is a cyclic quadrilateral with angle A = 104° and angle B = 71°. Find angles C and D.","Cyclic quadrilateral",[["Opposite angles add to 180°: C is opposite A.","C = 180 − 104 = 76°",""],["D is opposite B.","D = 180 − 71 = 109°",""]],"C = 76°, D = 109°")])
+ ]}
+];
+GEOM.forEach(T=>{TOPICS.push(T);renderTopic(T)});
+const MENS=[
+{view:"mensuration",key:"m",title:"Mensuration",topical:"https://pastopic.com/cambridge/mathematics-0580/topics/mensuration",tpname:"Mensuration",intro:"Topic 5 of the Cambridge 0580 syllabus, sections 5.1 to 5.5: units, area and perimeter, circles, arcs and sectors, surface area and volume, and compound shapes.",
+ other:["topics","Back to all topics"],
+ subs:[
+ sub("5.1","Units of measure",CE,["Length conversions (mm, cm, m, km)","Area conversions (mm², cm², m², km²)","Volume conversions (mm³, cm³, m³)","Mass conversions (g, kg)","Capacity conversions (ml, litres)","Converting between volume and capacity"],
+  `<p class="f">1 cm = 10 mm &nbsp; 1 m = 100 cm &nbsp; 1 km = 1000 m</p><p>For area, <b>square</b> the length factor: 1 m² = 100² = 10 000 cm².</p><p>For volume, <b>cube</b> it: 1 m³ = 100³ = 1 000 000 cm³.</p><p class="f">1 kg = 1000 g &nbsp; 1 litre = 1000 ml &nbsp; 1 ml = 1 cm³</p>`,
+  [ex("Convert 3.5 m² to cm².","Area conversion",[["1 m = 100 cm, so 1 m² = 100 × 100 cm².","10 000",""],["Multiply.","3.5 × 10 000",""]],"35 000 cm²"),
+   ex("A tank holds 2.4 litres. What is this in cm³?","Volume and capacity",[["1 litre = 1000 ml.","2400 ml",""],["1 ml = 1 cm³.","2400 cm³",""]],"2400 cm³")]),
+ sub("5.2","Area and perimeter",CE,["Perimeter of a rectangle","Area of a rectangle","Area and perimeter of a triangle","Area and perimeter of a parallelogram","Area and perimeter of a trapezium"],
+  `<p>Perimeter = add up all the outside edges.</p><p class="f">rectangle = l × w &nbsp; triangle = ½ × b × h</p><p class="f">parallelogram = b × h &nbsp; trapezium = ½(a + b) × h</p><p>The height is always <b>perpendicular</b> (at 90°) to the base, not the slanted side.</p>`,
+  [ex("A trapezium has parallel sides 5 cm and 9 cm, 4 cm apart. Find its area.","Trapezium",[["Add the parallel sides.","5 + 9 = 14",""],["Half of that, times the height.","½ × 14 × 4",""]],"28 cm²"),
+   ex("A parallelogram has base 8 cm, slanted side 6 cm and perpendicular height 5 cm. Find its area and perimeter.","Parallelogram",[["Area: base × perpendicular height.","8 × 5 = 40 cm²","Not 8 × 6"],["Perimeter: two bases and two slanted sides.","2 × 8 + 2 × 6 = 28 cm",""]],"Area 40 cm², perimeter 28 cm")]),
+ sub("5.3","Circles, arcs and sectors",CE,["Circumference of a circle","Area of a circle","Arc length","Area of a sector","Minor and major sectors"+E,"Finding angles using arc length and sector area"],
+  `<p class="f">circumference = 2πr = πd &nbsp; area = πr²</p><p class="f">arc length = (θ ÷ 360) × 2πr &nbsp; sector area = (θ ÷ 360) × πr²</p><p>A sector is a fraction of the circle: θ out of 360°. The minor sector uses the smaller angle, the major sector uses 360° − θ.</p>`,
+  [ex("A sector has radius 6 cm and angle 60°. Find the arc length.","Arc length",[["Fraction of the circle.","60 ÷ 360 = 1/6",""],["Times the full circumference.","1/6 × 2 × π × 6 = 2π",""]],"6.28 cm (3 s.f.)"),
+   ex("An arc of a circle with radius 7 cm is 11 cm long. Find the angle of the sector.","Finding the angle",[["Full circumference.","2 × π × 7 = 43.98…",""],["Fraction of the circle × 360.","11 ÷ 43.98… × 360",""]],"90.0°")]),
+ sub("5.4","Surface area and volume",CE,["Surface area of a cuboid","Volume of a cuboid","Surface area and volume of prisms","Curved surface area of a cylinder","Total surface area of a cylinder","Volume of a cylinder","Surface area of a sphere","Volume of a sphere","Surface area and volume of pyramids","Curved surface area of a cone","Total surface area of a cone","Volume of a cone"],
+  `<p class="f">prism / cylinder volume = area of cross-section × length</p><p class="f">cylinder: V = πr²h &nbsp; curved SA = 2πrh</p><p class="f">cone: V = ⅓πr²h &nbsp; curved SA = πrl &nbsp; pyramid: V = ⅓ × base × h</p><p class="f">sphere: V = ⁴⁄₃πr³ &nbsp; SA = 4πr²</p><p>The sphere, cone and pyramid formulas are given in the exam, but you must know how to use them. <i>l</i> is the slant height.</p>`,
+  [ex("A cylinder has radius 3 cm and height 10 cm. Find its volume and curved surface area.","Cylinder",[["Volume: πr²h.","π × 9 × 10 = 90π",""],["Curved SA: 2πrh.","2 × π × 3 × 10 = 60π",""]],"V = 283 cm³, curved SA = 188 cm² (3 s.f.)"),
+   ex("A cone has radius 5 cm and height 12 cm. Find its volume and curved surface area.","Cone",[["Slant height by Pythagoras.","l = √(5² + 12²) = 13",""],["Volume: ⅓πr²h.","⅓ × π × 25 × 12 = 100π",""],["Curved SA: πrl.","π × 5 × 13 = 65π",""]],"V = 314 cm³, curved SA = 204 cm² (3 s.f.)")]),
+ sub("5.5","Compound shapes and parts of shapes",CE,["Perimeter of compound shapes","Area of compound shapes","Area of parts of shapes","Surface area of compound solids","Volume of compound solids","Surface area and volume of parts of solids","Frustums"+E],
+  `<p>Split the shape into parts you know, work out each part, then add (or subtract).</p><p>A hemisphere is half a sphere: V = ⅔πr³, curved SA = 2πr².</p><p>Frustum = big cone − small cone that was cut off. The two cones are similar.</p><p>For surface area of a compound solid, only count faces on the <b>outside</b>.</p>`,
+  [ex("A solid is a cylinder (radius 3 cm, height 8 cm) with a hemisphere of radius 3 cm on top. Find its volume.","Compound solid",[["Cylinder: πr²h.","π × 9 × 8 = 72π",""],["Hemisphere: ⅔πr³.","⅔ × π × 27 = 18π",""],["Add.","90π",""]],"283 cm³ (3 s.f.)"),
+   ex("A cone of radius 6 cm and height 12 cm has a cone of radius 3 cm and height 6 cm cut off the top. Find the volume of the frustum.","Frustum",[["Big cone.","⅓ × π × 36 × 12 = 144π",""],["Small cone.","⅓ × π × 9 × 6 = 18π",""],["Subtract.","126π",""]],"396 cm³ (3 s.f.)")])
+ ]}
+];
+MENS.forEach(T=>{TOPICS.push(T);renderTopic(T)});
+const PROB=[
+{view:"probability",key:"p",title:"Probability",topical:"https://pastopic.com/cambridge/mathematics-0580/topics/probability",tpname:"Probability",intro:"Topic 8 of the Cambridge 0580 syllabus, sections 8.1 to 8.4: basic probability, relative and expected frequency, combined events and conditional probability.",
+ other:["topics","Back to all topics"],
+ subs:[
+ sub("8.1","Probability (8.1 to 8.4)",CE,["Probability scale (0 to 1)","Probability of a single event","Probability as a fraction, decimal or percentage","Probability of an event not occurring","Probability notation P(A) and P(A′)"+E,"Probability from tables and Venn diagrams","Relative frequency","Experimental probability","Estimating probability from experiments","Expected frequency","Fair and biased outcomes","Random events","Sample space diagrams","Venn diagrams (two sets for Core)","Tree diagrams","Probability of two or more events","With replacement (Core)","With and without replacement"+E,"Union and intersection notation P(A ∪ B), P(A ∩ B)"+E,"Conditional probability using Venn diagrams"+E,"Conditional probability using tree diagrams"+E,"Conditional probability using tables"+E],
+  `<p><b>Basics (8.1)</b></p><p class="f">P(event) = number of ways it can happen ÷ total number of outcomes</p><p>0 = impossible, 1 = certain. Never more than 1 or negative. Give answers as a fraction, decimal or percentage, never as a ratio or "1 in 4".</p><p class="f">P(not A) = P(A′) = 1 − P(A)</p><p><b>Relative and expected frequency (8.2)</b></p><p class="f">relative frequency = times it happened ÷ number of trials &nbsp; expected frequency = probability × number of trials</p><p>More trials give a more reliable estimate. If results are far from the theory after many trials, it may be <b>biased</b>.</p><p><b>Combined events (8.3)</b></p><p>Tree diagrams: <b>multiply along</b> the branches, <b>add down</b> between outcomes. Each pair of branches adds to 1. Without replacement, the second branches change: one fewer item in total, and one fewer of the colour already taken.</p><p class="f">A ∪ B = A or B (or both) &nbsp; A ∩ B = A and B</p><p><b>Conditional probability (8.4, Extended)</b></p><p class="f">P(A | B) = P(A ∩ B) ÷ P(B)</p><p>"Given that" means only look inside that group: the denominator is the "given" group, not the whole total.</p>`,
+  [ex("A bag has 3 red, 5 blue and 2 green counters. One is taken at random. Find P(blue) and P(not red).","Single event",[["Total counters.","3 + 5 + 2 = 10",""],["P(blue).","5/10 = 1/2",""],["P(not red) = 1 − P(red).","1 − 3/10 = 7/10",""]],"P(blue) = 1/2, P(not red) = 7/10"),
+   ex("A spinner is spun 200 times and lands on 3 a total of 46 times. Estimate P(3), then the number of 3s in 500 spins.","Relative and expected frequency",[["Relative frequency.","46 ÷ 200 = 0.23",""],["Expected frequency.","0.23 × 500 = 115",""]],"0.23, then about 115"),
+   ex("Two fair dice are rolled and the scores are added. Find P(total = 7).","Sample space",[["Outcomes in the sample space.","6 × 6 = 36",""],["Pairs that make 7: (1,6) (2,5) (3,4) (4,3) (5,2) (6,1).","6 ways",""]],"6/36 = 1/6"),
+   ex("A bag has 4 red and 6 blue sweets. Two are taken without replacement. Find P(both red).","Without replacement",[["First red.","4/10",""],["Second red: one red and one sweet fewer.","3/9",""],["Multiply along the branch.","4/10 × 3/9 = 12/90",""]],"2/15"),
+   ex("In a class of 30, 18 play football, 12 play tennis and 5 play both. A football player is picked at random. Find the probability they also play tennis.","Conditional (Venn)",[["The 'given' group is football players.","18",""],["Football players who also play tennis.","5",""]],"5/18")])
+ ]}
+];
+PROB.forEach(T=>{TOPICS.push(T);renderTopic(T)});
+const TRANS=[
+{view:"transformations",key:"v",title:"Transformations and vectors",topical:"https://pastopic.com/cambridge/mathematics-0580/topics/transformations-and-vectors",tpname:"Transformations and vectors",intro:"Topic 7 of the Cambridge 0580 syllabus, sections 7.1 to 7.4: reflections, rotations, enlargements and translations, then vectors, magnitude and vector geometry.",
+ other:["topics","Back to all topics"],
+ subs:[
+ sub("7.1","Transformations",CE,["Reflection","Reflection in horizontal and vertical lines (Core)","Reflection in any straight line"+E,"Rotation","Centre of rotation","Rotation through 90°, 180° and 270°","Enlargement","Centre of enlargement","Positive scale factors","Fractional scale factors","Negative scale factors"+E,"Translation using column vectors","Combinations of transformations"+E],
+  `<p>To describe a <strong>single</strong> transformation, give every detail or you lose marks:</p><ul><li><strong>Reflection:</strong> the mirror line (e.g. y = x, x = 2)</li><li><strong>Rotation:</strong> centre, angle, direction (clockwise / anticlockwise)</li><li><strong>Enlargement:</strong> centre and scale factor</li><li><strong>Translation:</strong> column vector</li></ul><p>Scale factor between 0 and 1 makes the shape smaller. A negative scale factor puts the image on the <strong>other side</strong> of the centre, upside down.</p><p>Never describe one transformation as two (e.g. "reflect then translate").</p>`,
+  [ex("The point (3, 2) is enlarged with centre (1, 1) and scale factor 2. Find its image.","Enlargement",[["Vector from the centre to the point.","(3 − 1, 2 − 1) = (2, 1)",""],["Multiply by the scale factor.","2 × (2, 1) = (4, 2)",""],["Add to the centre.","(1 + 4, 1 + 2)",""]],"(5, 3)"),
+   ex("The point (4, 6) is enlarged with centre (0, 0) and scale factor −½. Find its image.","Negative scale factor",[["Multiply each coordinate by −½.","(4 × −½, 6 × −½)",""]],"(−2, −3)")]),
+ sub("7.2","Vectors in two dimensions",XO,["Understanding vector notation","Column vectors","Describing translations using vectors","Adding vectors","Subtracting vectors","Multiplying vectors by a scalar","Vector calculations"],
+  `<p>A vector has size and direction. It can be written as <strong>a</strong>, <i>a</i> with a line under it, AB with an arrow, or a column vector (x over y).</p><p>Top number = across (+ right, − left). Bottom number = up/down (+ up, − down).</p><p>Add or subtract the tops together and the bottoms together. Multiplying by a number multiplies both parts.</p>`,
+  [ex("a = (3, −1) and b = (−2, 5) as column vectors. Find 2a − b.","Vector calculation",[["2a.","(6, −2)",""],["Subtract b: tops, then bottoms.","(6 − (−2), −2 − 5)",""]],"(8, −7)"),
+   ex("Describe the translation that maps (1, 4) to (5, 1).","Translation vector",[["Across: 5 − 1.","4",""],["Up/down: 1 − 4.","−3",""]],"Column vector (4, −3)")]),
+ sub("7.3","Magnitude of a vector",XO,["Finding the magnitude of a vector","Using Pythagoras' theorem with vectors","Modulus notation"],
+  `<p>The magnitude is the <strong>length</strong> of the vector, written |a| or |AB|.</p><p class="f">|a| = √(x² + y²)</p><p>It is just Pythagoras: x and y are the two shorter sides. Magnitude is never negative.</p>`,
+  [ex("Find |a| when a = (5, −12) as a column vector.","Magnitude",[["Square both parts.","25 + 144 = 169",""],["Square root.","√169",""]],"13"),
+   ex("A is (1, 2) and B is (7, 10). Find |AB|.","Magnitude from points",[["Vector AB.","(6, 8)",""],["Pythagoras.","√(36 + 64) = √100",""]],"10")]),
+ sub("7.4","Vector geometry",XO,["Directed line segments","Position vectors","Expressing vectors in terms of two coplanar vectors","Vector addition and subtraction in geometry","Parallel vectors","Proving three points are collinear","Ratios involving vectors","Similarity using vectors","Geometrical proofs using vectors"],
+  `<p>To get from A to B, follow any route you know: going <strong>against</strong> an arrow makes it negative.</p><p class="f">AB = OB − OA = b − a</p><p>Parallel vectors are multiples of each other: if PQ = k × QR they are parallel.</p><p>Collinear (on one straight line): show two vectors are parallel <strong>and</strong> share a point.</p><p>For "M divides AB in the ratio 1 : 2", AM is ⅓ of AB.</p>`,
+  [ex("OA = a and OB = b. M is the midpoint of AB. Find OM in terms of a and b.","Midpoint",[["AB = b − a.","AB = b − a",""],["OM = OA + ½AB.","a + ½(b − a)",""],["Simplify.","½a + ½b",""]],"OM = ½(a + b)"),
+   ex("PQ = 2a + b and QR = 4a + 2b. Show that P, Q and R are collinear.","Collinear",[["Compare the vectors.","QR = 2(2a + b) = 2PQ",""],["So PQ and QR are parallel, and they share the point Q.","common point Q",""]],"P, Q and R lie on a straight line")])
+ ]}
+];
+TRANS.forEach(T=>{TOPICS.push(T);renderTopic(T)});
+const STATS=[
+{view:"statistics",key:"s",title:"Statistics",topical:"https://pastopic.com/cambridge/mathematics-0580/topics",tpname:"Statistics (all 0580 topics)",intro:"Topic 9 of the Cambridge 0580 syllabus, sections 9.1 to 9.7: collecting and reading data, averages and spread, charts, scatter diagrams, cumulative frequency and histograms.",
+ other:["topics","Back to all topics"],
+ subs:[
+ sub("9.1","Classifying statistical data",CE,["Tally tables","Frequency tables","Two-way tables","Classifying and tabulating data"],
+  `<p>Tallies are drawn in gates of five: four lines and one across. Count the gates in fives, then add the single lines.</p><p>A frequency table gives how many times each value happens.</p><p>A two-way table splits data by two things at once (e.g. boy/girl and yes/no). Rows and columns must add up to the totals, so use the totals to fill the gaps.</p><p><strong>Discrete</strong> data is counted (number of pets). <strong>Continuous</strong> data is measured (height, time).</p>`,
+  [ex("30 students: 18 are boys. 12 boys and 7 girls like football. How many students do not like football?","Two-way table",[["Number of girls.","30 − 18 = 12",""],["Total who like football.","12 + 7 = 19",""],["Students who do not.","30 − 19",""]],"11"),
+   ex("A tally shows two gates of five and three single lines. What is the frequency?","Tally",[["Count the gates and the single lines.","5 + 5 + 3",""]],"13")]),
+ sub("9.2","Interpreting statistical data",CE,["Reading and interpreting tables","Interpreting statistical diagrams","Drawing conclusions from data","Comparing two sets of data","Limitations of statistical conclusions"],
+  `<p>To <strong>compare</strong> two sets of data, always make two comments:</p><ul><li>one about an <strong>average</strong> (mean or median): which is higher on average</li><li>one about the <strong>spread</strong> (range or IQR): which is more consistent</li></ul><p>Use the numbers and the context in your sentence.</p><p>Conclusions can be weak if the sample is small, biased, or only from one place or time.</p>`,
+  [ex("Class A: mean 62, range 30. Class B: mean 58, range 12. Compare the two classes.","Comparing",[["Average.","62 > 58","Class A scored higher on average."],["Spread.","12 < 30","Class B's marks were more consistent."]],"A did better on average; B was more consistent"),
+   ex("Sales were 40 in January and 55 in February. Sam says sales went up by 15%. Is he right?","Interpreting",[["Increase.","55 − 40 = 15",""],["As a percentage of the original.","15 ÷ 40 × 100",""]],"No, it is a 37.5% increase")]),
+ sub("9.3","Averages and measures of spread",CE,["Mean","Median","Mode","Range","Quartiles"+E,"Interquartile range (IQR)"+E,"Estimated mean for grouped data"+E,"Grouped discrete frequency tables"+E,"Grouped continuous frequency tables"+E,"Modal class"+E],
+  `<p class="f">mean = total ÷ how many &nbsp; median = middle value in order &nbsp; mode = most common &nbsp; range = largest − smallest</p><p>From a frequency table: mean = Σfx ÷ Σf.</p><p>Grouped data: use the <strong>midpoint</strong> of each class as x. The answer is only an <strong>estimate</strong>. The modal class is the class with the highest frequency.</p><p class="f">IQR = upper quartile − lower quartile</p><p>For n values in order, Q1 is the (n + 1) ÷ 4 th value and Q3 is the 3(n + 1) ÷ 4 th value.</p>`,
+  [ex("Scores 1, 2, 3, 4 have frequencies 3, 5, 8, 4. Find the mean, median and mode.","Frequency table",[["Total of scores, Σfx.","3 + 10 + 24 + 16 = 53",""],["Number of people, Σf.","3 + 5 + 8 + 4 = 20",""],["Mean.","53 ÷ 20 = 2.65",""],["Median: 10th and 11th values. Running totals 3, 8, 16.","both are 3",""]],"Mean 2.65, median 3, mode 3"),
+   ex("Times: 0 < t ≤ 10 (4 people), 10 < t ≤ 20 (10 people), 20 < t ≤ 40 (6 people). Estimate the mean and give the modal class.","Grouped data",[["Midpoints.","5, 15, 30",""],["Σfx.","4×5 + 10×15 + 6×30 = 350",""],["Divide by Σf = 20.","350 ÷ 20",""]],"Estimated mean 17.5, modal class 10 < t ≤ 20"),
+   ex("Find the interquartile range of 3, 5, 7, 8, 10, 12, 15.","IQR",[["n = 7, so Q1 is the 2nd value and Q3 the 6th.","Q1 = 5, Q3 = 12",""],["Subtract.","12 − 5",""]],"IQR = 7")]),
+ sub("9.4","Statistical charts and diagrams",CE,["Bar charts","Composite (stacked) bar charts","Dual (side-by-side) bar charts","Pie charts","Pictograms","Stem-and-leaf diagrams","Simple frequency distributions"],
+  `<p class="f">pie chart angle = frequency ÷ total × 360°</p><p>Bar charts have gaps between bars and equal widths. A dual bar chart puts two bars side by side to compare; a composite bar chart stacks parts on top of each other.</p><p>Pictograms always need a <strong>key</strong> (e.g. one symbol = 4 people).</p><p>Stem-and-leaf diagrams must be in order and need a key (e.g. 3 | 4 means 34).</p>`,
+  [ex("10 out of 36 students walk to school. Find the angle for 'walk' on a pie chart.","Pie chart",[["Fraction × 360°.","10 ÷ 36 × 360",""]],"100°"),
+   ex("A stem-and-leaf diagram (key 3 | 4 = 34) shows 21, 25, 32, 34, 34, 40, 47. Find the median and range.","Stem-and-leaf",[["Median: 4th of 7 values.","34",""],["Range.","47 − 21 = 26",""]],"Median 34, range 26")]),
+ sub("9.5","Scatter diagrams",XO,["Drawing scatter diagrams","Interpreting scatter diagrams","Positive correlation","Negative correlation","Zero correlation","Line of best fit","Using a line of best fit to estimate values"],
+  `<ul><li><strong>Positive:</strong> as one goes up, the other goes up</li><li><strong>Negative:</strong> as one goes up, the other goes down</li><li><strong>Zero:</strong> no pattern</li></ul><p>Line of best fit: a <strong>straight</strong> ruled line through the middle of the points, with roughly the same number of points on each side. It does not have to go through (0, 0).</p><p>Estimates <strong>inside</strong> the data range are reliable. Estimates outside it are not.</p>`,
+  [ex("As temperature rises, ice cream sales rise. Name the type of correlation.","Correlation",[["Both increase together.","↑ and ↑",""]],"Positive correlation"),
+   ex("A line of best fit passes through (2, 30) and (6, 70). Estimate y when x = 4.","Estimating",[["Gradient.","(70 − 30) ÷ (6 − 2) = 10",""],["From (2, 30), go 2 across.","30 + 2 × 10",""]],"y ≈ 50")]),
+ sub("9.6","Cumulative frequency diagrams",XO,["Cumulative frequency tables","Drawing cumulative frequency diagrams","Interpreting cumulative frequency curves","Estimating the median","Estimating quartiles","Estimating percentiles","Finding the interquartile range"],
+  `<p>Cumulative frequency = running total. Plot each running total at the <strong>upper end</strong> of its class, then join with a smooth curve (or straight lines).</p><p>For a total of n:</p><ul><li>median: read across at n ÷ 2</li><li>lower quartile: n ÷ 4 &nbsp; upper quartile: 3n ÷ 4</li><li>the 90th percentile: 90% of n</li></ul><p class="f">IQR = upper quartile − lower quartile</p><p>"How many are more than…": read the cumulative frequency, then take it away from the total.</p>`,
+  [ex("Masses: 10 < m ≤ 20 (8), 20 < m ≤ 30 (22), 30 < m ≤ 40 (32), 40 < m ≤ 50 (18). Make the cumulative frequency table and say where to read the median.","Cumulative frequency",[["Running totals at 20, 30, 40, 50.","8, 30, 62, 80",""],["Total is 80, so the median is read at 80 ÷ 2.","40",""]],"8, 30, 62, 80; median at cumulative frequency 40"),
+   ex("From the curve of those 80 masses, the lower quartile is 26 kg and the upper quartile is 41 kg. Find the IQR and say where the 90th percentile is read.","Quartiles and percentiles",[["IQR.","41 − 26 = 15",""],["90% of 80.","0.9 × 80 = 72",""]],"IQR = 15 kg; read the 90th percentile at 72")]),
+ sub("9.7","Histograms",XO,["Understanding histograms","Drawing histograms","Interpreting histograms","Unequal class widths","Frequency density","Calculating frequency density","Calculating frequency from frequency density"],
+  `<p>In a histogram the <strong>area</strong> of each bar shows the frequency, so bars can have different widths and have no gaps.</p><p class="f">frequency density = frequency ÷ class width</p><p class="f">frequency = frequency density × class width</p><p>The vertical axis is labelled <strong>frequency density</strong>, never frequency.</p>`,
+  [ex("The class 10 < h ≤ 15 has frequency 20. Find the frequency density.","Frequency density",[["Class width.","15 − 10 = 5",""],["Divide.","20 ÷ 5",""]],"4"),
+   ex("A bar for 15 < h ≤ 30 has height (frequency density) 2. Find the frequency.","Frequency from a histogram",[["Class width.","30 − 15 = 15",""],["Multiply.","2 × 15",""]],"30")])
+ ]}
+];
+STATS.forEach(T=>{TOPICS.push(T);renderTopic(T)});
+{
+const B4="https://pmt.physicsandmathstutor.com/download/Maths/GCSE/Past-Papers/CIE/Paper-4/International/";
+const P4=(n,t)=>encodeURI(`${B4}${t}/${n} (v2) ${t}.pdf`);
+const SER={"O/N/24":"November 2024","M/J/25":"June 2025","M/J/24":"June 2024","O/N/23":"November 2023"};
+const CH=[
+ {topic:"Number",qs:[
+  {code:"0580/42/O/N/23",q:"3(c) and 3(d)(ii)",m:6,lvl:4,what:"Work backwards from a final amount to find an unknown compound interest rate, then find how many whole days it takes a mass to halve when it drops by a fixed percentage each day.",tip:"For the rate: final = start × (1 + r/100)¹². Divide, then take the 12th root. For the halving: keep multiplying by the daily multiplier until you go below half, and remember the answer is a whole number of days."},
+  {code:"0580/42/M/J/24",q:"1(e)",m:3,lvl:3,what:"Find the lower bound of a gap worked out from two rounded measurements.",tip:"Lower bound of a difference = lower bound of the big one − upper bound of the small one."},
+  {code:"0580/42/O/N/24",q:"7(b)",m:0,lvl:3,what:"Find the upper bound of the width of a rectangle when its area and length are given to a degree of accuracy.",tip:"Width = area ÷ length, so the biggest width uses the biggest area and the smallest length."}]},
+ {topic:"Algebra",qs:[
+  {code:"0580/42/O/N/23",q:"5(b)",m:7,lvl:4,what:"Turn a word problem about buying two kinds of books into a quadratic (show that it gives the equation printed), then factorise it and decide which solution makes sense.",tip:"Write the price of each book in terms of y, then the number of each type bought. The two numbers add up to the total number of books."},
+  {code:"0580/42/O/N/23",q:"11(d) and 11(e)",m:8,lvl:4,what:"Expand a composite function and match it to a given cubic to find three constants, then combine two functions into a single simplified algebraic fraction.",tip:"Expand fully, collect like terms, then compare coefficients of x³, x², x and the number term one by one."},
+  {code:"0580/42/M/J/25",q:"24",m:8,lvl:4,what:"From a speed and time situation, show that a given quadratic is true, then solve it to 2 decimal places.",tip:"Time = distance ÷ speed. Write both times, use the difference between them, then multiply out the fractions."},
+  {code:"0580/42/O/N/24",q:"10",m:9,lvl:3,what:"Differentiate a cubic, find both turning points and decide which is a maximum and which is a minimum, with reasons.",tip:"Set dy/dx = 0 to get a quadratic. Then use the second derivative, or the gradient either side, to decide max or min."}]},
+ {topic:"Coordinate geometry",qs:[
+  {code:"0580/42/O/N/23",q:"12(b) to 12(d)",m:9,lvl:4,what:"Find the equation of a line from two points, then the perpendicular bisector of the same segment, then the distance between where the two lines cross the y-axis.",tip:"Perpendicular bisector: midpoint + negative reciprocal gradient. Both y-intercepts are on the y-axis, so PQ is just the difference of the c values."},
+  {code:"0580/42/M/J/25",q:"25",m:5,lvl:3,what:"Find the equation of the perpendicular bisector of a line segment.",tip:"Midpoint first, then the gradient of the segment, then flip and change the sign."}]},
+ {topic:"Geometry",qs:[
+  {code:"0580/42/O/N/24",q:"4(b) and 4(c)",m:0,lvl:4,what:"Use tangent and cyclic quadrilateral facts to find angles and explain why a chord cannot be a diameter, then, with two tangents to a circle, show an angle and go on to an arc length and a sector area.",tip:"Look for right angles between tangents and radii, and for the quadrilateral formed by two tangents and two radii: its angles add up to 360°."},
+  {code:"0580/42/O/N/23",q:"10(b)",m:5,lvl:4,what:"Complete a proof that two tangents from a point are equal, by showing two triangles are congruent with full reasons.",tip:"You need: radii are equal, a common side, and a right angle between tangent and radius. That gives RHS."}]},
+ {topic:"Mensuration",qs:[
+  {code:"0580/42/M/J/24",q:"4(a)(ii)",m:5,lvl:4,what:"Find the volume of water left in a half-cylinder after the water level drops, which needs the area of a segment of a circle.",tip:"Segment area = sector area − triangle area. Use trig to find the angle at the centre first."},
+  {code:"0580/42/O/N/23",q:"4(a) and 4(b)(ii)",m:7,lvl:4,what:"Find a sector angle when the sector is rolled into a cone, then find a cylinder's volume as a percentage of the sphere it fits inside.",tip:"Arc length of the sector = circumference of the cone's base. For the sphere, the cylinder's corners touch the sphere, so use Pythagoras."},
+  {code:"0580/42/M/J/24",q:"9(b)",m:7,lvl:3,what:"Work backwards from the area of a regular hexagon to its side length, then find the volume and surface area of a prism with that cross-section.",tip:"A regular hexagon is six equilateral triangles, each with area ½ × s² × sin 60°."}]},
+ {topic:"Trigonometry",qs:[
+  {code:"0580/42/M/J/25",q:"20",m:13,lvl:4,what:"A quadrilateral made of right-angled triangles: find a side, the area, the full perimeter, then the shortest distance from a corner to a side.",tip:"Shortest distance means perpendicular. Use area = ½ × base × height backwards to get it."},
+  {code:"0580/42/O/N/23",q:"6",m:7,lvl:4,what:"A right-angled triangle with sides written in terms of t: find t, then find an angle.",tip:"Pythagoras with algebraic sides gives a quadratic in t. Reject the value that makes a side negative."},
+  {code:"0580/42/O/N/24",q:"7(a)",m:0,lvl:4,what:"A long field problem: sine rule, angle facts, shortest distance to a line, a bearing and a count of trees from a density per hectare.",tip:"Draw the triangle again yourself with every length and angle you find. 1 hectare = 10 000 m²."}]},
+ {topic:"Vectors and similarity (combined)",qs:[
+  {code:"0580/22/O/N/23",q:"26",m:3,lvl:4,qp:"https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_w23_qp_22.pdf#page=12",ms:"https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_w23_ms_22.pdf",src:"November 2023 · Paper 2 (non-calculator) · variant 2. It is the last question, on page 12.",what:"A parallelogram OPQT with position vectors a and b. K divides PQ in a given ratio, and the lines OK and TQ are extended until they meet at X. Find the position vector of X.",tip:"X is on line TQ extended, so OX = b + (some number) × a. X is also on line OK extended, so OX = k × OK. Write OK in terms of a and b, then compare the a parts and the b parts. You can also spot it with similar triangles: the small triangle at Q and the big triangle at T have the same shape."},
+  {code:"0580/04 Specimen 2025",q:"22",m:0,lvl:4,qp:"https://www.cambridgeinternational.org/Images/663668-2025-specimen-paper-4.pdf",ms:"",src:"Cambridge specimen Paper 4 for exams from 2025. Scroll to Question 22.",what:"Triangle OPT with points K and L dividing two sides in a ratio. KL is extended to a point M, and you have to show that M lies on OP extended.",tip:"Find KL first. Then check whether KM is a multiple of KL, and whether OM can be written as a number × p only (no t), which means M is on the line OP."},
+  {code:"0580/42/O/N/24",q:"6(c)",m:8,lvl:4,what:"Write vectors in terms of a and c, find OP where P divides a line in a given fraction, then show QP is a multiple of CB and say what that tells you. Triangles APQ and ABC are similar, which is the same fact seen through geometry.",tip:"Go from O to A first, then along AB the right fraction of the way. If QP = k × CB, they are parallel and QP is k times as long: that is exactly similar triangles with scale factor k."}]},
+ {topic:"Transformations",qs:[
+  {code:"0580/42/O/N/23",q:"1(d)",m:4,lvl:3,what:"Enlarge a triangle by a fractional scale factor, then describe fully the single transformation that takes it back.",tip:"Going back undoes the enlargement: same centre, and the scale factor is the reciprocal."}]},
+ {topic:"Probability",qs:[
+  {code:"0580/42/O/N/23",q:"8(b) and 8(c)",m:7,lvl:4,what:"Two dice: probability the total is 6, then the conditional probability both show 3 given the total is 6, then the probability the first 3 comes on a particular roll.",tip:"List every pair that totals 6. For the last part, every roll before the 3 must be 'not a 3'."},
+  {code:"0580/42/O/N/24",q:"8(b)(ii)",m:0,lvl:3,what:"Two marbles taken without replacement: probability they are different colours.",tip:"Either add up every 'different' path, or do 1 − P(same colour)."},
+  {code:"0580/42/M/J/24",q:"3(a)(iii)",m:3,lvl:3,what:"Choose two students from a grouped frequency table without replacement and find the probability of one from each of two groups.",tip:"It can happen in two orders, so there are two branches to add."}]},
+ {topic:"Statistics",qs:[
+  {code:"0580/42/O/N/24",q:"5(c)",m:7,lvl:4,what:"Read frequencies off a histogram (one is given to check), then estimate the mean speed.",tip:"Frequency = frequency density × class width. Then use midpoints for the estimated mean."},
+  {code:"0580/42/M/J/24",q:"3(a)(i) and 3(a)(ii)",m:7,lvl:3,what:"Estimate the mean from grouped data, then draw a histogram with unequal class widths.",tip:"Work out frequency density = frequency ÷ class width for each class before you draw anything."}]}
+];
+const stars=n=>"★".repeat(n)+"☆".repeat(4-n);
+const host=document.getElementById("chList");
+const card=q=>{const ser=SER[q.code.split("/").slice(2).join("/")];const qp=q.qp||P4(ser,"QP"),ms=q.ms===undefined?P4(ser,"MS"):q.ms,src=q.src||`${ser} · Paper 4 · variant 2. Scroll to Question ${q.q.split(/[ (]/)[0]}.`;const ptxt=q.src?q.src.split(". ")[0]:`${ser} · Paper 4 · variant 2`;return `<div class="ex ch"><div class="qhead"><div class="qbadge${q.q.length>6?" long":""}"><small>Question${q.q.includes(" and ")?"s":""}</small><b>${q.q}</b></div><div class="qmeta"><b>${q.code}</b><span>${ptxt}</span><span>${q.m?`${q.m} marks · `:""}<span class="stars" title="Difficulty">${stars(q.lvl)}</span></span></div></div><p class="qtext">${q.what}</p><details class="hint"><summary>Need a hint?</summary><p>${q.tip}</p></details><div class="chlinks"><a class="big" href="${qp}" target="_blank" rel="noopener">Open the paper</a>${ms?`<a href="${ms}" target="_blank" rel="noopener">Mark scheme</a>`:""}<small class="muted">${src}</small></div></div>`};
+if(host)host.innerHTML=CH.map(t=>`<section class="band chsec"><div class="wrap"><h2>${t.topic}</h2><div class="chgrid">${t.qs.map(card).join("")}</div></div></section>`).join("");
+}
+{
+const $=id=>document.getElementById(id);
+const LSg=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},LSs=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),P=a=>a[Math.floor(Math.random()*a.length)];
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+const sf=(x,n=3)=>x===0?0:+x.toPrecision(n),dp=(x,n)=>+(Math.round(x*10**n+Number.EPSILON*10**n)/10**n).toFixed(n);
+const fr=(a,b)=>{const g=gcd(a,b);return `${a/g}/${b/g}`};
+const deg=Math.PI/180;
+const fmt=x=>String(x).replace("-","−");
+/* answer spec: {v:value, p:"exact"|"sf3"|"dp2"|"dp1"|"frac", label} */
+const A=(v,p="exact",label="")=>({v,p,label});
+const parse=s=>{s=String(s).trim().replace(/−/g,"-").replace(/,/g,"").replace(/\s+/g,"");if(!s)return NaN;
+ const m=s.match(/^(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/);if(m)return +m[1]/+m[2];
+ const n=s.replace(/[^0-9.\-]/g,"");return n&&/^-?\d*\.?\d+$/.test(n)?+n:NaN};
+const ok=(u,a)=>{const x=parse(u);if(isNaN(x))return false;const v=typeof a.v==="string"?parse(a.v):a.v;
+ if(a.p==="sf3")return Math.abs(sf(x)-sf(v))<1e-9||Math.abs(x-v)<=Math.abs(v)*5e-4;
+ if(a.p==="dp2")return Math.abs(dp(x,2)-dp(v,2))<1e-9;
+ if(a.p==="dp1")return Math.abs(dp(x,1)-dp(v,1))<1e-9;
+ return Math.abs(x-v)<1e-9};
+const show=a=>typeof a.v==="string"?a.v:fmt(a.p==="sf3"?sf(a.v):a.p==="dp2"?a.v.toFixed(2):a.p==="dp1"?a.v.toFixed(1):a.v);
+/* ---------- non-calculator (Paper 2 style) ---------- */
+const NC=[
+ ()=>{const g=P([4,6,8,9,12,14,15,18]);let m=R(2,7),n=R(2,9);while(gcd(m,n)>1||m===n)n=R(2,9);return {t:"Number",m:2,q:`Find the highest common factor (HCF) of ${g*m} and ${g*n}.`,a:[A(g)],st:[`${g*m} = ${g} × ${m} and ${g*n} = ${g} × ${n}.`,`${m} and ${n} have no common factor, so the HCF is ${g}.`]}},
+ ()=>{const k=R(2,5),p=P([1,2]);return {t:"Number",m:2,q:`Work out ${k**3}<sup>${p}/3</sup>.`,a:[A(k**p)],st:[`The 3 on the bottom means cube root: ∛${k**3} = ${k}.`,`The ${p} on top means power ${p}: ${k}<sup>${p}</sup> = ${k**p}.`]}},
+ ()=>{const k=R(2,4);return {t:"Number",m:2,q:`Work out ${k**2}<sup>−1/2</sup>. Give your answer as a fraction.`,a:[A(1/k,"exact")],st:[`Negative power: flip. Power ½: square root.`,`${k**2}<sup>−1/2</sup> = 1/√${k**2} = 1/${k}.`],fr:`1/${k}`}},
+ ()=>{const x=R(-6,9)||3,a=R(3,9),c=R(1,a-1),b=R(-12,12),d=a*x+b-c*x;return {t:"Algebra",m:3,q:`Solve ${a}x ${b<0?"−":"+"} ${Math.abs(b)} = ${c}x ${d<0?"−":"+"} ${Math.abs(d)}.`,a:[A(x)],st:[`Collect x on the left: ${a}x − ${c}x = ${d} − (${b}).`,`${a-c}x = ${d-b}.`,`x = ${(d-b)}/${a-c} = ${x}.`]}},
+ ()=>{const x=R(-4,6),y=R(-4,6),a=R(1,4),b=R(1,4),c=R(1,4),d=R(-4,-1);return {t:"Algebra",m:3,q:`Solve the simultaneous equations.<br>${a}x + ${b}y = ${a*x+b*y}<br>${c}x ${d<0?"−":"+"} ${Math.abs(d)}y = ${c*x+d*y}`,a:[A(x,"exact","x ="),A(y,"exact","y =")],st:[`Make the x (or y) coefficients the same, then add or subtract to eliminate one letter.`,`Solving gives x = ${x}.`,`Substitute back to find y = ${y}.`,`Check in both equations.`]}},
+ ()=>{const p=R(-7,7)||2;let q=R(-7,7)||-3;if(q===p)q=p>0?-p:p-2;if(q===0)q=-4;return {t:"Algebra",m:3,q:`Solve x² ${-(p+q)<0?"−":"+"} ${Math.abs(p+q)}x ${p*q<0?"−":"+"} ${Math.abs(p*q)} = 0.`.replace("+ 0x ","").replace("− 0x ",""),a:[A(p,"exact","x ="),A(q,"exact","or x =")],any:true,st:[`Find two numbers that multiply to ${p*q} and add to ${-(p+q)}: ${-p} and ${-q}.`,`(x ${-p<0?"−":"+"} ${Math.abs(p)})(x ${-q<0?"−":"+"} ${Math.abs(q)}) = 0.`,`So x = ${p} or x = ${q}.`]}},
+ ()=>{const base=P([40,60,80,120,160,240,320]),r=P([5,10,15,20,25,30]);return {t:"Number",m:2,q:`Increase $${base} by ${r}%.`,a:[A(base*(100+r)/100)],st:[`${r}% of ${base} = ${base*r/100}.`,`${base} + ${base*r/100} = ${base*(100+r)/100}.`]}},
+ ()=>{const orig=P([40,60,80,120,150,200,250]),r=P([10,20,25]),now=orig*(100-r)/100;return {t:"Number",m:3,q:`In a sale, prices are reduced by ${r}%. A jacket now costs $${now}. Find the original price.`,a:[A(orig)],st:[`After a ${r}% reduction the price is ${100-r}% of the original.`,`${100-r}% = $${now}, so 1% = $${now/(100-r)}.`,`100% = $${orig}.`]}},
+ ()=>{const a=R(2,7),b=R(2,7),k=R(5,30),tot=(a+b)*k;return {t:"Number",m:2,q:`Share $${tot} in the ratio ${a} : ${b}. Give the larger share.`,a:[A(Math.max(a,b)*k)],st:[`Total parts: ${a} + ${b} = ${a+b}.`,`One part = ${tot} ÷ ${a+b} = ${k}.`,`Larger share = ${Math.max(a,b)} × ${k} = ${Math.max(a,b)*k}.`]}},
+ ()=>{const x1=R(-5,5),y1=R(-5,5),dx=P([1,2,3,4]),m=P([-3,-2,2,3,4]),x2=x1+dx,y2=y1+m*dx;return {t:"Coordinate geometry",m:2,q:`Find the gradient of the line through (${fmt(x1)}, ${fmt(y1)}) and (${fmt(x2)}, ${fmt(y2)}).`,a:[A(m)],st:[`Gradient = (change in y) ÷ (change in x).`,`(${fmt(y2)} − ${fmt(y1)}) ÷ (${fmt(x2)} − ${fmt(x1)}) = ${y2-y1} ÷ ${dx} = ${m}.`]}},
+ ()=>{const x1=R(-6,6),y1=R(-6,6),x2=x1+2*R(-4,4),y2=y1+2*R(-4,4);return {t:"Coordinate geometry",m:2,q:`A is (${fmt(x1)}, ${fmt(y1)}) and B is (${fmt(x2)}, ${fmt(y2)}). Find the midpoint of AB.`,a:[A((x1+x2)/2,"exact","x ="),A((y1+y2)/2,"exact","y =")],st:[`Add the x's and halve: (${x1} + ${x2}) ÷ 2 = ${(x1+x2)/2}.`,`Add the y's and halve: (${y1} + ${y2}) ÷ 2 = ${(y1+y2)/2}.`]}},
+ ()=>{const n=P([5,6,8,9,10,12,15,18,20]);return {t:"Geometry",m:2,q:`Find the size of one interior angle of a regular polygon with ${n} sides.`,a:[A(180-360/n)],st:[`Each exterior angle = 360° ÷ ${n} = ${360/n}°.`,`Interior = 180° − ${360/n}° = ${180-360/n}°.`]}},
+ ()=>{const a=R(2,9),d=R(2,8),n=P([20,25,30,40,50]);return {t:"Algebra",m:2,q:`The first terms of a sequence are ${a}, ${a+d}, ${a+2*d}, ${a+3*d}, … Find the ${n}th term.`,a:[A(a+(n-1)*d)],st:[`Common difference ${d}, so nth term = ${d}n ${a-d<0?"−":"+"} ${Math.abs(a-d)}.`,`${d} × ${n} ${a-d<0?"−":"+"} ${Math.abs(a-d)} = ${a+(n-1)*d}.`]}},
+ ()=>{const r=R(3,7),b=R(2,6),t=r+b;return {t:"Probability",m:3,q:`A bag has ${r} red and ${b} blue counters. Two are taken without replacement. Find the probability that both are red. Give your answer as a fraction.`,a:[A(r*(r-1)/(t*(t-1)))],fr:fr(r*(r-1),t*(t-1)),st:[`First red: ${r}/${t}. Second red: ${r-1}/${t-1}.`,`Multiply: ${r*(r-1)}/${t*(t-1)} = ${fr(r*(r-1),t*(t-1))}.`]}},
+ ()=>{const r=P([3,4,5,6,9,10,12]),th=P([30,45,60,72,90,120,150]),k=th*2*r/360;return {t:"Mensuration",m:2,q:`A sector has radius ${r} cm and angle ${th}°. Its arc length is kπ cm. Find k.`,a:[A(k)],st:[`Arc = ${th}/360 × 2π × ${r}.`,`= ${k}π, so k = ${k}.`]}},
+ ()=>{const a=R(2,5),b=R(-5,5)||1,c=R(-3,3);return {t:"Algebra",m:2,q:`f(x) = ${a}x ${b<0?"−":"+"} ${Math.abs(b)} and g(x) = x². Find fg(${fmt(c)}).`,a:[A(a*c*c+b)],st:[`Do g first: g(${c}) = ${c*c}.`,`Then f: ${a} × ${c*c} ${b<0?"−":"+"} ${Math.abs(b)} = ${a*c*c+b}.`]}},
+ ()=>{const a=R(1,4),b=R(-6,6)||2,c=R(-3,3)||1;return {t:"Algebra",m:3,q:`y = ${a===1?"":a}x³ ${b<0?"−":"+"} ${Math.abs(b)}x². Find the gradient of the curve when x = ${fmt(c)}.`,a:[A(3*a*c*c+2*b*c)],st:[`dy/dx = ${3*a}x² ${2*b<0?"−":"+"} ${Math.abs(2*b)}x.`,`At x = ${c}: ${3*a} × ${c*c} ${2*b<0?"−":"+"} ${Math.abs(2*b)} × ${c} = ${3*a*c*c+2*b*c}.`]}},
+ ()=>{const [x,y,z]=P([[3,4,5],[5,12,13],[6,8,10],[8,15,17],[9,12,15],[7,24,25]]),s=P([1,-1]);return {t:"Vectors",m:2,q:`a is the column vector with top ${fmt(x)} and bottom ${fmt(s*y)}. Find |a|.`,a:[A(z)],st:[`|a| = √(${x}² + ${y}²) = √${x*x+y*y} = ${z}.`]}},
+ ()=>{let d,mins,v,g=0;do{mins=P([30,40,45,60,90,120]);v=P([40,48,50,60,64,72,80,90,96,100,120]);d=v*mins/60}while(!Number.isInteger(d)&&g++<50);return {t:"Number",m:2,q:`A car travels ${d} km in ${mins} minutes. Find its average speed in km/h.`,a:[A(v)],st:[`${mins} minutes = ${mins}/60 of an hour.`,`Speed = distance ÷ time = ${d} ÷ (${mins}/60) = ${d} × 60 ÷ ${mins} = ${v} km/h.`]}},
+ ()=>{const x=R(4,15);return {t:"Number",m:2,q:`The side of a square is ${x} cm, correct to the nearest centimetre. Find the upper bound of its perimeter.`,a:[A(4*(x+0.5))],st:[`Upper bound of the side = ${x+0.5} cm.`,`Perimeter = 4 × ${x+0.5} = ${4*(x+0.5)} cm.`]}},
+ ()=>{const f=[R(2,8),R(3,9),R(2,8),R(1,6)],xs=[1,2,3,4],sx=f.reduce((s,v,i)=>s+v*xs[i],0),n=f.reduce((s,v)=>s+v,0);return {t:"Statistics",m:3,q:`The scores 1, 2, 3, 4 have frequencies ${f.join(", ")}. Find the mean score. Give your answer as a fraction or a decimal.`,a:[A(sx/n)],fr:fr(sx,n),st:[`Σfx = ${f.map((v,i)=>`${v}×${xs[i]}`).join(" + ")} = ${sx}.`,`Σf = ${n}.`,`Mean = ${sx}/${n} = ${fr(sx,n)}.`]}},
+ ()=>{const x=R(2,6);return {t:"Algebra",m:2,q:`Simplify fully (x² − ${x*x}) ÷ (x − ${x}). Then find its value when x = 10.`,a:[A(10+x)],st:[`x² − ${x*x} = (x + ${x})(x − ${x}) (difference of two squares).`,`Cancel (x − ${x}) to get x + ${x}.`,`When x = 10: ${10+x}.`]}}
+];
+/* ---------- calculator (Paper 4 style) ---------- */
+const CA=[
+ ()=>{const p=P([500,800,1200,2500,4000]),r=P([1.5,2,2.5,3,3.5,4]),n=R(3,10),v=p*(1+r/100)**n;return {t:"Number",m:3,q:`$${p} is invested at ${r}% per year compound interest. Find its value after ${n} years. Give your answer to the nearest cent.`,a:[A(v,"dp2")],st:[`Multiplier = 1 + ${r}/100 = ${1+r/100}.`,`${p} × ${1+r/100}<sup>${n}</sup> = ${v.toFixed(4)}…`,`= $${v.toFixed(2)}.`]}},
+ ()=>{const b=R(5,14),c=R(5,14),A0=R(35,130),a=Math.sqrt(b*b+c*c-2*b*c*Math.cos(A0*deg));return {t:"Trigonometry",m:3,q:`In triangle ABC, AB = ${c} cm, AC = ${b} cm and angle BAC = ${A0}°. Find BC. Give your answer to 3 significant figures.`,a:[A(a,"sf3")],st:[`Cosine rule: BC² = ${b}² + ${c}² − 2 × ${b} × ${c} × cos ${A0}°.`,`BC² = ${(a*a).toFixed(3)}…`,`BC = ${a.toFixed(4)}… = ${sf(a)} cm.`]}},
+ ()=>{const a=R(8,15),b=R(5,a-1),Ang=R(30,80),s=b*Math.sin(Ang*deg)/a,B=Math.asin(s)/deg;return {t:"Trigonometry",m:3,q:`In triangle PQR, QR = ${a} cm, PR = ${b} cm and angle QPR = ${Ang}°. Find angle PQR. Give your answer to 1 decimal place.`,a:[A(B,"dp1")],st:[`Sine rule: sin Q / ${b} = sin ${Ang}° / ${a}.`,`sin Q = ${b} × sin ${Ang}° ÷ ${a} = ${s.toFixed(5)}…`,`Q = ${B.toFixed(3)}… = ${B.toFixed(1)}°.`]}},
+ ()=>{const a=R(5,15),b=R(5,15),C=R(25,150),ar=0.5*a*b*Math.sin(C*deg);return {t:"Trigonometry",m:2,q:`Two sides of a triangle are ${a} cm and ${b} cm, and the angle between them is ${C}°. Find the area. Give your answer to 3 significant figures.`,a:[A(ar,"sf3")],st:[`Area = ½ab sin C = ½ × ${a} × ${b} × sin ${C}°.`,`= ${ar.toFixed(4)}… = ${sf(ar)} cm².`]}},
+ ()=>{const r=R(3,12),h=R(5,20),v=Math.PI*r*r*h/3;return {t:"Mensuration",m:2,q:`A cone has base radius ${r} cm and height ${h} cm. Find its volume. Give your answer to 3 significant figures.`,a:[A(v,"sf3")],st:[`V = ⅓πr²h = ⅓ × π × ${r}² × ${h}.`,`= ${v.toFixed(3)}… = ${sf(v)} cm³.`]}},
+ ()=>{const r=R(2,15),v=4/3*Math.PI*r**3;return {t:"Mensuration",m:2,q:`Find the volume of a sphere with radius ${r} cm. Give your answer to 3 significant figures.`,a:[A(v,"sf3")],st:[`V = 4/3 πr³ = 4/3 × π × ${r}³.`,`= ${v.toFixed(2)}… = ${sf(v)} cm³.`]}},
+ ()=>{const r=R(4,15),th=R(25,160),ar=th/360*Math.PI*r*r;return {t:"Mensuration",m:2,q:`Find the area of a sector with radius ${r} cm and angle ${th}°. Give your answer to 3 significant figures.`,a:[A(ar,"sf3")],st:[`Area = ${th}/360 × π × ${r}².`,`= ${ar.toFixed(4)}… = ${sf(ar)} cm².`]}},
+ ()=>{const a=R(3,15)+R(0,9)/10,b=R(3,15)+R(0,9)/10,c=Math.hypot(a,b);return {t:"Trigonometry",m:2,q:`A right-angled triangle has shorter sides ${a} cm and ${b} cm. Find the hypotenuse. Give your answer to 3 significant figures.`,a:[A(c,"sf3")],st:[`c² = ${a}² + ${b}² = ${(a*a+b*b).toFixed(2)}.`,`c = ${c.toFixed(4)}… = ${sf(c)} cm.`]}},
+ ()=>{const o=R(3,12),h=R(o+2,20),ang=Math.asin(o/h)/deg;return {t:"Trigonometry",m:2,q:`In a right-angled triangle the hypotenuse is ${h} cm and the side opposite angle x is ${o} cm. Find x. Give your answer to 1 decimal place.`,a:[A(ang,"dp1")],st:[`sin x = ${o}/${h}.`,`x = sin⁻¹(${o}/${h}) = ${ang.toFixed(3)}… = ${ang.toFixed(1)}°.`]}},
+ ()=>{const k=P([1.5,2,2.5,3]),v=P([40,64,100,250,320]);return {t:"Geometry",m:3,q:`Two solids are similar. The larger is ${k} times as long as the smaller. The smaller has volume ${v} cm³. Find the volume of the larger.`,a:[A(v*k**3,"sf3")],st:[`Volume scale factor = ${k}³ = ${k**3}.`,`${v} × ${k**3} = ${v*k**3} cm³.`]}},
+ ()=>{const a=R(1,3),b=R(-9,9)||5,c=R(-9,-1),d=b*b-4*a*c,x1=(-b+Math.sqrt(d))/(2*a),x2=(-b-Math.sqrt(d))/(2*a);return {t:"Algebra",m:4,q:`Solve ${a===1?"":a}x² ${b<0?"−":"+"} ${Math.abs(b)}x − ${Math.abs(c)} = 0. Give your answers to 2 decimal places.`,a:[A(x1,"dp2","x ="),A(x2,"dp2","or x =")],any:true,st:[`x = (−b ± √(b² − 4ac)) ÷ 2a with a = ${a}, b = ${b}, c = ${c}.`,`b² − 4ac = ${b*b} + ${-4*a*c} = ${d}.`,`x = (${-b} ± √${d}) ÷ ${2*a}.`,`x = ${x1.toFixed(2)} or x = ${x2.toFixed(2)}.`]}},
+ ()=>{const f=[R(3,12),R(5,15),R(4,14),R(2,9)],mid=[5,15,25,35],s=f.reduce((t,v,i)=>t+v*mid[i],0),n=f.reduce((t,v)=>t+v,0);return {t:"Statistics",m:3,q:`Times: 0 < t ≤ 10 (${f[0]} people), 10 < t ≤ 20 (${f[1]}), 20 < t ≤ 30 (${f[2]}), 30 < t ≤ 40 (${f[3]}). Estimate the mean time. Give your answer to 3 significant figures.`,a:[A(s/n,"sf3")],st:[`Use midpoints 5, 15, 25, 35.`,`Σfx = ${s}, Σf = ${n}.`,`Mean ≈ ${s}/${n} = ${(s/n).toFixed(4)}… = ${sf(s/n)}.`]}},
+ ()=>{const o=R(20,90),n=R(o+5,150),c=(n-o)/o*100;return {t:"Number",m:2,q:`A price rises from $${o} to $${n}. Find the percentage increase. Give your answer to 3 significant figures.`,a:[A(c,"sf3")],st:[`Increase = ${n-o}.`,`${n-o} ÷ ${o} × 100 = ${c.toFixed(4)}… = ${sf(c)}%.`]}},
+ ()=>{const w=P([5,10,15,20]),fd=P([0.8,1.2,1.6,2.4,3.5]);return {t:"Statistics",m:2,q:`A histogram bar has width ${w} (class width) and height ${fd} (frequency density). Find the frequency.`,a:[A(+(w*fd).toFixed(4))],st:[`Frequency = frequency density × class width = ${fd} × ${w} = ${+(w*fd).toFixed(4)}.`]}},
+ ()=>{const p=P([12000,18000,24000]),r=P([8,10,12,15]),n=R(2,6),v=p*(1-r/100)**n;return {t:"Number",m:3,q:`A car worth $${p} loses ${r}% of its value each year. Find its value after ${n} years. Give your answer to the nearest dollar.`,a:[A(Math.round(v))],st:[`Multiplier = ${1-r/100}.`,`${p} × ${1-r/100}<sup>${n}</sup> = ${v.toFixed(2)}.`,`≈ $${Math.round(v)}.`]}}
+];
+const nameP={2:"Paper 2 style (non-calculator)",4:"Paper 4 style (calculator)"};
+let EX=null,timer=null;
+const fmtT=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
+function build(paper,count){const pool=paper===2?NC:[...CA,...CA,...NC];const used=new Set(),qs=[];let guard=0;
+ while(qs.length<count&&guard++<500){const i=Math.floor(Math.random()*pool.length),g=pool[i],key=paper+"-"+i;if(used.has(g)&&used.size<pool.length)continue;used.add(g);qs.push(g())}
+ return qs}
+function start(paper,count){const qs=build(paper,count),marks=qs.reduce((s,q)=>s+q.m,0),secs=Math.round(marks*1.2*60);
+ EX={paper,qs,marks,secs,left:secs,startAt:Date.now()};
+ $("exSetup").hidden=true;$("exRes").hidden=true;$("exRun").hidden=false;
+ $("exTitle").textContent=`${nameP[paper]} · ${qs.length} questions · ${marks} marks`;
+ $("exQs").innerHTML=qs.map((q,i)=>`<div class="exq"><div class="exqh"><b>Question ${i+1}</b><span>${q.t} · ${q.m} mark${q.m>1?"s":""}</span></div><p>${q.q}</p><div class="exin">${q.a.map((a,j)=>`<label>${a.label||"Answer"} <input inputmode="decimal" autocomplete="off" data-q="${i}" data-j="${j}"></label>`).join("")}</div></div>`).join("");
+ clearInterval(timer);tick();timer=setInterval(tick,1000);window.scrollTo(0,$("exam").offsetTop-70)}
+function tick(){if(!EX)return;EX.left=Math.max(0,EX.secs-Math.round((Date.now()-EX.startAt)/1000));$("exTime").textContent=fmtT(EX.left);$("exTime").classList.toggle("low",EX.left<300);if(EX.left<=0)finish(true)}
+function finish(auto){if(!EX)return;clearInterval(timer);const ins=[...document.querySelectorAll("#exQs input")];let score=0;
+ const res=EX.qs.map((q,i)=>{const u=ins.filter(x=>+x.dataset.q===i).map(x=>x.value);let right;
+  if(q.any){const used=[];right=q.a.every(a=>{const k=u.findIndex((v,ix)=>!used.includes(ix)&&ok(v,a));if(k<0)return false;used.push(k);return true})}else right=q.a.every((a,j)=>ok(u[j],a));
+  if(right)score+=q.m;return {q,u,right}});
+ const pct=Math.round(score/EX.marks*100),took=Math.min(EX.secs,Math.round((Date.now()-EX.startAt)/1000));
+ const hist=LSg("mh-exams",[]);hist.unshift({d:new Date().toISOString(),p:EX.paper,s:score,t:EX.marks,n:EX.qs.length,took});LSs("mh-exams",hist.slice(0,50));
+ const days=LSg("mh-days",{}),dt=new Date(),k=`${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,"0")}-${String(dt.getDate()).padStart(2,"0")}`;days[k]=(days[k]||0)+3;LSs("mh-days",days);
+ $("exRun").hidden=true;$("exRes").hidden=false;
+ const byT={};res.forEach(r=>{const t=r.q.t;byT[t]=byT[t]||[0,0];byT[t][1]+=r.q.m;if(r.right)byT[t][0]+=r.q.m});
+ const weak=Object.entries(byT).filter(([t,[a,b]])=>a<b).map(([t])=>t);
+ $("exScore").innerHTML=`<div class="exbig">${score} / ${EX.marks}<small>${pct}%</small></div><p>${auto?"Time's up! ":""}You took ${fmtT(took)}. ${pct>=80?"Excellent work.":pct>=60?"Good effort, now fix the ones you missed.":"Keep going: go through every mistake below, then try another one."}</p>${weak.length?`<p><b>Topics to revise:</b> ${weak.join(", ")}.</p>`:""}`;
+ $("exReview").innerHTML=res.map((r,i)=>`<div class="exq ${r.right?"good":"bad"}"><div class="exqh"><b>Question ${i+1} ${r.right?"✓":"✗"}</b><span>${r.q.t} · ${r.right?r.q.m:0}/${r.q.m}</span></div><p>${r.q.q}</p><p class="exyou">Your answer: <b>${r.u.map(v=>v||"(blank)").join(", ")}</b> &nbsp; Correct answer: <b>${r.q.fr?r.q.fr:r.q.a.map(show).join(", ")}</b></p>${r.right?"":`<ol class="exsteps">${r.q.st.map(s=>`<li>${s}</li>`).join("")}</ol>`}</div>`).join("");
+ EX=null;hist_();window.scrollTo(0,$("exam").offsetTop-70)}
+function hist_(){const h=LSg("mh-exams",[]);$("exHist").innerHTML=h.length?`<table class="vlist"><tr><th>Date</th><th>Exam</th><th>Score</th><th>Time</th></tr>${h.slice(0,10).map(e=>`<tr><td>${new Date(e.d).toLocaleDateString()}</td><td>${e.real?e.real:`Paper ${e.p} style, ${e.n} questions`}</td><td>${e.s}/${e.t} (${Math.round(e.s/e.t*100)}%)</td><td>${fmtT(e.took||0)}</td></tr>`).join("")}</table>`:`<p class="muted">No exams yet. Your results will appear here.</p>`}
+/* real past paper mode */
+const SER=[["June",2025],["March",2025],["November",2024],["June",2024],["March",2024],["November",2023],["June",2023]];
+const realInfo=(p,[m,y])=>y>=2025?{min:120,tot:100}:p===2?{min:90,tot:70}:{min:150,tot:130};
+const pUrl=(m,y,t)=>encodeURI(`https://pmt.physicsandmathstutor.com/download/Maths/GCSE/Past-Papers/CIE/Paper-4/International/${t}/${m} ${y} (v2) ${t}.pdf`);
+let REAL=null;
+function startReal(){const p=+$("rpP").value,s=SER[+$("rpS").value],inf=realInfo(p,s);REAL={p,s,inf,startAt:Date.now()};
+ $("rpSetup").hidden=true;$("rpRun").hidden=false;
+ $("rpTitle").textContent=`${s[0]} ${s[1]} · Paper ${p} (variant 2) · ${inf.tot} marks · ${inf.min} minutes`;
+ $("rpLinks").innerHTML=p===4?`<a class="dbtn" href="${pUrl(s[0],s[1],"QP")}" target="_blank" rel="noopener">Open the paper</a> <a href="${pUrl(s[0],s[1],"MS")}" target="_blank" rel="noopener" id="rpMS" hidden>Mark scheme</a>`:`<a class="dbtn" href="https://www.physicsandmathstutor.com/past-papers/gcse-maths/cie-igcse-paper-2/" target="_blank" rel="noopener">Find the paper</a> <span class="muted">Pick ${s[0]} ${s[1]} (v2) on the list.</span>`;
+ $("rpTot").textContent=inf.tot;clearInterval(timer);timer=setInterval(rtick,1000);rtick()}
+function rtick(){if(!REAL)return;const left=Math.max(0,REAL.inf.min*60-Math.round((Date.now()-REAL.startAt)/1000));$("rpTime").textContent=fmtT(left);$("rpTime").classList.toggle("low",left<600);if(left<=0){clearInterval(timer);$("rpStop").click()}}
+document.addEventListener("click",e=>{const t=e.target;
+ if(t.closest("[data-exstart]")){const b=t.closest("[data-exstart]");start(+b.dataset.p,+b.dataset.n)}
+ if(t.id==="exSubmit"){if(confirmBox())finish(false)}
+ if(t.id==="exAgain"){$("exRes").hidden=true;$("exSetup").hidden=false}
+ if(t.id==="rpGo")startReal();
+ if(t.id==="rpStop"&&REAL){clearInterval(timer);$("rpMark").hidden=false;const ms=$("rpMS");if(ms)ms.hidden=false;t.hidden=true}
+ if(t.id==="rpSave"&&REAL){const sc=Math.max(0,Math.min(REAL.inf.tot,+$("rpScore").value||0)),took=Math.round((Date.now()-REAL.startAt)/1000);const h=LSg("mh-exams",[]);h.unshift({d:new Date().toISOString(),p:REAL.p,s:sc,t:REAL.inf.tot,took,real:`${REAL.s[0]} ${REAL.s[1]} Paper ${REAL.p} (real)`});LSs("mh-exams",h.slice(0,50));REAL=null;$("rpRun").hidden=true;$("rpMark").hidden=true;$("rpStop").hidden=false;$("rpSetup").hidden=false;$("rpScore").value="";hist_()}
+});
+let conf=0;const confirmBox=()=>{const blank=[...document.querySelectorAll("#exQs input")].filter(x=>!x.value.trim()).length;if(blank&&Date.now()-conf>4000){conf=Date.now();$("exSubmit").textContent=`${blank} blank. Click again to finish`;setTimeout(()=>{const b=$("exSubmit");if(b)b.textContent="Finish and mark"},4000);return false}return true};
+if($("rpS"))$("rpS").innerHTML=SER.map((s,i)=>`<option value="${i}">${s[0]} ${s[1]}</option>`).join("");
+if($("exHist"))hist_();
+}
+
+{
+const LS={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const dkey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const logDay=()=>{const days=LS.get("mh-days",{}),k=dkey(new Date());days[k]=(days[k]||0)+1;LS.set("mh-days",days)};
+/* challenge self-marking */
+const chm=()=>LS.get("mh-ch",{});
+const paintCh=()=>{const m=chm();document.querySelectorAll(".chmark").forEach(el=>{const v=m[el.dataset.k];el.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.m===v))})};
+document.querySelectorAll(".ex.ch").forEach(c=>{const lab=c.querySelector(".qmeta b"),q=c.querySelector(".qbadge b");if(!lab||!q||c.querySelector(".chmark"))return;const d=document.createElement("div");d.className="chmark";d.dataset.k=lab.textContent+"|"+q.textContent;d.innerHTML='<span>After you check the mark scheme:</span><button type="button" data-m="right">I got it right</button><button type="button" data-m="wrong">Not yet</button>';c.appendChild(d)});
+paintCh();
+document.addEventListener("click",e=>{
+ const b=e.target.closest(".chmark button");
+ if(b){const k=b.closest(".chmark").dataset.k,m=chm();m[k]=m[k]===b.dataset.m?undefined:b.dataset.m;if(!m[k])delete m[k];LS.set("mh-ch",m);paintCh();}
+ if(e.target.closest(".tick,.chmark button,a.vid,.ex button,#ptable input,#ptable button,#ptable label"))logDay();
+},true);
+/* dashboard */
+const TN={"number-1":"Number 1","number-2":"Number 2",algebra:"Algebra","coordinate-geometry":"Coordinate geometry",geometry:"Geometry",mensuration:"Mensuration",trigonometry:"Trigonometry",transformations:"Transformations and vectors",probability:"Probability",statistics:"Statistics"};
+const ORDER=["number-1","number-2","algebra","coordinate-geometry","geometry","mensuration","trigonometry","transformations","probability","statistics"];
+const subs=()=>ORDER.flatMap(v=>[...document.querySelectorAll(`main[data-view="${v}"] section.sub`)].map(s=>({id:s.id,v,n:(s.querySelector("h2 i")||{}).textContent||"",t:[...s.querySelector("h2").childNodes].filter(x=>x.nodeType===3).map(x=>x.textContent).join("").trim()})));
+const streakOf=days=>{let n=0,d=new Date();if(!days[dkey(d)])d.setDate(d.getDate()-1);while(days[dkey(d)]){n++;d.setDate(d.getDate()-1)}return n};
+const $=id=>document.getElementById(id);
+function draw(){
+ if(!$("dash"))return;
+ const name=LS.get("mh-name",""),done=LS.get("mh-subs",{}),pp=LS.get("mh-done",{}),ch=chm(),days=LS.get("mh-days",{});
+ const S=subs(),nd=S.filter(s=>done[s.id]).length,np=Object.values(pp).filter(Boolean).length;
+ const right=Object.values(ch).filter(v=>v==="right").length,tried=Object.keys(ch).length,active=Object.keys(days).length;
+ const exs=LS.get("mh-exams",[]);const xp=nd*100+np*150+right*60+(tried-right)*20+active*10+exs.reduce((t,e)=>t+2*e.s,0),lv=Math.floor(xp/500)+1,into=xp%500;
+ $("dHello").innerHTML=name?`Welcome back, <em>${name.replace(/[<>&"]/g,"")}</em>`:"Your progress";
+ $("dSub").textContent=nd||np||tried?"Let's keep your revision going. Everything is saved on this device.":"Tick subtopics, past papers and challenges as you go and your progress will build up here. It's saved on this device.";
+ $("dName").hidden=!!name;if(name)$("dSub").insertAdjacentHTML("beforeend",' <button type="button" id="dChg" style="background:none;border:0;padding:0;color:var(--blue);font:inherit;text-decoration:underline;cursor:pointer">Change name</button>');const cg=$("dChg");if(cg)cg.onclick=()=>{$("dName").hidden=false;$("dNameIn").value=name;$("dNameIn").focus()};
+ $("dLv").textContent=lv;$("dRing").setAttribute("stroke-dashoffset",(326.7*(1-into/500)).toFixed(1));
+ $("dXp").innerHTML=`Level ${lv} · ${xp.toLocaleString()} XP<small>${500-into} XP to level ${lv+1}</small>`;
+ const st=streakOf(days);$("dStreak").innerHTML=`${st} <span>day${st===1?"":"s"}</span>`;
+ $("dStreakTip").textContent=days[dkey(new Date())]?"You've studied today. Nice.":st?"Do something today to keep it going.":"Do something today to start a streak.";
+ const cells=[],today=new Date(),start=new Date(today);start.setDate(start.getDate()-83-((today.getDay()+6)%7)+6);
+ for(let i=0;i<84;i++){const d=new Date(start);d.setDate(start.getDate()+i);const c=days[dkey(d)]||0,fut=d>today;cells.push(`<i class="${fut?"":c>=6?"l3":c>=3?"l2":c?"l1":""}${dkey(d)===dkey(today)?" today":""}" title="${dkey(d)}: ${c} actions" ${fut?'style="opacity:.25"':""}></i>`)}
+ $("dHeat").innerHTML=cells.join("");
+ const nx=S.find(s=>!done[s.id]);
+ $("dNext").innerHTML=nx?`<p class="dtip" style="margin:0">Next subtopic in the syllabus</p><p class="nextt">${nx.n} ${nx.t}</p><p class="dtip" style="margin:0 0 14px">${TN[nx.v]}. Read the key facts, try the worked examples, then mark it as done.</p><a class="dbtn" href="#${nx.id}">Start &rarr;</a>`:`<p class="nextt">Every subtopic done!</p><p class="dtip">Time for the <a href="#challenge">challenge questions</a> and full <a href="#papers">past papers</a>.</p>`;
+ $("sOverall").textContent=Math.round(nd/(S.length||1)*100)+"%";$("sSubs").textContent=`${nd} / ${S.length}`;$("sPapers").textContent=np;$("sCh").textContent=right;$("sAcc").textContent=tried?Math.round(right/tried*100)+"%":"–";$("sEx").textContent=exs.length;$("sExL").textContent=exs.length?`exams taken · best ${Math.max(...exs.map(e=>Math.round(e.s/e.t*100)))}%`:"practice exams taken";
+ const T=ORDER.map(v=>{const ss=S.filter(s=>s.v===v),d=ss.filter(s=>done[s.id]).length;return {v,d,t:ss.length,p:ss.length?d/ss.length:0}});
+ $("dMast").innerHTML=T.map(t=>`<div class="mrow"><a href="#${t.v}">${TN[t.v]}</a><div class="mbar"><i style="width:${(t.p*100).toFixed(0)}%"></i></div><small>${t.d}/${t.t}</small></div>`).join("");
+ const started=T.filter(t=>t.d>0).sort((a,b)=>b.p-a.p),notyet=T.filter(t=>t.d===0);
+ $("dTags").innerHTML=started.length?`${started.slice(0,2).map(t=>`<span class="s">Strongest: ${TN[t.v]}</span>`).join("")}${(started.length>2?[started[started.length-1]]:[]).concat(notyet.slice(0,1)).map(t=>`<span class="w">Work on: ${TN[t.v]}</span>`).join("")}`:"";
+}
+$("dNameBtn")&&$("dNameBtn").addEventListener("click",()=>{const v=$("dNameIn").value.trim();if(v){LS.set("mh-name",v);draw()}});
+$("dNameIn")&&$("dNameIn").addEventListener("keydown",e=>{if(e.key==="Enter")$("dNameBtn").click()});
+const dsh=$("dash"),hero=document.getElementById("top");
+const place=()=>{if(!dsh||!hero)return;const ret=LS.get("mh-name","")||Object.keys(LS.get("mh-days",{})).length;if(ret){if(dsh.nextElementSibling!==hero)hero.before(dsh)}else if(hero.nextElementSibling!==dsh)hero.after(dsh)};
+try{history.scrollRestoration="manual"}catch(e){}
+place();draw();
+if(!location.hash||location.hash==="#home")requestAnimationFrame(()=>window.scrollTo({top:0,behavior:"instant"}));
+window.addEventListener("hashchange",()=>{const h=location.hash.slice(1)||"home";if(h==="home"||h==="dash"){place();draw()}});
+window.addEventListener("storage",draw);
+}
 
 const views=[...document.querySelectorAll("main[data-view]")];
 const owner=id=>{const el=document.getElementById(id);return el?el.closest("main[data-view]"):null};
@@ -1062,10 +1983,10 @@ route();
 </style>
 <script>
 {
-const KEY="mh-subs",TOTAL=71;
+const KEY="mh-subs",TOTAL=67;
 let done={};try{done=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}};
-const VIEWS=["number-1","number-2","algebra","coordinate-geometry","trigonometry"];
+const VIEWS=["number-1","number-2","algebra","coordinate-geometry","geometry","mensuration","trigonometry","probability","transformations","statistics"];
 const subsOf=v=>[...document.querySelectorAll(`main[data-view="${v}"] section.sub`)];
 const bar=(cls,label,d,t)=>`<div class="sp ${cls}"><div class="sp-row"><span>${label}</span><small>${d} of ${t} subtopics · ${t?Math.round(d/t*100):0}%</small></div><div class="sp-bar"><i style="width:${t?d/t*100:0}%"></i></div></div>`;
 VIEWS.forEach(v=>{
@@ -1095,7 +2016,7 @@ update();
 {
 const b=document.getElementById("themeBtn"),R=document.documentElement;
 const cur=()=>R.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
-const paint=()=>{const d=cur()==="dark";b.innerHTML=d?"&#9728;&#65039; Light mode":"&#127769; Dark mode";b.title=d?"Switch to light mode":"Switch to dark mode"};
+const paint=()=>{const d=cur()==="dark";b.innerHTML=d?"&#9728;&#65039;":"&#127769;";b.title=d?"Switch to light mode":"Switch to dark mode"};
 b.addEventListener("click",()=>{const n=cur()==="dark"?"light":"dark";R.dataset.theme=n;try{localStorage.setItem("mh-theme",n)}catch(e){}paint()});
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change",paint);
 paint();
@@ -1110,7 +2031,7 @@ paint();
  let owner=false,myId=null;
  try{owner=(await user?.isOwner())??false}catch(e){}
  try{myId=await user?.id?.()}catch(e){}
- const NAMES={home:"Home",topics:"Topics",trigonometry:"Trigonometry","number-1":"Number 1","number-2":"Number 2",algebra:"Algebra","coordinate-geometry":"Coordinate geometry",help:"Book help",papers:"Past papers"};
+ const NAMES={home:"Home",topics:"Topics",trigonometry:"Trigonometry","number-1":"Number 1","number-2":"Number 2",algebra:"Algebra","coordinate-geometry":"Coordinate geometry",geometry:"Geometry",mensuration:"Mensuration",probability:"Probability",transformations:"Transformations and vectors",statistics:"Statistics",formulas:"Formulas",challenge:"Challenge",exam:"Exam simulator",help:"Book help",papers:"Past papers"};
  const curView=()=>{const m=[...document.querySelectorAll("main[data-view]")].find(x=>!x.hidden);return m?m.dataset.view:"home"};
  const send=()=>{try{room.presence({uid:myId||null,view:curView()})}catch(e){}};
  window.addEventListener("hashchange",()=>setTimeout(send,50));send();
@@ -1153,5 +2074,163 @@ paint();
  },()=>{});
 })();
 </script>
+<script>
+(()=>{const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const h=document.querySelector(".hero h1");if(h&&!RM){h.innerHTML=h.textContent.trim().split(/\s+/).map((w,i)=>`<span class="w" style="--i:${i}">${w}</span>`).join(" ")}
+if(RM)return;
+const sel=".tgrid .topic,#dash .dcard,#dash .dstat,#dash .dhead,.pinfo>div,main[data-view=home] .band h2";
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);if(e.target.classList.contains("dstat"))count(e.target.querySelector("b"))}}),{threshold:.15});
+const prep=()=>{const groups=new Map();document.querySelectorAll(sel).forEach(el=>{if(el.dataset.rv)return;el.dataset.rv=1;const p=el.parentElement;const n=(groups.get(p)||0);groups.set(p,n+1);el.style.setProperty("--rd",n%8);el.classList.add("rv");io.observe(el)})};
+const count=b=>{if(!b)return;const t=b.textContent,m=t.match(/^(\d+)(.*)$/);if(!m||+m[1]===0)return;const end=+m[1],rest=m[2],t0=performance.now(),dur=900;const step=n=>{const k=Math.min(1,(n-t0)/dur),v=Math.round(end*(1-Math.pow(1-k,3)));b.textContent=v+rest;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+const ring=()=>{const r=document.getElementById("dRing");if(!r)return;const tgt=r.getAttribute("stroke-dashoffset");r.style.transition="none";r.setAttribute("stroke-dashoffset","326.7");r.getBoundingClientRect();r.style.transition="";requestAnimationFrame(()=>r.setAttribute("stroke-dashoffset",tgt))};
+prep();setTimeout(ring,300);
+addEventListener("hashchange",()=>{const v=location.hash.slice(1);if(!v||v==="home"||v==="dash"||v==="topics"){prep();setTimeout(ring,150)}});
+})();
+</script>
+<style id="lively">
+:root{--bg:light-dark(#fdfcff,#15112b);--ink:light-dark(#1b1640,#f4f1ff);--soft:light-dark(#5f5a80,#bcb4e2);--grid:light-dark(#eeeaff,#231c44);--blue:light-dark(#5b3df5,#a593ff);--red:light-dark(#f2295f,#ff7aa2);--card:light-dark(#f6f3ff,#1f1940);--line:light-dark(#e3ddfc,#372e63);--teal:light-dark(#0fb5a7,#3fe0d0);--orange:light-dark(#ff8a1f,#ffb066);--yellow:light-dark(#f5b400,#ffd75e);--green:light-dark(#18a957,#4ade80);--sky:light-dark(#0ea5e9,#67d3ff);--grad:linear-gradient(135deg,#5b3df5 0%,#b43cf0 55%,#f2295f 100%)}
+.logo b{background:var(--grad);box-shadow:0 4px 12px rgb(91 61 245 / .35)}
+nav a.l{text-decoration:none;color:var(--ink);font-weight:600;padding:6px 10px;border-radius:999px;transition:background .15s,color .15s}
+nav a.l:hover{background:color-mix(in srgb,var(--blue) 14%,transparent);color:var(--blue)}
+nav{border-bottom:0;box-shadow:0 1px 0 var(--line),0 6px 20px rgb(91 61 245 / .06)}
+nav::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:3px;background:var(--grad)}
+.hero{border-left:0;background-color:var(--bg);background-image:radial-gradient(circle at 85% 20%,color-mix(in srgb,#f2295f 22%,transparent) 0,transparent 38%),radial-gradient(circle at 10% 90%,color-mix(in srgb,#0fb5a7 22%,transparent) 0,transparent 40%),radial-gradient(circle at 55% 55%,color-mix(in srgb,#5b3df5 16%,transparent) 0,transparent 45%),linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:auto,auto,auto,28px 28px,28px 28px}
+.hero h1{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .facts span{padding:6px 12px;border-radius:999px;font-weight:700;background:color-mix(in srgb,var(--teal) 16%,var(--bg));color:var(--teal)}
+.hero .facts span:nth-child(2){background:color-mix(in srgb,var(--orange) 16%,var(--bg));color:var(--orange)}
+.hero .facts span:nth-child(3){background:color-mix(in srgb,var(--red) 14%,var(--bg));color:var(--red)}
+.hero-img img{transform:rotate(-2deg);transition:transform .3s}
+.hero-img img:hover{transform:rotate(0) scale(1.02)}
+.btn{border-radius:12px;transition:transform .15s,box-shadow .15s}
+.btn.p{background:var(--grad);border-color:transparent;box-shadow:0 6px 18px rgb(91 61 245 / .3)}
+.btn:hover{transform:translateY(-2px)}
+.thead{border-left:0!important;background-image:radial-gradient(circle at 90% 10%,color-mix(in srgb,#f2295f 18%,transparent) 0,transparent 35%),radial-gradient(circle at 0% 100%,color-mix(in srgb,#0fb5a7 18%,transparent) 0,transparent 40%),linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px)!important;background-size:auto,auto,28px 28px,28px 28px!important}
+.thead h1{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.topic,.dcard,.dstat,.excard,.fcard,a.vid,.ex,.tp{transition:transform .18s,box-shadow .18s,border-color .18s}
+.topic:hover,.dcard:hover,.dstat:hover,.excard:hover,.fcard:hover,a.vid:hover,.tp:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgb(91 61 245 / .14)}
+.tgrid .topic{border-top:5px solid var(--c,var(--blue));background:linear-gradient(180deg,color-mix(in srgb,var(--c,var(--blue)) 9%,var(--card)) 0,var(--card) 60%)}
+.tgrid .topic h3 i{color:var(--c,var(--red))}
+.tgrid .topic .tag.ok{background:var(--c,var(--blue))}
+.tgrid .topic:nth-child(10n+1){--c:#5b3df5}.tgrid .topic:nth-child(10n+2){--c:#7c3aed}.tgrid .topic:nth-child(10n+3){--c:#f2295f}.tgrid .topic:nth-child(10n+4){--c:#0ea5e9}.tgrid .topic:nth-child(10n+5){--c:#ff8a1f}.tgrid .topic:nth-child(10n+6){--c:#0fb5a7}.tgrid .topic:nth-child(10n+7){--c:#e11d8f}.tgrid .topic:nth-child(10n+8){--c:#18a957}.tgrid .topic:nth-child(10n+9){--c:#d97706}.tgrid .topic:nth-child(10n+10){--c:#2563eb}
+.dstat:nth-child(1){border-top:4px solid var(--blue)}.dstat:nth-child(2){border-top:4px solid var(--teal)}.dstat:nth-child(3){border-top:4px solid var(--orange)}.dstat:nth-child(4){border-top:4px solid var(--red)}.dstat:nth-child(5){border-top:4px solid var(--green)}.dstat:nth-child(6){border-top:4px solid var(--sky)}
+.dstat:nth-child(1) b{color:var(--blue)}.dstat:nth-child(2) b{color:var(--teal)}.dstat:nth-child(3) b{color:var(--orange)}.dstat:nth-child(4) b{color:var(--red)}.dstat:nth-child(5) b{color:var(--green)}.dstat:nth-child(6) b{color:var(--sky)}
+#dash{background:linear-gradient(180deg,color-mix(in srgb,#5b3df5 7%,var(--card)),var(--card))}
+.dhead h2 em{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mbar i{background:var(--grad)}
+.dbtn,.dname button{background:var(--grad)!important;box-shadow:0 6px 16px rgb(91 61 245 / .3)}
+.streakn{color:var(--orange)}
+.tick.on{border-color:var(--green);background:var(--green)}
+.tick.on::before{box-shadow:inset 0 0 0 3px var(--green)}
+.sp-bar i,#bar{background:var(--grad)!important}
+.exbtns button.p,.exbar button.p,.chlinks a.big{background:var(--grad);border-color:transparent}
+.qbadge{background:var(--grad)}
+.smap a{transition:background .15s}
+.smap a:hover{background:color-mix(in srgb,var(--blue) 10%,var(--bg))}
+.wide{border-left-color:var(--teal)}
+nav .wrap{gap:6px 4px!important}
+.logo{margin-right:auto!important}
+.theme{margin-left:8px}
+.ex .ctrl button.p,.ex button.p{background:var(--grad);border-color:transparent;color:#fff}
+.ex{border-left-color:var(--red)}
+
+/* iPad-style notes on the formulas page */
+main[data-view=formulas] .fsgrid{gap:26px 22px;margin-top:22px}
+main[data-view=formulas] .fcard{position:relative;border:0;border-left:3px solid #ef8f8f;border-radius:6px 16px 6px 6px;padding:24px 20px 16px 26px;background:#fff9c4 repeating-linear-gradient(transparent 0 27px,#c9d8ef 27px 28px);color:#1f2a44;font-family:"Segoe Print","Bradley Hand","Chalkboard SE","Comic Sans MS",cursive;font-size:15.5px;line-height:28px;box-shadow:0 8px 18px rgb(0 0 0 / .18);transform:rotate(-.6deg)}
+main[data-view=formulas] .fcard:nth-child(4n+2){transform:rotate(.5deg);background-color:#ffe4ec}
+main[data-view=formulas] .fcard:nth-child(4n+3){transform:rotate(-.3deg);background-color:#e3f2ff}
+main[data-view=formulas] .fcard:nth-child(4n+4){transform:rotate(.7deg);background-color:#e5f8e9}
+main[data-view=formulas] .fcard:hover{transform:rotate(0) translateY(-3px);box-shadow:0 14px 28px rgb(0 0 0 / .22)}
+main[data-view=formulas] .fcard::before{content:"";position:absolute;top:-8px;left:50%;width:16px;height:16px;border-radius:50%;background:#e5484d;box-shadow:0 2px 4px rgb(0 0 0 / .35)}
+main[data-view=formulas] .fcard:nth-child(4n+2)::before{background:#5b3df5}
+main[data-view=formulas] .fcard:nth-child(4n+3)::before{background:#0fb5a7}
+main[data-view=formulas] .fcard:nth-child(4n+4)::before{background:#ff8a1f}
+main[data-view=formulas] .fcard h3{color:#c0262d;font-family:inherit;font-size:19px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;margin-bottom:6px}
+main[data-view=formulas] .fcard li{margin:2px 0;line-height:28px}
+main[data-view=formulas] .fcard b{color:#c0262d}
+main[data-view=formulas] .fm{font-family:inherit;font-weight:700;color:#1f2a44;background:linear-gradient(transparent 50%,#ffe066 50%);padding:0 3px;border-radius:2px}
+main[data-view=formulas] li.fm{background:none;padding:0}
+main[data-view=formulas] li.fm::marker{color:#1f2a44}
+main[data-view=formulas] li.fm>*:not(.fx),main[data-view=formulas] li.fm{text-decoration:none}
+main[data-view=formulas] .fx{background:#ffe066;border-radius:3px;padding:1px 5px;margin:0 4px;line-height:1.3;font-weight:700}
+main[data-view=formulas] .fx>span:first-child{border-bottom:2px solid #1f2a44}
+main[data-view=formulas] .fnote{background:rgb(255 255 255 / .55)!important;color:#1f4fa3!important;border:2px dashed #1f4fa3;border-left:2px dashed #1f4fa3;border-radius:8px}
+main[data-view=formulas] .fnote>b:first-child{color:#1f4fa3}
+main[data-view=formulas] .fwarn{background:rgb(255 255 255 / .55);color:#1f2a44;border:2px dashed #c0262d;border-radius:8px}
+main[data-view=formulas] .fwarn>b:first-child::before{content:"⚠ "}
+main[data-view=formulas] .ctable{font-family:inherit}
+main[data-view=formulas] .ctable td,main[data-view=formulas] .ctable th{border-color:#9fb3d6;background:rgb(255 255 255 / .4)}
+main[data-view=formulas] .fcard sup{line-height:0}
+@media print{main[data-view=formulas] .fcard{transform:none!important;box-shadow:none}}
+/* iPad-style notes for every Key facts box */
+.key{position:relative;margin-top:22px!important;border:0!important;border-left:3px solid #ef8f8f!important;border-radius:6px 16px 6px 6px!important;padding:22px 20px 14px 26px!important;background:#fff9c4 repeating-linear-gradient(transparent 0 27px,#c9d8ef 27px 28px)!important;color:#1f2a44;font-family:"Segoe Print","Bradley Hand","Chalkboard SE","Comic Sans MS",cursive;font-size:15.5px;line-height:28px;box-shadow:0 8px 18px rgb(0 0 0 / .18);transform:rotate(-.5deg);transition:transform .18s,box-shadow .18s}
+.key:hover{transform:rotate(0) translateY(-2px);box-shadow:0 12px 24px rgb(0 0 0 / .22)}
+.key::before{content:"";position:absolute;top:-8px;left:50%;width:16px;height:16px;border-radius:50%;background:#e5484d;box-shadow:0 2px 4px rgb(0 0 0 / .35)}
+.sub:nth-of-type(4n+2) .key{background-color:#ffe4ec!important;transform:rotate(.5deg)}
+.sub:nth-of-type(4n+3) .key{background-color:#e3f2ff!important;transform:rotate(-.3deg)}
+.sub:nth-of-type(4n+4) .key{background-color:#e5f8e9!important;transform:rotate(.6deg)}
+.sub:nth-of-type(4n+2) .key::before{background:#5b3df5}.sub:nth-of-type(4n+3) .key::before{background:#0fb5a7}.sub:nth-of-type(4n+4) .key::before{background:#ff8a1f}
+.key>b:first-child{display:block;color:#c0262d;font-size:19px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;margin-bottom:6px!important}
+.key p{margin:2px 0!important;line-height:28px}
+.key b,.key strong{color:#c0262d}
+.key p b,.key li b,.key p strong,.key li strong,.key td b{display:inline!important;margin:0!important}
+.key p>b:only-child{text-decoration:underline;text-decoration-thickness:2px}
+.key ul,.key ol{margin:2px 0;padding-left:20px}
+.key li{margin:2px 0;line-height:28px}
+.key .f{font-family:inherit!important;font-size:16px!important;font-weight:700;color:#1f2a44!important;display:inline;background:linear-gradient(transparent 50%,#ffe066 50%);padding:0 4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.key p.f{display:table;margin:6px 0!important}
+.key .frac{background:#ffe066}
+.key u{text-decoration-color:#c0262d;text-decoration-thickness:2px}
+.key .inote{transform:none;box-shadow:0 4px 10px rgb(0 0 0 / .12);margin-top:14px}
+.key .inote b{text-decoration:none}
+.key a{color:#1f4fa3}
+.key table td,.key table th{border-color:#9fb3d6}
+@media print{.key{transform:none!important;box-shadow:none}}
+/* ---------- opening animations ---------- */
+.hero{position:relative;overflow:hidden}
+.hero>.wrap{position:relative;z-index:1}
+.floaters{position:absolute;inset:0;pointer-events:none;z-index:0}
+.floaters span{position:absolute;left:var(--x);bottom:-40px;font:800 calc(22px*var(--s)) "Cambria Math",Georgia,serif;color:var(--blue);opacity:0;animation:floatUp var(--d) linear var(--dl) infinite;white-space:nowrap}
+.floaters span:nth-child(3n){color:var(--red)}.floaters span:nth-child(3n+1){color:var(--teal)}
+@keyframes floatUp{0%{transform:translateY(0) rotate(-10deg);opacity:0}10%{opacity:.28}85%{opacity:.22}100%{transform:translateY(-720px) rotate(14deg);opacity:0}}
+.hero h1{background-size:200% auto!important;animation:shimmer 6s linear infinite}
+@keyframes shimmer{to{background-position:200% center}}
+.hero h1 .w{display:inline-block;opacity:0;transform:translateY(24px) scale(.96);animation:wordIn .7s cubic-bezier(.2,.9,.25,1.2) forwards;animation-delay:calc(var(--i)*90ms + 100ms);background:inherit;-webkit-background-clip:text;background-clip:text}
+@keyframes wordIn{to{opacity:1;transform:none}}
+.hero .wrap>div:first-child>p,.hero .cta,.hero .facts{opacity:0;animation:fadeUp .8s ease forwards}
+.hero .wrap>div:first-child>p{animation-delay:.75s}.hero .cta{animation-delay:.95s}.hero .facts{animation-delay:1.15s}
+.hero .facts span{display:inline-block;opacity:0;animation:pop .5s cubic-bezier(.2,.9,.3,1.5) forwards}
+.hero .facts span:nth-child(1){animation-delay:1.25s}.hero .facts span:nth-child(2){animation-delay:1.4s}.hero .facts span:nth-child(3){animation-delay:1.55s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.6)}100%{opacity:1;transform:scale(1)}}
+.hero-img{opacity:0;animation:imgIn 1s cubic-bezier(.2,.9,.3,1.3) .5s forwards}
+.hero-img img{animation:bob 5s ease-in-out 1.6s infinite}
+@keyframes imgIn{from{opacity:0;transform:translateY(30px) rotate(-12deg) scale(.8)}to{opacity:1;transform:none}}
+@keyframes bob{0%,100%{transform:rotate(-2deg) translateY(0)}50%{transform:rotate(1deg) translateY(-8px)}}
+.btn.p{background-size:200% auto!important;transition:background-position .5s,transform .15s,box-shadow .15s}
+.btn.p:hover{background-position:right center!important;box-shadow:0 10px 24px rgb(242 41 95 / .3)}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.9,.3,1.1);transition-delay:calc(var(--rd,0)*70ms)}
+.rv.in{opacity:1;transform:none}
+#dRing{transition:stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1)}
+@media (prefers-reduced-motion:reduce){.floaters{display:none}.hero h1,.hero h1 .w,.hero .wrap>div:first-child>p,.hero .cta,.hero .facts,.hero .facts span,.hero-img,.hero-img img{animation:none!important;opacity:1!important;transform:none!important}.rv{opacity:1;transform:none;transition:none}#dRing{transition:none}}
+
+
+main[data-view=formulas] .fsgrid{align-items:start}
+main[data-view=formulas] .ctable th{color:#c0262d}
+main[data-view=formulas] .fm:has(.fx){background:none}
+nav .wrap{flex-wrap:nowrap!important}
+nav .links{display:flex;gap:2px;align-items:center;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+nav .links::-webkit-scrollbar{display:none}
+nav a.l{white-space:nowrap;padding:6px 9px!important;font-size:17px!important;font-weight:800!important;letter-spacing:-.01em}
+nav a.l{flex:none}
+.logo{flex:none;white-space:nowrap}
+nav .links{min-width:0;flex:1 1 auto;justify-content:flex-end}
+nav .links{padding-left:18px}
+@media(max-width:1240px){nav .links{padding-left:0}}
+@media(max-width:420px){.logo{font-size:15px!important;gap:6px!important}.logo b{width:26px!important;height:26px!important}.online{padding:0 8px!important;gap:5px!important}}
+.online{margin-left:6px!important;white-space:nowrap}
+.theme{width:40px;height:40px;padding:0!important;justify-content:center;font-size:18px;flex:none;margin-left:6px!important}
+.online i{flex:none}
+@media(max-width:1240px){nav .wrap{flex-wrap:wrap!important;row-gap:8px!important}.logo{font-size:17px}nav .links{justify-content:flex-start}.online{font-size:13px!important;padding:0 10px!important;min-height:34px!important}.theme{width:36px;height:36px}nav .links{order:5;flex-basis:100%;margin-left:0;padding-bottom:2px}.logo{margin-right:auto}.online{margin-left:auto!important}}
+</style>
 </body>
 </html>
