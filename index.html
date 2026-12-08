@@ -66,6 +66,7 @@ nav a.l:hover{color:var(--blue)}
   <a class="l" href="#exam">Exams</a>
   <a class="l" href="#papers">Past papers</a>
   <a class="l" href="#help">Book help</a>
+  <a class="l" href="#about">About</a>
   </div>
   <span class="online" id="online" hidden aria-live="polite"><i></i><span id="onlineN">1</span> online now</span>
   <button class="theme" id="themeBtn" type="button" aria-label="Switch between light and dark mode"></button>
@@ -357,8 +358,8 @@ a.vs:hover{border-color:var(--blue)}
 <header class="thead band"><div class="wrap">
   <a class="back" href="#topics">&larr; All topics</a>
   <h1>Formulas and key facts</h1>
-  <p class="muted" style="margin:0;max-width:46em">Everything to learn for 0580 on one page: formulas, rules, the names of every circle theorem, and the mistakes that lose the most marks. Read it the night before, or print it.</p>
-  <div class="ftop"><a href="#f-number">Number</a><a href="#f-algebra">Algebra</a><a href="#f-coord">Coordinate geometry</a><a href="#f-geometry">Geometry</a><a href="#f-mens">Mensuration</a><a href="#f-trig">Trigonometry</a><a href="#f-vectors">Transformations and vectors</a><a href="#f-prob">Probability</a><a href="#f-stats">Statistics</a><button class="fprint" type="button" onclick="window.print()">Print or save as PDF</button></div>
+  <p class="muted" style="margin:0;max-width:46em">Everything to learn for 0580 on one page: formulas, rules, the names of every circle theorem, and the mistakes that lose the most marks. Read it the night before.</p>
+  <div class="ftop"><a href="#f-number">Number</a><a href="#f-algebra">Algebra</a><a href="#f-coord">Coordinate geometry</a><a href="#f-geometry">Geometry</a><a href="#f-mens">Mensuration</a><a href="#f-trig">Trigonometry</a><a href="#f-vectors">Transformations and vectors</a><a href="#f-prob">Probability</a><a href="#f-stats">Statistics</a></div>
 </div></header>
 
 <section class="band" id="f-number"><div class="wrap"><h2>Number</h2><div class="fsgrid">
@@ -638,6 +639,46 @@ a.vs:hover{border-color:var(--blue)}
  </div>
 </div></section>
 <section class="band"><div class="wrap"><h2>Your exam history</h2><div class="scroll" id="exHist"></div></div></section>
+</main>
+<main data-view="about" hidden><style>
+.abwrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:820px){.abwrap{grid-template-columns:1fr}}
+.abtext p{font-size:17.5px;line-height:1.7;margin:0 0 16px;max-width:62ch}
+.abquote{margin:22px 0;padding:18px 20px;border-radius:14px;background:color-mix(in srgb,var(--blue) 8%,var(--card));border-left:5px solid var(--red);font-size:20px;font-weight:700;line-height:1.45}
+.abquote small{display:block;margin-top:6px;font-size:14px;font-weight:600;color:var(--soft)}
+.abaim{display:grid;gap:12px}
+.abaim>div{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.abaim b{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:12px;color:#fff;font-size:18px;background:var(--grad)}
+.abaim>div:nth-child(2) b{background:linear-gradient(135deg,#0fb5a7,#0ea5e9)}
+.abaim>div:nth-child(3) b{background:linear-gradient(135deg,#ff8a1f,#f2295f)}
+.abaim h3{margin:0 0 2px;font-size:17px}.abaim p{margin:0;color:var(--soft);font-size:15px}
+.thanks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:22px;margin-top:20px}
+.tcard{position:relative;padding:24px 22px 18px 26px;border-radius:6px 16px 6px 6px;border-left:3px solid #ef8f8f;background:#fff9c4 repeating-linear-gradient(transparent 0 27px,#c9d8ef 27px 28px);color:#1f2a44;font-family:"Segoe Print","Bradley Hand","Chalkboard SE","Comic Sans MS",cursive;line-height:28px;box-shadow:0 8px 18px rgb(0 0 0 / .18);transform:rotate(-.8deg)}
+.tcard:nth-child(2){background-color:#e3f2ff;transform:rotate(.7deg)}
+.tcard::before{content:"";position:absolute;top:-8px;left:50%;width:16px;height:16px;border-radius:50%;background:#e5484d;box-shadow:0 2px 4px rgb(0 0 0 / .35)}
+.tcard:nth-child(2)::before{background:#0fb5a7}
+.tcard h3{margin:0 0 4px;font-size:24px;color:#c0262d;font-family:inherit}
+.tcard .roles{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.tcard .roles span{font:700 13px/1 Inter,system-ui,sans-serif;padding:6px 10px;border-radius:99px;background:#1f2a44;color:#fff}
+.tcard p{margin:0}
+</style>
+<header class="thead band"><div class="wrap">
+  <a class="back" href="#home">&larr; Home</a>
+  <h1>About</h1>
+  
+</div></header>
+<section class="band"><div class="wrap abtext">
+  <p>Hi, I'm Desola. I love maths, and I made this site to help people get better at it and pass their IGCSEs.</p>
+  <p>Everything you need is here: notes, videos, past papers and practice. Good luck!</p>
+  <a class="btn p" href="#topics">Start revising</a>
+</div></section>
+<section class="band" style="background:var(--card)"><div class="wrap">
+ <h2>Thank you</h2>
+  <div class="thanks">
+  <div class="tcard"><h3>Royce</h3><div class="roles"><span>Tester</span><span>Ideas</span></div><p>Thanks for testing the app and giving me solid ideas.</p></div>
+  <div class="tcard"><h3>Iretomiwa</h3><div class="roles"><span>Tester</span></div><p>Thanks for helping me test the app.</p></div>
+ </div>
+</div></section>
 </main>
 <main data-view="challenge" hidden><style>
 .chgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:18px;margin-top:14px}
@@ -2031,7 +2072,7 @@ paint();
  let owner=false,myId=null;
  try{owner=(await user?.isOwner())??false}catch(e){}
  try{myId=await user?.id?.()}catch(e){}
- const NAMES={home:"Home",topics:"Topics",trigonometry:"Trigonometry","number-1":"Number 1","number-2":"Number 2",algebra:"Algebra","coordinate-geometry":"Coordinate geometry",geometry:"Geometry",mensuration:"Mensuration",probability:"Probability",transformations:"Transformations and vectors",statistics:"Statistics",formulas:"Formulas",challenge:"Challenge",exam:"Exam simulator",help:"Book help",papers:"Past papers"};
+ const NAMES={home:"Home",topics:"Topics",trigonometry:"Trigonometry","number-1":"Number 1","number-2":"Number 2",algebra:"Algebra","coordinate-geometry":"Coordinate geometry",geometry:"Geometry",mensuration:"Mensuration",probability:"Probability",transformations:"Transformations and vectors",statistics:"Statistics",formulas:"Formulas",about:"About",challenge:"Challenge",exam:"Exam simulator",help:"Book help",papers:"Past papers"};
  const curView=()=>{const m=[...document.querySelectorAll("main[data-view]")].find(x=>!x.hidden);return m?m.dataset.view:"home"};
  const send=()=>{try{room.presence({uid:myId||null,view:curView()})}catch(e){}};
  window.addEventListener("hashchange",()=>setTimeout(send,50));send();
@@ -2222,20 +2263,34 @@ a.vid .thumb{overflow:hidden;background-color:#111}
 a.vid .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .3s}
 a.vid:hover .thumb img{transform:scale(1.05)}
 a.vid .thumb span{position:relative;z-index:1;width:48px;height:48px;background:rgb(242 41 95 / .9)!important;box-shadow:0 4px 14px rgb(0 0 0 / .35)}
+
+.fpmsg{flex-basis:100%;font-size:14px;color:var(--soft)}
+@media print{
+ @page{margin:12mm}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body{background:#fff!important}
+ nav,footer,.ftop,.fprint,.fpmsg,.back,.floaters{display:none!important}
+ main[data-view=formulas] .thead{background:none!important;padding:0 0 8px!important}
+ main[data-view=formulas] .band{padding:6px 0!important;background:none!important}
+ main[data-view=formulas] .fsgrid{grid-template-columns:1fr 1fr!important;gap:14px!important}
+ main[data-view=formulas] .fcard{transform:none!important;box-shadow:none!important;break-inside:avoid;page-break-inside:avoid;border:1px solid #ddd!important;border-left:3px solid #ef8f8f!important}
+ main[data-view=formulas] h2{break-after:avoid;margin:10px 0 0}
+ main[data-view=formulas] .fcard::before{display:none}
+}
 nav .wrap{flex-wrap:nowrap!important}
 nav .links{display:flex;gap:2px;align-items:center;margin-left:auto;overflow-x:auto;scrollbar-width:none}
 nav .links::-webkit-scrollbar{display:none}
-nav a.l{white-space:nowrap;padding:6px 9px!important;font-size:17px!important;font-weight:800!important;letter-spacing:-.01em}
+nav a.l{white-space:nowrap;padding:6px 8px!important;font-size:16.5px!important;font-weight:800!important;letter-spacing:-.01em}
 nav a.l{flex:none}
 .logo{flex:none;white-space:nowrap}
 nav .links{min-width:0;flex:1 1 auto;justify-content:flex-end}
 nav .links{padding-left:18px}
-@media(max-width:1240px){nav .links{padding-left:0}}
+@media(max-width:2000px){nav .links{padding-left:0}}
 @media(max-width:420px){.logo{font-size:15px!important;gap:6px!important}.logo b{width:26px!important;height:26px!important}.online{padding:0 8px!important;gap:5px!important}}
 .online{margin-left:6px!important;white-space:nowrap}
 .theme{width:40px;height:40px;padding:0!important;justify-content:center;font-size:18px;flex:none;margin-left:6px!important}
 .online i{flex:none}
-@media(max-width:1240px){nav .wrap{flex-wrap:wrap!important;row-gap:8px!important}.logo{font-size:17px}nav .links{justify-content:flex-start}.online{font-size:13px!important;padding:0 10px!important;min-height:34px!important}.theme{width:36px;height:36px}nav .links{order:5;flex-basis:100%;margin-left:0;padding-bottom:2px}.logo{margin-right:auto}.online{margin-left:auto!important}}
+@media(max-width:2000px){nav .wrap{flex-wrap:wrap!important;row-gap:8px!important}.logo{font-size:17px}nav .links{justify-content:flex-start}.online{font-size:13px!important;padding:0 10px!important;min-height:34px!important}.theme{width:36px;height:36px}nav .links{order:5;flex-basis:100%;margin-left:0;padding-bottom:2px}.logo{margin-right:auto}.online{margin-left:auto!important}}
 </style>
 </body>
 </html>
