@@ -1238,7 +1238,7 @@ const START=[{y:"csAOTDu36t0",t:"All the trigonometry equations you need to know
 const vidsFor=u=>VIDS.filter(v=>v.on[u.id]);
 const covered=u=>new Set(vidsFor(u).flatMap(v=>v.on[u.id]));
 const covText=(u,v)=>v.on[u.id].length>=u.cov.length?`all of ${u.n}`:v.on[u.id].map(i=>strip(u.cov[i])).join(", ");
-const vcard=(u,v)=>`<a class="vid" href="https://www.youtube.com/watch?v=${v.y}" target="_blank" rel="noopener"><div class="thumb"><span></span></div><div class="t"><b>${v.t}</b><small>${u.n} · ${v.c} · watch on YouTube</small>${v.c==="Mathlete by Saad"?`<small class="pdf">Free PDF notes: link in the video description</small>`:""}${v.f?`<small class="chk">Found by search: not yet checked</small>`:""}</div></a>`;
+const vcard=(u,v)=>`<a class="vid" href="https://www.youtube.com/watch?v=${v.y}" target="_blank" rel="noopener"><div class="thumb"><img src="https://i.ytimg.com/vi/${v.y}/mqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span></span></div><div class="t"><b>${v.t}</b><small>${u.n} · ${v.c} · watch on YouTube</small>${v.c==="Mathlete by Saad"?`<small class="pdf">Free PDF notes: link in the video description</small>`:""}${v.f?`<small class="chk">Found by search: not yet checked</small>`:""}</div></a>`;
 const vempty=(u,c)=>`<div class="vid empty"><div class="thumb"><span></span></div><div class="t"><b>${strip(c)}</b><small>${u.n} · ${u.tier} · video coming soon</small></div></div>`;
 const wideSet=subs=>new Set(VIDS.filter(v=>{const on=subs.filter(u=>v.on[u.id]);return on.length>=3||(on.length>=2&&on.every(u=>v.on[u.id].length>=u.cov.length))||(subs.length===1&&on.length===1&&v.on[on[0].id].length>=on[0].cov.length)}).map(v=>v.y));
 const homeMap=(subs,W)=>{const H={};VIDS.forEach(v=>{if(W.has(v.y))return;const on=subs.filter(u=>v.on[u.id]);if(on.length<2)return;if(v.h){const f=on.find(u=>u.id===v.h);if(f){H[v.y]=f;return}}let best=on[0],bf=-1;on.forEach(u=>{const f=v.on[u.id].length/u.cov.length;if(f>bf){bf=f;best=u}});H[v.y]=best});return H};
@@ -1255,7 +1255,7 @@ const vblock=(u,W=new Set(),href="",H={})=>{const all=vidsFor(u),own=all.filter(
  AG.forEach(g=>{h+=`<p class="vnote">${g.ix.map(i=>strip(u.cov[i])).join(", ")}: see ${g.vs.map(v=>`<a href="#${g.hs.id}">${v.t} (${v.c})</a>`).join(" and ")} in ${g.hs.n}.</p>`});
  return h};
 const wideHTML=(subs,W,id)=>{if(!W.size)return"";const vs=VIDS.filter(v=>W.has(v.y));
- return `<section class="band wide" id="${id}"><div class="wrap"><h2>Whole-topic videos</h2><p class="muted" style="margin:0">These cover most of the topic, so they are listed once here instead of under every part. The videos under each part below are the ones for that part only.</p><div class="vgrid">${vs.map(v=>`<a class="vid" href="https://www.youtube.com/watch?v=${v.y}" target="_blank" rel="noopener"><div class="thumb"><span></span></div><div class="t"><b>${v.t}</b><small>${v.c} · watch on YouTube</small>${v.c==="Mathlete by Saad"?`<small class="pdf">Free PDF notes: link in the video description</small>`:""}${v.f?`<small class="chk">Found by search: not yet checked</small>`:""}<small class="cv">Covers: ${subs.filter(u=>v.on[u.id]).map(u=>u.n).join(", ")}</small></div></a>`).join("")}</div></div></section>`};
+ return `<section class="band wide" id="${id}"><div class="wrap"><h2>Whole-topic videos</h2><p class="muted" style="margin:0">These cover most of the topic, so they are listed once here instead of under every part. The videos under each part below are the ones for that part only.</p><div class="vgrid">${vs.map(v=>`<a class="vid" href="https://www.youtube.com/watch?v=${v.y}" target="_blank" rel="noopener"><div class="thumb"><img src="https://i.ytimg.com/vi/${v.y}/mqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span></span></div><div class="t"><b>${v.t}</b><small>${v.c} · watch on YouTube</small>${v.c==="Mathlete by Saad"?`<small class="pdf">Free PDF notes: link in the video description</small>`:""}${v.f?`<small class="chk">Found by search: not yet checked</small>`:""}<small class="cv">Covers: ${subs.filter(u=>v.on[u.id]).map(u=>u.n).join(", ")}</small></div></a>`).join("")}</div></div></section>`};
 const TOPICAL=[{u:"https://pastopic.com/cambridge/mathematics-0580/topics/trigonometry",t:"Trigonometry topical questions",c:"Pastopic · IGCSE Maths 0580"}];
 $("topical").innerHTML=TOPICAL.map(x=>`<a class="tp" href="${x.u}" target="_blank" rel="noopener"><i>&#8599;</i><span><b>${x.t}</b><small>${x.c} · opens in a new tab</small></span></a>`).join("")+`<div class="tp empty"><i>+</i><span><b>More topical sets coming</b><small>Found a good one? Tell us in class.</small></span></div>`;
 $("start").innerHTML="";[].map(v=>`<a class="start" href="https://www.youtube.com/watch?v=${v.y}" target="_blank" rel="noopener"><i></i><span><b>Overview: ${v.t}</b><small>${v.c} · ${v.d}</small></span></a>`).join("");
@@ -2217,6 +2217,11 @@ main[data-view=formulas] .fcard sup{line-height:0}
 main[data-view=formulas] .fsgrid{align-items:start}
 main[data-view=formulas] .ctable th{color:#c0262d}
 main[data-view=formulas] .fm:has(.fx){background:none}
+
+a.vid .thumb{overflow:hidden;background-color:#111}
+a.vid .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .3s}
+a.vid:hover .thumb img{transform:scale(1.05)}
+a.vid .thumb span{position:relative;z-index:1;width:48px;height:48px;background:rgb(242 41 95 / .9)!important;box-shadow:0 4px 14px rgb(0 0 0 / .35)}
 nav .wrap{flex-wrap:nowrap!important}
 nav .links{display:flex;gap:2px;align-items:center;margin-left:auto;overflow-x:auto;scrollbar-width:none}
 nav .links::-webkit-scrollbar{display:none}
