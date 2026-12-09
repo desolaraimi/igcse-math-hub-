@@ -153,10 +153,10 @@ svg text{paint-order:stroke;stroke:var(--bg);stroke-width:5px}
  </div>
  <div class="dcard" style="margin-top:16px"><h3>Topic mastery</h3><div class="mast" id="dMast"></div><div class="dtags" id="dTags"></div></div>
 </div></section>
-<header class="hero band" id="top"><div class="floaters" aria-hidden="true"><span style="--x:2%;--d:14s;--dl:-0.0s;--s:0.90">π</span><span style="--x:55%;--d:21s;--dl:-3.7s;--s:1.25">√</span><span style="--x:12%;--d:17s;--dl:-7.4s;--s:1.60">x²</span><span style="--x:65%;--d:24s;--dl:-11.1s;--s:1.95">∑</span><span style="--x:22%;--d:20s;--dl:-0.8s;--s:0.90">θ</span><span style="--x:75%;--d:16s;--dl:-4.5s;--s:1.25">÷</span><span style="--x:32%;--d:23s;--dl:-8.2s;--s:1.60">∞</span><span style="--x:85%;--d:19s;--dl:-11.9s;--s:1.95">%</span><span style="--x:42%;--d:15s;--dl:-1.6s;--s:0.90">Δ</span><span style="--x:95%;--d:22s;--dl:-5.3s;--s:1.25">½</span><span style="--x:52%;--d:18s;--dl:-9.0s;--s:1.60">≤</span><span style="--x:9%;--d:14s;--dl:-12.7s;--s:1.95">∠</span><span style="--x:62%;--d:21s;--dl:-2.4s;--s:0.90">y=mx+c</span><span style="--x:19%;--d:17s;--dl:-6.1s;--s:1.25">a²+b²</span><span style="--x:72%;--d:24s;--dl:-9.8s;--s:1.60">sin</span><span style="--x:29%;--d:20s;--dl:-13.5s;--s:1.95">3.14</span><span style="--x:82%;--d:16s;--dl:-3.2s;--s:0.90">≠</span><span style="--x:39%;--d:23s;--dl:-6.9s;--s:1.25">×</span></div><div class="wrap">
+<header class="hero band" id="top"><div class="wrap">
   <div>
     <h1>IGCSE Maths, worked out step by step</h1>
-    <p>Notes, past-paper style questions with full working, videos and a past paper tracker for Cambridge IGCSE Mathematics (0580). Made by students, for students in our school.</p>
+    <p>Notes, past-paper style questions with full working, videos and a past paper tracker for Cambridge IGCSE Mathematics (0580). Made by a student at our school.</p>
     <div class="cta"><a class="btn p" href="#trigonometry">Try a worked solution</a><a class="btn s" href="#topics">Browse topics</a></div>
     <div class="facts"><span>9 topic areas</span><span>Core and Extended</span><span>Papers 1 to 4</span></div>
   </div>
@@ -176,7 +176,7 @@ svg text{paint-order:stroke;stroke:var(--bg);stroke-width:5px}
 </style>
 <section class="band" id="topics"><div class="wrap">
   <h2>Topics</h2>
-  <p class="muted">Following the Cambridge 0580 syllabus. Tap a topic to open it. All nine topics are ready, from Number to Statistics. Revising? Every formula is on the <a href="#formulas">formulas page</a>. Want something harder? Try the <a href="#challenge">challenge questions</a>.</p>
+  <p class="muted">These follow the Cambridge 0580 syllabus. Tap one to open it. All the formulas are on the <a href="#formulas">formulas page</a>, and the hardest questions are on the <a href="#challenge">challenge page</a>.</p>
   <div class="tgrid" id="tgrid"></div>
 </div></section><style>
 #videos{background:var(--card);border-top:1px solid var(--line)}
@@ -1279,7 +1279,7 @@ const START=[{y:"csAOTDu36t0",t:"All the trigonometry equations you need to know
 const vidsFor=u=>VIDS.filter(v=>v.on[u.id]);
 const covered=u=>new Set(vidsFor(u).flatMap(v=>v.on[u.id]));
 const covText=(u,v)=>v.on[u.id].length>=u.cov.length?`all of ${u.n}`:v.on[u.id].map(i=>strip(u.cov[i])).join(", ");
-const vcard=(u,v)=>`<a class="vid" href="https://www.youtube.com/watch?v=${v.y}" target="_blank" rel="noopener"><div class="thumb"><img src="https://i.ytimg.com/vi/${v.y}/mqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span></span></div><div class="t"><b>${v.t}</b><small>${u.n} · ${v.c} · watch on YouTube</small>${v.c==="Mathlete by Saad"?`<small class="pdf">Free PDF notes: link in the video description</small>`:""}${v.f?`<small class="chk">Found by search: not yet checked</small>`:""}</div></a>`;
+const vcard=(u,v)=>`<a class="vid" href="https://www.youtube.com/watch?v=${v.y}" target="_blank" rel="noopener"><div class="thumb"><img src="https://i.ytimg.com/vi/${v.y}/mqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span></span></div><div class="t"><b>${v.t}</b><small>${u.n} · ${v.c} · watch on YouTube</small>${v.c==="Mathlete by Saad"?`<small class="pdf">Free PDF notes: link in the video description</small>`:""}${v.f?``:""}</div></a>`;
 const vempty=(u,c)=>`<div class="vid empty"><div class="thumb"><span></span></div><div class="t"><b>${strip(c)}</b><small>${u.n} · ${u.tier} · video coming soon</small></div></div>`;
 const wideSet=subs=>new Set(VIDS.filter(v=>{const on=subs.filter(u=>v.on[u.id]);return on.length>=3||(on.length>=2&&on.every(u=>v.on[u.id].length>=u.cov.length))||(subs.length===1&&on.length===1&&v.on[on[0].id].length>=on[0].cov.length)}).map(v=>v.y));
 const homeMap=(subs,W)=>{const H={};VIDS.forEach(v=>{if(W.has(v.y))return;const on=subs.filter(u=>v.on[u.id]);if(on.length<2)return;if(v.h){const f=on.find(u=>u.id===v.h);if(f){H[v.y]=f;return}}let best=on[0],bf=-1;on.forEach(u=>{const f=v.on[u.id].length/u.cov.length;if(f>bf){bf=f;best=u}});H[v.y]=best});return H};
@@ -1289,14 +1289,13 @@ const vblock=(u,W=new Set(),href="",H={})=>{const all=vidsFor(u),own=all.filter(
  const keys=[...G.keys()].sort((a,b)=>a==="all"?-1:b==="all"?1:G.get(a).ix[0]-G.get(b).ix[0]||G.get(a).ix.length-G.get(b).ix.length);
  let h=keys.map(k=>`<h4 class="vgh">${k==="all"?"All of "+u.n:G.get(k).ix.map(i=>strip(u.cov[i])).join(" · ")}</h4>`+G.get(k).vs.map(v=>vcard(u,v)).join("")).join("");
  const miss=u.cov.map((c,i)=>cv.has(i)||wv.has(i)||av.has(i)?"":vempty(u,c)).join("");
- if(miss)h+=`<h4 class="vgh">Still looking for a video</h4>`+miss;
  const rest=u.cov.map((c,i)=>!cv.has(i)&&wv.has(i)?strip(c):null).filter(Boolean);
  if(rest.length)h+=`<p class="vnote">${rest.length==u.cov.length?"All of "+u.n:rest.join(", ")} ${rest.length==1?"is":"are"} also in the <a href="${href}">whole-topic videos</a> at the top of this topic.</p>`;
  const AG=new Map();away.forEach(v=>{const k=H[v.y].id+"|"+v.on[u.id].join(",");if(!AG.has(k))AG.set(k,{hs:H[v.y],ix:v.on[u.id],vs:[]});AG.get(k).vs.push(v)});
  AG.forEach(g=>{h+=`<p class="vnote">${g.ix.map(i=>strip(u.cov[i])).join(", ")}: see ${g.vs.map(v=>`<a href="#${g.hs.id}">${v.t} (${v.c})</a>`).join(" and ")} in ${g.hs.n}.</p>`});
  return h};
 const wideHTML=(subs,W,id)=>{if(!W.size)return"";const vs=VIDS.filter(v=>W.has(v.y));
- return `<section class="band wide" id="${id}"><div class="wrap"><h2>Whole-topic videos</h2><p class="muted" style="margin:0">These cover most of the topic, so they are listed once here instead of under every part. The videos under each part below are the ones for that part only.</p><div class="vgrid">${vs.map(v=>`<a class="vid" href="https://www.youtube.com/watch?v=${v.y}" target="_blank" rel="noopener"><div class="thumb"><img src="https://i.ytimg.com/vi/${v.y}/mqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span></span></div><div class="t"><b>${v.t}</b><small>${v.c} · watch on YouTube</small>${v.c==="Mathlete by Saad"?`<small class="pdf">Free PDF notes: link in the video description</small>`:""}${v.f?`<small class="chk">Found by search: not yet checked</small>`:""}<small class="cv">Covers: ${subs.filter(u=>v.on[u.id]).map(u=>u.n).join(", ")}</small></div></a>`).join("")}</div></div></section>`};
+ return `<section class="band wide" id="${id}"><div class="wrap"><h2>Whole-topic videos</h2><p class="muted" style="margin:0">These cover most of the topic, so they are listed once here instead of under every part. The videos under each part below are the ones for that part only.</p><div class="vgrid">${vs.map(v=>`<a class="vid" href="https://www.youtube.com/watch?v=${v.y}" target="_blank" rel="noopener"><div class="thumb"><img src="https://i.ytimg.com/vi/${v.y}/mqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span></span></div><div class="t"><b>${v.t}</b><small>${v.c} · watch on YouTube</small>${v.c==="Mathlete by Saad"?`<small class="pdf">Free PDF notes: link in the video description</small>`:""}${v.f?``:""}<small class="cv">Covers: ${subs.filter(u=>v.on[u.id]).map(u=>u.n).join(", ")}</small></div></a>`).join("")}</div></div></section>`};
 const TOPICAL=[{u:"https://pastopic.com/cambridge/mathematics-0580/topics/trigonometry",t:"Trigonometry topical questions",c:"Pastopic · IGCSE Maths 0580"}];
 $("topical").innerHTML=TOPICAL.map(x=>`<a class="tp" href="${x.u}" target="_blank" rel="noopener"><i>&#8599;</i><span><b>${x.t}</b><small>${x.c} · opens in a new tab</small></span></a>`).join("")+`<div class="tp empty"><i>+</i><span><b>More topical sets coming</b><small>Found a good one? Tell us in class.</small></span></div>`;
 $("start").innerHTML="";[].map(v=>`<a class="start" href="https://www.youtube.com/watch?v=${v.y}" target="_blank" rel="noopener"><i></i><span><b>Overview: ${v.t}</b><small>${v.c} · ${v.d}</small></span></a>`).join("");
@@ -1305,7 +1304,7 @@ const TW=wideSet(subs),TH=homeMap(subs,TW);
 $("subs").innerHTML=wideHTML(subs,TW,"trig-wide")+subs.map(u=>`<section class="band sub" id="${u.id}"><div class="wrap">
  <div class="shead"><h2><i>${u.n}</i>${u.t}</h2><span class="tier ${u.x?"x":""}">${u.tier}</span></div>
  <div class="sgrid"><div><b>What you need to know</b><ul class="cov">${u.cov.map(c=>`<li>${c}</li>`).join("")}</ul><div class="key"><b>Key facts</b>${u.key}</div>
- <div class="pp">${ptLink(u.n)}<b>Past paper questions on this</b>${u.pp.length?`<ul>${u.pp.map(p=>`<li><b style="display:inline">${p.code} ${p.q}</b>: ${p.what}. ${ppLink(p.code)}</li>`).join("")}</ul>`:`<p class="muted" style="margin:0">${u.ppnote}</p>`}</div></div>
+ <div class="pp">${ptLink(u.n)}${u.pp.length?`<b>Past paper questions on this</b><ul>${u.pp.map(p=>`<li><b style="display:inline">${p.code} ${p.q}</b>: ${p.what}. ${ppLink(p.code)}</li>`).join("")}</ul>`:``}</div></div>
  <div>${u.ex.map((e,j)=>`<div class="ex" data-ex="${u.id}-${j}" data-shown="0"><span class="lab">Example ${j+1} · ${e.lab}</span><p class="qtext">${e.q}</p><ol class="steps">${e.st.map(st=>`<li class="hide">${st[0]}<span class="m">${st[1]}</span>${st[2]?`<span class="note hand">${st[2]}</span>`:""}</li>`).join("")}</ol><div class="ans hide">Answer: ${e.a}</div><div class="ctrl"><button class="p" data-a="next">Show first step</button><button data-a="all">Show all</button><button data-a="reset">Hide</button></div></div>`).join("")}</div></div>
  <div class="vids"><b>Videos for ${u.n}</b><div class="vgrid">${vblock(u,TW,"#trig-wide",TH)}</div></div>
 </div></section>`).join("");
@@ -1434,7 +1433,7 @@ function renderTopic(T){
  ${wideHTML(T.subs,W,`${T.key}-wide`)}${T.subs.map(u=>`<section class="band sub" id="${u.id}"><div class="wrap">
   <div class="shead"><h2><i>${u.n}</i>${u.t}</h2><span class="tier ${u.x?"x":""}">${u.tier}</span></div>
   <div class="sgrid"><div><b>What you need to know</b><ul class="cov">${u.cov.map(c=>`<li>${c}</li>`).join("")}</ul><div class="key"><b>Key facts</b>${u.key}</div>
-  <div class="pp">${ptLink(u.n)}<b>Past paper questions on this</b><p class="muted" style="margin:0">${u.ppnote}</p></div></div>
+  <div class="pp">${ptLink(u.n)}</div></div>
   <div>${u.ex.map((e,j)=>exHTML(u,e,j)).join("")}</div></div>
   <div class="vids"><b>Videos for ${u.n}</b><div class="vgrid">${vblock(u,W,`#${T.key}-wide`,H)}</div></div>
  </div></section>`).join("")}
@@ -2291,6 +2290,16 @@ nav .links{padding-left:18px}
 .theme{width:40px;height:40px;padding:0!important;justify-content:center;font-size:18px;flex:none;margin-left:6px!important}
 .online i{flex:none}
 @media(max-width:2000px){nav .wrap{flex-wrap:wrap!important;row-gap:8px!important}.logo{font-size:17px}nav .links{justify-content:flex-start}.online{font-size:13px!important;padding:0 10px!important;min-height:34px!important}.theme{width:36px;height:36px}nav .links{order:5;flex-basis:100%;margin-left:0;padding-bottom:2px}.logo{margin-right:auto}.online{margin-left:auto!important}}
+</style>
+<style id="human">
+:root{--grad:linear-gradient(var(--blue),var(--blue))}
+.hero{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px)!important;background-size:28px 28px!important}
+.hero h1{color:var(--ink)!important;-webkit-text-fill-color:currentColor!important;background:none!important}
+.hero h1 .w:nth-last-child(-n+3){background:linear-gradient(transparent 62%,#ffe066 62%)!important;-webkit-text-fill-color:currentColor!important;color:var(--ink)!important}
+.btn.p{box-shadow:none!important}.btn.p:hover{box-shadow:none!important;filter:brightness(1.1)}
+[id$="-vids"],#trigvids,.jumps a[href$="-vids"],.jumps a[href="#trigvids"]{display:none!important}
+.tp.empty{display:none!important}
+.hero h1 .w:nth-last-child(2),.hero h1 .w:nth-last-child(3){padding-right:.27em;margin-right:-.27em}
 </style>
 </body>
 </html>
